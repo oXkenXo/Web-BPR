@@ -1,0 +1,47 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models;
+
+use App\Enums\ProductType;
+use App\Observers\ProductObserver;
+use App\Traits\HasSeo;
+use App\Traits\HasStatus;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Illuminate\Database\Eloquent\Model;
+use Spatie\Sluggable\HasSlug;
+use Spatie\Sluggable\SlugOptions;
+
+#[ObservedBy(ProductObserver::class)]
+class Product extends Model
+{
+    use HasSeo, HasSlug, HasStatus;
+
+    protected $fillable = [
+        'type',
+        'name',
+        'slug',
+        'description',
+        'features',
+        'requirements',
+        'terms',
+        'image_path',
+        'is_active',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'type' => ProductType::class,
+            'is_active' => 'boolean',
+        ];
+    }
+
+    public function getSlugOptions(): SlugOptions
+    {
+        return SlugOptions::create()
+            ->generateSlugsFrom('name')
+            ->saveSlugsTo('slug');
+    }
+}
