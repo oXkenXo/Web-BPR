@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Enums\ProductType;
 use App\Observers\ProductObserver;
+use App\Traits\HasImage;
 use App\Traits\HasSeo;
 use App\Traits\HasStatus;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
@@ -16,7 +17,7 @@ use Spatie\Sluggable\SlugOptions;
 #[ObservedBy(ProductObserver::class)]
 class Product extends Model
 {
-    use HasSeo, HasSlug, HasStatus;
+    use HasImage, HasSeo, HasSlug, HasStatus;
 
     protected $fillable = [
         'type',

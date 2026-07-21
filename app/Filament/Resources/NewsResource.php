@@ -35,7 +35,9 @@ class NewsResource extends Resource
                     ->required()
                     ->columnSpanFull(),
                 Forms\Components\FileUpload::make('image_path')
-                    ->image(),
+                    ->image()
+                    ->directory('news')
+                    ->disk('public'),
                 Forms\Components\DateTimePicker::make('published_at'),
                 Forms\Components\Toggle::make('is_active')
                     ->required(),

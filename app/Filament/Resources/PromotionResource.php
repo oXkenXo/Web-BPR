@@ -32,7 +32,9 @@ class PromotionResource extends Resource
                 Forms\Components\Textarea::make('description')
                     ->columnSpanFull(),
                 Forms\Components\FileUpload::make('image_path')
-                    ->image(),
+                    ->image()
+                    ->directory('promotions')
+                    ->disk('public'),
                 Forms\Components\DatePicker::make('start_date'),
                 Forms\Components\DatePicker::make('end_date'),
                 Forms\Components\Toggle::make('is_active')

@@ -4,16 +4,23 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Observers\NewsObserver;
+use App\Traits\HasImage;
+use App\Traits\HasSeo;
+use App\Traits\HasStatus;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
 
+#[ObservedBy(NewsObserver::class)]
 class News extends Model
 {
-    use HasSlug;
+    use HasImage, HasSeo, HasSlug, HasStatus;
 
     protected $fillable = [
+        'category_id',
         'title',
         'slug',
         'excerpt',
@@ -35,6 +42,11 @@ class News extends Model
     public function author(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class);
     }
 
     public function getSlugOptions(): SlugOptions

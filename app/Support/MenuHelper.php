@@ -16,7 +16,7 @@ class MenuHelper
     public static function activeClass(
         string $routeName,
         string $activeClass = 'text-secondary-400',
-        string $inactiveClass = 'text-gray-100 hover:text-secondary-400'
+        string $inactiveClass = 'text-primary-100 hover:text-white'
     ): string {
         return static::isActive($routeName) ? $activeClass : $inactiveClass;
     }

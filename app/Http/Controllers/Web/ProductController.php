@@ -15,8 +15,8 @@ class ProductController extends Controller
     {
         abort_unless(in_array($type, ['loan', 'saving']), 404);
         
-        $products = $type === 'loan' 
-            ? $this->productService->getLoans() 
+        $products = $type === 'loan'
+            ? $this->productService->getLoans()
             : $this->productService->getSavings();
 
         return view('web.products.index', compact('products', 'type'));

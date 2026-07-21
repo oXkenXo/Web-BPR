@@ -36,12 +36,12 @@ return [
     // route ('route') or a plain url ('url') for pages that don't have a
     // controller yet.
     'navigation' => [
-        ['label' => 'Beranda', 'route' => 'home'],
+        ['label' => 'Home', 'route' => 'home'],
         [
-            'label' => 'Tentang Kami',
+            'label' => 'Tentang kami',
             'children' => [
-                ['label' => 'Tentang Kami', 'url' => '#'],
-                ['label' => 'Pengurus', 'url' => '#'],
+                ['label' => 'Tentang Kami', 'route' => 'tentang-kami.index'],
+                ['label' => 'Pengurus', 'route' => 'tentang-kami.pengurus'],
                 ['label' => 'Laporan Keuangan', 'route' => 'reports.index'],
                 ['label' => 'Promo Produk', 'route' => 'promotions.index'],
             ],
@@ -53,7 +53,7 @@ return [
                 ['label' => 'Simpanan', 'url' => '/produk/saving'],
             ],
         ],
-        ['label' => 'Layanan', 'url' => '#'],
-        ['label' => 'Informasi', 'url' => '#'],
+        ['label' => 'Layanan', 'route' => 'layanan.index'],
+        ['label' => 'Informasi', 'route' => 'informasi.index'],
     ],
 ];

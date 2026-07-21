@@ -41,7 +41,9 @@ class ProductResource extends Resource
                 Forms\Components\Textarea::make('terms')
                     ->columnSpanFull(),
                 Forms\Components\FileUpload::make('image_path')
-                    ->image(),
+                    ->image()
+                    ->directory('products')
+                    ->disk('public'),
                 Forms\Components\Toggle::make('is_active')
                     ->required(),
             ]);

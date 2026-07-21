@@ -7,14 +7,14 @@ namespace App\Enums;
 enum EFormStatus: string
 {
     case PENDING = 'pending';
-    case PROCESSED = 'processed';
+    case APPROVED = 'approved';
     case REJECTED = 'rejected';
 
     public function label(): string
     {
         return match($this) {
             self::PENDING => 'Menunggu Diproses',
-            self::PROCESSED => 'Telah Diproses',
+            self::APPROVED => 'Disetujui',
             self::REJECTED => 'Ditolak',
         };
     }

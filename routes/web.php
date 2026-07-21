@@ -8,6 +8,9 @@ use App\Http\Controllers\Web\BranchController;
 use App\Http\Controllers\Web\ReportController;
 use App\Http\Controllers\Web\ContactController;
 use App\Http\Controllers\Web\EFormController;
+use App\Http\Controllers\Web\TentangKamiController;
+use App\Http\Controllers\Web\BoardMemberController;
+use App\Http\Controllers\Web\LayananController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -26,9 +29,18 @@ Route::get('/kantor-cabang', [BranchController::class, 'index'])->name('branches
 Route::get('/laporan-publikasi', [ReportController::class, 'index'])->name('reports.index');
 
 Route::get('/hubungi-kami', [ContactController::class, 'index'])->name('contact.index');
-Route::post('/hubungi-kami', [ContactController::class, 'store'])->name('contact.store');
+Route::post('/hubungi-kami', [ContactController::class, 'store'])
+    ->middleware('throttle:6,1')
+    ->name('contact.store');
 
 Route::get('/buka-rekening', [EFormController::class, 'create'])->name('eform.create');
-Route::post('/buka-rekening', [EFormController::class, 'store'])->name('eform.store');
+Route::post('/buka-rekening', [EFormController::class, 'store'])
+    ->middleware('throttle:6,1')
+    ->name('eform.store');
+
+Route::get('/tentang-kami', [TentangKamiController::class, 'index'])->name('tentang-kami.index');
+Route::get('/tentang-kami/pengurus', [BoardMemberController::class, 'index'])->name('tentang-kami.pengurus');
+Route::get('/layanan', [LayananController::class, 'index'])->name('layanan.index');
+Route::view('/informasi', 'web.informasi.index')->name('informasi.index');
 
 require __DIR__.'/auth.php';
