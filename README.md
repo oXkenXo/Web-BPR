@@ -1,59 +1,129 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🏦 BPR Kerta Raharja — Website Corporate
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website resmi **PT. BPR Kerta Raharja (Perseroda)** — BPR milik Pemerintah Daerah Kabupaten Bandung.
 
-## About Laravel
+Dibangun dengan **Laravel 12**, **Filament v3 (Admin Panel)**, **Tailwind CSS 3**, dan **Alpine.js**.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🚀 Cara Setup untuk Developer Baru
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Ikuti langkah-langkah berikut setelah clone repositori:
 
-## Learning Laravel
+### 1. Install Dependencies
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+```bash
+composer install
+npm install
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 2. Setup Environment
 
-## Laravel Sponsors
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 3. Setup Database (SQLite — Tanpa MySQL!)
 
-### Premium Partners
+```bash
+# Buat file database SQLite kosong (jika belum ada)
+touch database/database.sqlite
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# Jalankan migrasi
+php artisan migrate
 
-## Contributing
+# (Opsional) Isi data awal
+php artisan db:seed
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+> **💡 Kenapa SQLite?**  
+> Biar temen kamu bisa langsung develop tanpa perlu install MySQL. File database ada di `database/database.sqlite`.  
+> Kalau mau pake MySQL, tinggal ubah `DB_CONNECTION=mysql` di `.env` dan isi `DB_HOST`, `DB_PORT`, `DB_DATABASE`, dll.
 
-## Code of Conduct
+### 4. Build Frontend Assets
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+npm run build
+# atau untuk hot-reload saat development:
+npm run dev
+```
 
-## Security Vulnerabilities
+### 5. Jalankan Server
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan serve
+# Akses: http://localhost:8000
+# Admin Panel: http://localhost:8000/admin
+```
 
-## License
+Atau pakai **Laragon** → akses `http://pbr-company-web.test`
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## 📁 Struktur Database
+
+Semua struktur tabel sudah diatur via **migration files** di `database/migrations/`. Cukup jalankan `php artisan migrate` dan semua tabel akan terbuat otomatis.
+
+### Tabel yang tersedia:
+| Tabel | Keterangan |
+|---|---|
+| `news` | Berita & artikel |
+| `products` | Produk (Pinjaman & Simpanan) |
+| `promotions` | Promo produk |
+| `banners` | Banner halaman utama |
+| `branches` | Kantor cabang |
+| `publication_reports` | Laporan publikasi |
+| `e_forms` | Form pengajuan rekening online |
+| `media` | Lampiran file (KTP, selfie, dll) |
+| `board_members` | Pengurus (Komisaris & Direksi) |
+| `categories` | Kategori berita |
+| `services` | Layanan |
+| `company_profiles` | Profil perusahaan |
+| `contact_messages` | Pesan kontak |
+| `settings` | Pengaturan dinamis |
+| `users`, `permissions`, `roles` | Auth & Role management |
+
+---
+
+## 🛠️ Perintah Penting
+
+| Perintah | Fungsi |
+|---|---|
+| `php artisan serve` | Jalankan server (port 8000) |
+| `npm run dev` | Hot-reload frontend (Vite) |
+| `npm run build` | Build production assets |
+| `php artisan migrate` | Jalankan migrasi database |
+| `php artisan migrate:fresh` | Reset database + migrasi ulang |
+| `php artisan db:seed` | Isi data awal (seeder) |
+| `php artisan cache:clear` | Bersihkan cache |
+| `php artisan key:generate` | Generate APP_KEY |
+
+---
+
+## 👥 Cara Kolaborasi
+
+1. **Push perubahan kamu** ke GitHub
+2. **Temen clone repositori**: `git clone <url-repo>`
+3. **Ikuti langkah 1-5** di atas
+4. **Mulai ngoding** bersama!
+
+> Pastikan file `.env` **tidak ikut ter-push** (sudah di `.gitignore`).  
+> File `.env.example` yang jadi template untuk semua orang.
+
+---
+
+## 🔐 Environment Variables
+
+Semua konfigurasi ada di file `.env`. Template lengkap ada di `.env.example`.
+
+Variabel penting:
+| Variable | Default | Keterangan |
+|---|---|---|
+| `APP_NAME` | BPR Kerta Raharja | Nama aplikasi |
+| `APP_ENV` | local | Environment |
+| `APP_DEBUG` | true | Debug mode |
+| `APP_URL` | http://localhost:8000 | URL aplikasi |
+| `DB_CONNECTION` | sqlite | Database driver |
+| `CACHE_STORE` | file | Cache driver |
+| `SESSION_DRIVER` | file | Session driver |
