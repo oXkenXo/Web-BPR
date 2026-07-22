@@ -18,5 +18,6 @@ class Branch extends Model
         'phone',
         'email',
         'map_url',
+        'image_url',
     ];
 }

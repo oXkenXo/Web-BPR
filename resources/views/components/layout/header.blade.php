@@ -31,7 +31,7 @@
                         <a href="/produk/saving" class="px-6 py-2.5 text-sm font-medium text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary">Simpanan</a>
                     </div>
                 </div>
-                <a class="text-on-surface-variant font-medium text-sm hover:text-primary transition-all rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="{{ route('layanan.index') }}">Layanan</a>
+                <a class="text-on-surface-variant font-medium text-sm hover:text-primary transition-all rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="{{ url('/#layanan') }}">Layanan</a>
                 <a class="text-on-surface-variant font-medium text-sm hover:text-primary transition-all rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="{{ route('informasi.index') }}">Informasi</a>
             </nav>
 
@@ -59,7 +59,7 @@
                 <span class="px-4 pt-3 pb-1 text-xs font-bold text-gray-400">Produk</span>
                 <a href="/produk/loan" class="px-4 py-2.5 text-sm font-medium text-gray-600 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors">Pinjaman</a>
                 <a href="/produk/saving" class="px-4 py-2.5 text-sm font-medium text-gray-600 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors">Simpanan</a>
-                <a href="{{ route('layanan.index') }}" class="px-4 py-2.5 text-sm font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors mt-2">Layanan</a>
+                <a href="{{ url('/#layanan') }}" class="px-4 py-2.5 text-sm font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors mt-2">Layanan</a>
                 <a href="{{ route('informasi.index') }}" class="px-4 py-2.5 text-sm font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors">Informasi</a>
                 <a href="{{ route('eform.create') }}" class="mt-3 bg-primary text-white px-6 md:px-7 py-3 rounded-lg font-sans text-sm font-bold shadow-md hover:bg-primary-container hover:-translate-y-0.5 transition-all duration-300 text-center">Buka Rekening</a>
             </nav>
