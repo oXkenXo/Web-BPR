@@ -28,6 +28,11 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        // Jika user adalah admin, paksa arahkan ke dasbor Filament (/admin)
+        if ($request->user()->hasRole('admin')) {
+            return redirect('/admin');
+        }
+
         return redirect()->intended(route('dashboard', absolute: false));
     }
 
