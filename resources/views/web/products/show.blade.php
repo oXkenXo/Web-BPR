@@ -33,7 +33,7 @@
             <div>
                 <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100 sticky top-24">
                     <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="rounded-xl mb-4 w-full object-cover">
-                    <a href="{{ route('eform.create') }}" class="block text-center bg-secondary-500 hover:bg-secondary-400 text-primary-900 font-bold px-6 py-3 rounded-full transition">
+                    <a href="{{ route('eform.create', ['product_id' => $product->id]) }}" class="block text-center bg-secondary-500 hover:bg-secondary-400 text-primary-900 font-bold px-6 py-3 rounded-full transition">
                         Ajukan Sekarang
                     </a>
                 </div>

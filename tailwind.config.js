@@ -35,6 +35,7 @@ export default {
                 "primary-700": "oklch(0.26 0.048 195)",
                 "primary-800": "oklch(0.20 0.038 195)",
                 "primary-900": "oklch(0.15 0.028 195)",
+                "primary-950": "oklch(0.10 0.022 195)",
                 "secondary-50": "oklch(0.97 0.015 231)",
                 "secondary-100": "oklch(0.93 0.030 231)",
                 "secondary-200": "oklch(0.85 0.050 231)",

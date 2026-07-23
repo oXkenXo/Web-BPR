@@ -7,6 +7,7 @@ use App\Enums\EFormStatus;
 use App\Enums\JenisIdentitas;
 use App\Enums\JenisKelamin;
 use App\Enums\Kewarganegaraan;
+use App\Enums\PekerjaanSekarang;
 use App\Enums\PendidikanTerakhir;
 use App\Enums\PenghasilanRange;
 use App\Enums\ProductType;
@@ -111,9 +112,9 @@ class EFormResource extends Resource
 
                 Forms\Components\Section::make('Data Pekerjaan')
                     ->schema([
-                        Forms\Components\TextInput::make('occupation')
+                        Forms\Components\Select::make('occupation')
                             ->label('Pekerjaan Sekarang')
-                            ->maxLength(255),
+                            ->options(self::enumOptions(PekerjaanSekarang::class)),
                         Forms\Components\TextInput::make('bidang_pekerjaan')
                             ->maxLength(255),
                         Forms\Components\TextInput::make('jabatan')

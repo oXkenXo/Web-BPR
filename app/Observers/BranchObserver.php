@@ -12,10 +12,12 @@ class BranchObserver
     public function saved(Branch $branch): void
     {
         Cache::forget('branches.all');
+        Cache::forget('eform.branches');
     }
 
     public function deleted(Branch $branch): void
     {
         Cache::forget('branches.all');
+        Cache::forget('eform.branches');
     }
 }

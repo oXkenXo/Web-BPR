@@ -11,16 +11,19 @@ use Illuminate\Support\ServiceProvider;
 
 /**
  * Shares company/contact/social/navigation data with the header and footer
- * components on every request, sourced once from SettingService's own cached
- * lookup (see App\Services\SettingService) with config/bank.php as fallback
- * for any key an admin hasn't set yet. Neither the header nor the footer
- * component queries Settings directly — this composer is the single place
- * that does. Register it in bootstrap/providers.php.
+ * components on every PUBLIC request only (not admin/Filament).
+ * Sourced once from SettingService's own cached lookup with config/bank.php
+ * as fallback for any key an admin hasn't set yet.
  */
 class ViewServiceProvider extends ServiceProvider
 {
     public function boot(SettingService $settings, BranchService $branches): void
     {
+        // Only register for public routes — skip Filament/admin requests
+        if ($this->app->runningInConsole() || $this->isFilamentRequest()) {
+            return;
+        }
+
         View::composer(
             ['components.layout.header', 'components.layout.footer'],
             function ($view) use ($settings) {
@@ -40,5 +43,11 @@ class ViewServiceProvider extends ServiceProvider
             'components.layout.footer',
             fn ($view) => $view->with('headBranch', $branches->getAll()->first())
         );
+    }
+
+    private function isFilamentRequest(): bool
+    {
+        $path = request()->path();
+        return str_starts_with($path, 'admin') || str_starts_with($path, 'filament');
     }
 }

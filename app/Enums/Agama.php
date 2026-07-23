@@ -7,8 +7,8 @@ namespace App\Enums;
 enum Agama: string
 {
     case ISLAM = 'islam';
-    case KRISTEN = 'kristen';
     case KATOLIK = 'katolik';
+    case KRISTEN = 'kristen';
     case HINDU = 'hindu';
     case BUDDHA = 'buddha';
     case KONGHUCU = 'konghucu';
@@ -18,8 +18,8 @@ enum Agama: string
     {
         return match($this) {
             self::ISLAM => 'Islam',
-            self::KRISTEN => 'Kristen',
             self::KATOLIK => 'Katolik',
+            self::KRISTEN => 'Kristen',
             self::HINDU => 'Hindu',
             self::BUDDHA => 'Buddha',
             self::KONGHUCU => 'Konghucu',

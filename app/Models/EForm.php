@@ -9,6 +9,7 @@ use App\Enums\EFormStatus;
 use App\Enums\JenisIdentitas;
 use App\Enums\JenisKelamin;
 use App\Enums\Kewarganegaraan;
+use App\Enums\PekerjaanSekarang;
 use App\Enums\PendidikanTerakhir;
 use App\Enums\PenghasilanRange;
 use App\Enums\ProductType;
@@ -75,6 +76,7 @@ class EForm extends Model
             'agama' => Agama::class,
             'status_perkawinan' => StatusPerkawinan::class,
             'status_tempat_tinggal' => StatusTempatTinggal::class,
+            'occupation' => PekerjaanSekarang::class,
             'penghasilan_per_bulan' => PenghasilanRange::class,
             'tanggal_lahir' => 'date',
             'tahun_mulai_kerja' => 'integer',

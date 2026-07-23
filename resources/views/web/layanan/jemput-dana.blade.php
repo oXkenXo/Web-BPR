@@ -1,107 +1,224 @@
 <x-layout.app>
-    <x-page-header title="Pick Up Services (Jemput Dana)" subtitle="Layanan pengambilan dan penjemputan uang tunai dari lokasi Nasabah" />
 
-    <section class="py-12 md:py-16 bg-surface-container-lowest">
-        <div class="max-w-7xl mx-auto px-6 md:px-12">
-            
-            <!-- Deskripsi Utama -->
-            <div class="bg-white p-8 lg:p-10 rounded-2xl border border-gray-200 shadow-sm mb-8 text-gray-700 leading-relaxed text-base lg:text-lg">
-                <p>
-                    BPR KR memahami kebutuhan Anda yang membutuhkan layanan pengambilan/penjemputan uang tunai dari lokasi Anda, kami telah menyediakan solusi layanan yaitu Jemput Dana. <strong>Jemput Dana</strong> adalah jasa yang diberikan BPR KR kepada Nasabah berupa layanan pengambilan/penjemputan uang tunai dari lokasi Nasabah untuk disetorkan dan dibuku pada rekening Nasabah.
-                </p>
-            </div>
+    <!-- Hero -->
+    <section class="premium-gradient pt-32 md:pt-40 pb-20 md:pb-28 px-6 md:px-12 relative overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="{{ asset('media/pemkab-bandung.jpg') }}" alt="Kantor Bupati Bandung" class="w-full h-full object-cover opacity-35" loading="lazy">
+            <div class="absolute inset-0 bg-primary-950/80 mix-blend-multiply"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-primary-950/95 via-primary-900/70 to-primary-950/40"></div>
+        </div>
 
-            <div class="flex flex-col gap-8">
-                <!-- Kemudahan -->
-                <div class="bg-white p-8 lg:p-10 rounded-2xl border border-gray-200 shadow-sm">
-                    <div class="flex items-center gap-3 mb-6 border-b border-gray-100 pb-4">
-                        <x-heroicon-o-check-badge class="w-8 h-8 text-primary" />
-                        <h3 class="text-2xl font-bold font-sans text-gray-900">Kemudahan</h3>
-                    </div>
-                    <ul class="space-y-4 text-gray-700">
-                        <li class="flex items-start gap-3">
-                            <x-heroicon-s-check-circle class="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
-                            <span>Pelaksana Jemput Dana kepada Nasabah dapat dilakukan oleh Kantor Cabang BPR KR terdekat.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <x-heroicon-s-check-circle class="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
-                            <span>Dana hasil penjualan umumnya berupa uang tunai diterima oleh Kantor Cabang terdekat yang tersebar di berbagai daerah Kabupaten Bandung.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <x-heroicon-s-check-circle class="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
-                            <span>Membantu UMKM dalam rekonsiliasi hasil penjualan agar berjalan secara realtime, cepat, akurat, dan efisien.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <x-heroicon-s-check-circle class="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
-                            <span>Mempermudah dan mempercepat proses setoran hasil penjualan Nasabah dari lokasi penjualan kedalam rekening Nasabah.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <x-heroicon-s-check-circle class="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
-                            <span>Mengeliminasi resiko keamanan proses setoran uang dalam perjalanan (misal: perampokan, penyalahgunaan, dsb).</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <x-heroicon-s-check-circle class="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
-                            <span>Meminimalkan biaya operasional.</span>
-                        </li>
-                    </ul>
+        <div class="absolute top-0 right-0 w-[700px] h-[700px] bg-white/5 blur-[120px] rounded-full -translate-y-1/3 translate-x-1/3 pointer-events-none z-0"></div>
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/20 blur-[100px] rounded-full translate-y-1/3 -translate-x-1/4 pointer-events-none z-0"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <a href="{{ route('layanan.customer-services') }}" class="inline-block text-sm font-bold text-white/60 hover:text-white transition-colors mb-10 border-b border-white/20 hover:border-white/60">
+                Kembali ke Customer Services
+            </a>
+
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div>
+                    <h1 class="font-sans text-4xl md:text-5xl font-extrabold text-white leading-[1.1] mb-5">Jemput Dana</h1>
+                    <p class="text-xl font-sans text-white font-semibold mb-4 leading-snug">
+                        Fokus pada bisnis Anda, biarkan kami yang mengurus setorannya.
+                    </p>
+                    <p class="text-white/75 leading-relaxed mb-8 max-w-lg">
+                        BPR KR memahami kebutuhan Anda yang membutuhkan layanan pengambilan atau penjemputan uang tunai dari lokasi Anda. <strong class="text-white">Jemput Dana</strong> adalah jasa eksklusif yang diberikan kepada Nasabah berupa layanan penjemputan uang tunai langsung dari lokasi Anda untuk disetorkan secara aman dan dibukukan tepat waktu pada rekening Anda.
+                    </p>
+                    <a href="tel:0225893334" class="inline-flex items-center gap-3 bg-white text-primary px-7 py-3.5 rounded-xl font-bold hover:bg-gray-50 transition-all shadow-xl hover:-translate-y-0.5">
+                        Hubungi Kami Sekarang
+                    </a>
                 </div>
 
-                <!-- Persyaratan -->
-                <div class="bg-white p-8 lg:p-10 rounded-2xl border border-gray-200 shadow-sm">
-                    <div class="flex items-center gap-3 mb-6 border-b border-gray-100 pb-4">
-                        <x-heroicon-o-document-text class="w-8 h-8 text-primary" />
-                        <h3 class="text-2xl font-bold font-sans text-gray-900">Persyaratan</h3>
-                    </div>
-                    <ul class="space-y-4 text-gray-700">
-                        <li class="flex items-start gap-3">
-                            <div class="w-2.5 h-2.5 rounded-full bg-primary flex-shrink-0 mt-2"></div>
-                            <span>Pelaksanaan Jemput Dana dapat dilakukan secara periode atau setiap hari kerja perbankan atau setiap hari kerja kalender berdasarkan kesepakatan kedua belah pihak.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <div class="w-2.5 h-2.5 rounded-full bg-primary flex-shrink-0 mt-2"></div>
-                            <div class="space-y-3">
-                                <span>Metode Jemput Dana di lokasi Nasabah :</span>
-                                <ol class="list-decimal pl-5 space-y-2 text-sm md:text-base text-gray-600 bg-gray-50 p-5 rounded-xl border border-gray-100">
-                                    <li><strong class="text-gray-900">Count on Site</strong> : Yakni uang dihitung di lokasi nasabah secara rinci untuk semua denominasi.</li>
-                                    <li><strong class="text-gray-900">Said to contain</strong> : Yakni pada saat proses pengambilan uang telah dimasukkan ke dalam tas/peti/wadah tertentu yang telah dikunci dan tersegel dengan baik sehingga serah terima dilakukan langsung tanpa menghitung fisik uang di dalamnya.</li>
-                                    <li><strong class="text-gray-900">Global Count</strong> : Yakni pada saat proses pengambilan uang telah disusun rapi dan diikat per bundle (mis : per 1000 lembar) dan penghitungan uang dilakukan berdasarkan jumlah bundle.</li>
-                                </ol>
+                <div class="relative">
+                    <div class="rounded-[2rem] bg-white/[0.07] border border-white/15 shadow-2xl relative overflow-hidden backdrop-blur-sm p-8 md:p-10">
+                        <h3 class="font-sans text-white font-bold text-xl mb-2">Aman &amp; Terpercaya</h3>
+                        <p class="text-white/75 text-sm leading-relaxed">Setiap proses penjemputan dilindungi dan tercatat resmi.</p>
+
+                        <div class="h-px bg-white/15 my-7"></div>
+
+                        <div class="space-y-5">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                                    <x-heroicon-o-shield-check class="w-5 h-5 text-secondary-300" />
+                                </div>
+                                <span class="text-sm text-white/85 font-medium">Dana dijamin asuransi Cash in Transit</span>
                             </div>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <div class="w-2.5 h-2.5 rounded-full bg-primary flex-shrink-0 mt-2"></div>
-                            <span>Waktu pengambilan dilakukan sesuai waktu yang telah disepakati bersama.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <div class="w-2.5 h-2.5 rounded-full bg-primary flex-shrink-0 mt-2"></div>
-                            <span>Uang yang dipick-up wajib dicover asuransi (asuransi Cash in Transit).</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <div class="w-2.5 h-2.5 rounded-full bg-primary flex-shrink-0 mt-2"></div>
-                            <span>Pada saat serah terima uang dari satu pihak ke pihak lain wajib dibuatkan tanda bukti serah terima atau Berita Acara Serah Terima yang ditandatangani oleh kedua belah pihak (petugas yang menyerahkan dan petugas yang menerima).</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <div class="w-2.5 h-2.5 rounded-full bg-primary flex-shrink-0 mt-2"></div>
-                            <span>Proses pelaksanaan Jemput Dana dilapangan wajib dikawal oleh Petugas Pengamanan (polisi atau satuan pengamanan bersenjata yang tugaskan untuk itu).</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <div class="w-2.5 h-2.5 rounded-full bg-primary flex-shrink-0 mt-2"></div>
-                            <span>Pembukuan ke rekening Nasabah dilakukan sesuai isian slip setoran yang diisi oleh Nasabah berikut narasinya (jika ada).</span>
-                        </li>
-                    </ul>
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                                    <x-heroicon-o-clock class="w-5 h-5 text-secondary-300" />
+                                </div>
+                                <span class="text-sm text-white/85 font-medium">Jadwal penjemputan sesuai kesepakatan</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                                    <x-heroicon-o-lock-closed class="w-5 h-5 text-secondary-300" />
+                                </div>
+                                <span class="text-sm text-white/85 font-medium">Dikawal oleh Petugas Pengamanan resmi</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                                    <x-heroicon-o-clipboard-document-check class="w-5 h-5 text-secondary-300" />
+                                </div>
+                                <span class="text-sm text-white/85 font-medium">Dibuktikan dengan Berita Acara Serah Terima</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 border-2 border-white/10 rounded-[2rem] -translate-x-3 translate-y-3 -z-10"></div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- Contact Section -->
-            <div class="mt-8 bg-[#004d4d] text-white rounded-xl px-6 py-5 flex flex-col md:flex-row items-center justify-between shadow-sm relative overflow-hidden w-full">
-                <div class="relative z-10 space-y-1 mb-4 md:mb-0 text-center md:text-left flex-1">
-                    <h4 class="text-base md:text-lg font-bold font-sans">Untuk informasi lebih lanjut dapat menghubungi:</h4>
-                    <p class="text-white/80 text-sm">Layanan Customer Care siap membantu menjawab kebutuhan Anda.</p>
+    <!-- Kemudahan & Persyaratan -->
+    <section class="py-20 md:py-24 px-6 md:px-12 bg-gradient-to-b from-gray-50 via-white to-white relative overflow-hidden">
+        <div class="absolute top-40 right-0 w-[550px] h-[550px] bg-primary/[0.05] blur-[110px] rounded-full translate-x-1/3 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[450px] h-[450px] bg-secondary/[0.06] blur-[100px] rounded-full -translate-x-1/3 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="mb-8 max-w-xl">
+                <h2 class="font-sans text-2xl md:text-3xl font-extrabold text-gray-900">Kenapa Memilih Jemput Dana?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Kemudahan (large) -->
+                <div class="lg:col-span-2 bg-gradient-to-br from-white to-primary-50/60 p-8 lg:p-10 rounded-[2rem] border border-primary-100 shadow-[0_8px_30px_rgb(0,61,61,0.06)] hover:shadow-[0_20px_45px_rgb(0,61,61,0.14)] transition-all duration-500 hover:-translate-y-1">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
+                            <x-heroicon-o-hand-thumb-up class="w-7 h-7 text-primary" />
+                        </div>
+                        <h3 class="text-2xl font-bold font-sans text-gray-900">Kemudahan Operasional</h3>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Pelaksanaan Jemput Dana dilakukan oleh Kantor Cabang BPR KR terdekat, sehingga proses setoran hasil penjualan Nasabah &mdash; termasuk UMKM &mdash; berjalan cepat, akurat, dan efisien.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 text-sm text-gray-600">
+                        <div class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+                            <span>Kantor Cabang tersebar di berbagai daerah Kabupaten Bandung.</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+                            <span>Rekonsiliasi hasil penjualan berjalan realtime.</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+                            <span>Mempercepat proses setoran ke dalam rekening.</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+                            <span>Meminimalkan biaya operasional Nasabah.</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="relative z-10 shrink-0 md:ml-6">
-                    <a href="tel:0225893334" class="inline-flex items-center justify-center gap-2 bg-white text-[#004d4d] px-4 py-2 rounded-lg font-bold hover:bg-gray-100 transition-colors shadow-sm">
-                        <x-heroicon-s-phone class="w-4 h-4" />
-                        <span class="text-sm font-sans font-bold tracking-tight">(022) 589 3334</span>
+
+                <!-- Keamanan Berlapis (accent) -->
+                <div class="bg-primary p-8 rounded-[2rem] shadow-lg text-white flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -bottom-16 -right-16 w-56 h-56 bg-secondary/20 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center mb-6">
+                            <x-heroicon-o-finger-print class="w-7 h-7 text-secondary-300" />
+                        </div>
+                        <h3 class="text-2xl font-bold font-sans mb-3">Keamanan Berlapis</h3>
+                        <p class="text-white/85 leading-relaxed">
+                            Uang yang dijemput wajib dicover asuransi Cash in Transit, dikawal oleh Petugas Pengamanan resmi, dan disertai Berita Acara Serah Terima yang ditandatangani kedua belah pihak.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Transparansi -->
+                <div class="bg-gradient-to-br from-white to-secondary-50/60 p-8 rounded-[2rem] border border-secondary-100 shadow-[0_8px_30px_rgb(0,102,137,0.06)] hover:shadow-[0_20px_45px_rgb(0,102,137,0.14)] transition-all duration-500 hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-secondary/10 flex items-center justify-center mb-6">
+                        <x-heroicon-o-eye class="w-7 h-7 text-secondary" />
+                    </div>
+                    <h3 class="text-2xl font-bold font-sans text-gray-900 mb-3">Transparansi</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Setiap penyerahan dana dicatat dalam Berita Acara Serah Terima dan dibukukan sesuai isian slip setoran.
+                    </p>
+                </div>
+
+                <!-- Metode Penghitungan (wide) -->
+                <div class="lg:col-span-2 bg-gradient-to-br from-white to-primary-50/60 p-8 rounded-[2rem] border border-primary-100 shadow-[0_8px_30px_rgb(0,61,61,0.06)] hover:shadow-[0_20px_45px_rgb(0,61,61,0.14)] transition-all duration-500 hover:-translate-y-1">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
+                            <x-heroicon-o-calculator class="w-7 h-7 text-primary" />
+                        </div>
+                        <h3 class="text-2xl font-bold font-sans text-gray-900">Metode Penghitungan &amp; Jadwal</h3>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-5">
+                        Pelaksanaan dapat dilakukan secara periode, setiap hari kerja perbankan atau kalender, berdasarkan kesepakatan. Ada tiga metode penghitungan di lokasi Nasabah:
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-gray-600">
+                        <div class="bg-white/70 border border-primary-100 rounded-xl p-4">
+                            <strong class="text-gray-900 block mb-1">Count on Site</strong>
+                            Uang dihitung di lokasi nasabah secara rinci untuk semua denominasi.
+                        </div>
+                        <div class="bg-white/70 border border-primary-100 rounded-xl p-4">
+                            <strong class="text-gray-900 block mb-1">Said to Contain</strong>
+                            Uang dimasukkan ke wadah terkunci/disegel, serah terima tanpa hitung fisik.
+                        </div>
+                        <div class="bg-white/70 border border-primary-100 rounded-xl p-4">
+                            <strong class="text-gray-900 block mb-1">Global Count</strong>
+                            Uang disusun rapi per bundle, dihitung berdasarkan jumlah bundle.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cara Kerja -->
+    <section class="py-20 md:py-24 px-6 md:px-12 bg-gradient-to-b from-secondary-50 via-secondary-50/40 to-white relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-primary/[0.06] blur-[110px] rounded-full pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-[500px] h-[400px] bg-secondary/[0.08] blur-[100px] rounded-full translate-x-1/3 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="mb-12 max-w-xl">
+                <h2 class="font-sans text-2xl md:text-3xl font-extrabold text-gray-900">Cara Kerja Jemput Dana</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+                @php
+                    $steps = [
+                        ['icon' => 'chat-bubble-left-right', 'title' => 'Hubungi Kami', 'desc' => 'Ajukan permintaan Jemput Dana melalui Kantor Cabang terdekat atau Customer Service.'],
+                        ['icon' => 'calendar-days', 'title' => 'Jadwalkan Kunjungan', 'desc' => 'Sepakati waktu dan lokasi penjemputan sesuai kebutuhan operasional Anda.'],
+                        ['icon' => 'map-pin', 'title' => 'Petugas Datang', 'desc' => 'Petugas resmi kami datang ke lokasi dengan pengawalan keamanan penuh.'],
+                        ['icon' => 'check-badge', 'title' => 'Dana Tersetor', 'desc' => 'Uang dihitung, dicatat dalam Berita Acara, lalu langsung dibukukan ke rekening Anda.'],
+                    ];
+                @endphp
+
+                @foreach ($steps as $index => $step)
+                    <div class="group relative pt-8 text-center">
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-white border-2 border-primary/15 shadow-md flex items-center justify-center text-primary font-black z-10 group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all duration-300">
+                            0{{ $index + 1 }}
+                        </div>
+                        <div class="h-full bg-gradient-to-br from-white to-gray-50 border border-gray-100 rounded-2xl pt-11 pb-6 px-5 shadow-sm group-hover:shadow-lg transition-all duration-300">
+                            <div class="flex items-center justify-center gap-2 mb-2">
+                                <x-dynamic-component :component="'heroicon-o-' . $step['icon']" class="w-5 h-5 text-primary shrink-0" stroke-width="1.5" />
+                                <h4 class="font-bold font-sans text-gray-900">{{ $step['title'] }}</h4>
+                            </div>
+                            <p class="text-sm text-gray-600 leading-relaxed">{{ $step['desc'] }}</p>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+            
+            <!-- Contact CTA -->
+            <div class="mt-16 relative bg-primary rounded-[2rem] p-8 md:p-12 shadow-2xl overflow-hidden group">
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-white/10 rounded-full blur-3xl group-hover:bg-white/20 transition-colors duration-700 pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-secondary/30 rounded-full blur-3xl group-hover:bg-secondary/40 transition-colors duration-700 pointer-events-none"></div>
+
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8 text-white">
+                    <div class="text-center md:text-left space-y-3">
+                        <h4 class="text-2xl md:text-3xl font-bold font-sans">Hubungi Layanan Customer Care Kami</h4>
+                        <p class="text-white/80 text-base max-w-lg">
+                            Tim kami siap menjawab semua pertanyaan dan membantu kebutuhan finansial Anda dengan cepat.
+                        </p>
+                    </div>
+                    <a href="tel:0225893334" class="inline-flex items-center justify-center gap-3 bg-white text-primary px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-50 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 transform shrink-0">
+                        <x-heroicon-s-phone class="w-5 h-5 text-secondary" />
+                        (022) 589 3334
                     </a>
                 </div>
             </div>

@@ -6,18 +6,20 @@ namespace App\Enums;
 
 enum StatusPerkawinan: string
 {
-    case BELUM_KAWIN = 'belum_kawin';
     case KAWIN = 'kawin';
-    case CERAI_HIDUP = 'cerai_hidup';
-    case CERAI_MATI = 'cerai_mati';
+    case BELUM_KAWIN = 'belum_kawin';
+    case JANDA = 'janda';
+    case DUDA = 'duda';
+    case TIDAK_DIKETAHUI = 'tidak_diketahui';
 
     public function label(): string
     {
         return match($this) {
-            self::BELUM_KAWIN => 'Belum Kawin',
             self::KAWIN => 'Kawin',
-            self::CERAI_HIDUP => 'Cerai Hidup',
-            self::CERAI_MATI => 'Cerai Mati',
+            self::BELUM_KAWIN => 'Belum Kawin',
+            self::JANDA => 'Janda',
+            self::DUDA => 'Duda',
+            self::TIDAK_DIKETAHUI => 'Tidak Diketahui',
         };
     }
 }

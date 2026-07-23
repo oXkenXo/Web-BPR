@@ -1,38 +1,152 @@
-<header class="fixed top-0 left-0 w-full z-50 transition-all duration-500 py-6" id="main-header" x-data="{ mobileOpen: false }">
-    <div class="max-w-7xl mx-auto px-6 md:px-12">
-        <div class="flex justify-between items-center bg-white/80 backdrop-blur-xl rounded-xl py-3 px-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white/20">
-            <a href="{{ route('home') }}" class="flex items-center gap-2 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                <span class="font-sans font-extrabold text-2xl text-primary">BPR KR</span>
-            </a>
-            <nav class="hidden lg:flex items-center gap-10">
-                <a class="text-primary font-medium text-sm hover:opacity-70 transition-all rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="{{ route('home') }}">Home</a>
-                <div class="relative group">
-                    <button class="text-on-surface-variant font-medium text-sm hover:text-primary transition-all flex items-center gap-1.5 py-2 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" aria-haspopup="true" aria-expanded="false">
-                        Tentang kami
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 transition-transform duration-300 group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
-                    </button>
-                    <div class="absolute top-full left-0 w-48 bg-white rounded-xl shadow-[0_10px_40px_rgb(0,0,0,0.08)] border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 translate-y-3 group-hover:translate-y-0 group-focus-within:translate-y-0 flex flex-col py-3 z-50">
-                        <div class="absolute -top-4 left-0 w-full h-4 bg-transparent"></div>
-                        <a href="{{ route('tentang-kami.index') }}" class="px-6 py-2.5 text-sm font-medium text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary">Tentang Kami</a>
-                        <a href="{{ route('tentang-kami.pengurus') }}" class="px-6 py-2.5 text-sm font-medium text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary">Pengurus</a>
-                        <a href="{{ route('reports.index') }}" class="px-6 py-2.5 text-sm font-medium text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary">Laporan Keuangan</a>
-                        <a href="{{ route('promotions.index') }}" class="px-6 py-2.5 text-sm font-medium text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary">Promo Produk</a>
-                    </div>
-                </div>
+@php
+    $activeMenu = 'home';
+    if (request()->routeIs('tentang-kami.*') || request()->routeIs('reports.*') || request()->routeIs('promotions.*')) {
+        $activeMenu = 'tentang-kami';
+    } elseif (request()->is('produk*')) {
+        $activeMenu = 'produk';
+    } elseif (request()->routeIs('layanan.*')) {
+        $activeMenu = 'layanan';
+    } elseif (request()->routeIs('informasi.*')) {
+        $activeMenu = 'informasi';
+    } elseif (request()->routeIs('home')) {
+        $activeMenu = 'home';
+    } else {
+        $activeMenu = '';
+    }
+@endphp
 
-                <div class="relative group">
-                    <button class="text-on-surface-variant font-medium text-sm hover:text-primary transition-all flex items-center gap-1.5 py-2 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" aria-haspopup="true" aria-expanded="false">
-                        Produk
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 transition-transform duration-300 group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
-                    </button>
-                    <div class="absolute top-full left-0 w-44 bg-white rounded-xl shadow-[0_10px_40px_rgb(0,0,0,0.08)] border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 translate-y-3 group-hover:translate-y-0 group-focus-within:translate-y-0 flex flex-col py-3 z-50">
-                        <div class="absolute -top-4 left-0 w-full h-4 bg-transparent"></div>
-                        <a href="/produk/loan" class="px-6 py-2.5 text-sm font-medium text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary">Pinjaman</a>
-                        <a href="/produk/saving" class="px-6 py-2.5 text-sm font-medium text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary">Simpanan</a>
-                    </div>
-                </div>
-                <a class="text-on-surface-variant font-medium text-sm hover:text-primary transition-all rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="{{ url('/#layanan') }}">Layanan</a>
-                <a class="text-on-surface-variant font-medium text-sm hover:text-primary transition-all rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="{{ route('informasi.index') }}">Informasi</a>
+<header class="fixed top-0 left-0 w-full z-50 transition-all duration-500 py-6" id="main-header" 
+        x-data="{ mobileOpen: false, hovered: null, activeMenu: '{{ $activeMenu }}' }">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="flex justify-between items-center bg-white/90 backdrop-blur-xl rounded-xl py-3 px-8 shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100/80">
+            <!-- Brand Logo -->
+            <a href="{{ route('home') }}" class="flex items-center gap-2 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span class="font-sans font-extrabold text-2xl text-primary tracking-tight">BPR KR</span>
+            </a>
+
+            <!-- Desktop Navigation Menu -->
+            <nav class="hidden lg:block relative">
+                <ul class="flex items-center gap-2">
+                    <!-- Home -->
+                    <li class="relative" @mouseenter="hovered = 'home'" @mouseleave="hovered = null">
+                        <a href="{{ route('home') }}" 
+                           class="relative flex items-center justify-center rounded-lg px-6 py-2.5 text-sm font-semibold transition-all duration-200"
+                           :class="(activeMenu === 'home' && !hovered) || hovered === 'home' ? 'text-primary bg-primary/10' : 'text-gray-700 hover:text-primary hover:bg-gray-50'">
+                            Home
+                        </a>
+                        <div x-show="activeMenu === 'home' || hovered === 'home'" 
+                             x-transition:enter="transition-all duration-300 ease-out transform origin-center"
+                             x-transition:enter-start="opacity-0 scale-x-0"
+                             x-transition:enter-end="opacity-100 scale-x-100"
+                             x-transition:leave="transition-all duration-200 ease-in transform origin-center"
+                             x-transition:leave-start="opacity-100 scale-x-100"
+                             x-transition:leave-end="opacity-0 scale-x-0"
+                             class="absolute -bottom-1 left-4 right-4 h-1 bg-primary rounded-full shadow-[0_2px_8px_rgba(0,77,77,0.4)]"></div>
+                    </li>
+
+                    <!-- Tentang Kami (Dropdown) -->
+                    <li class="relative" @mouseenter="hovered = 'tentang-kami'" @mouseleave="hovered = null">
+                        <a href="{{ route('tentang-kami.index') }}" 
+                           class="relative flex items-center justify-center gap-1.5 rounded-lg px-6 py-2.5 text-sm font-semibold transition-all duration-200"
+                           :class="(activeMenu === 'tentang-kami' && !hovered) || hovered === 'tentang-kami' ? 'text-primary bg-primary/10' : 'text-gray-700 hover:text-primary hover:bg-gray-50'">
+                            Tentang kami
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 transition-transform duration-300" :class="{ 'rotate-180': hovered === 'tentang-kami' }" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </a>
+                        <div x-show="activeMenu === 'tentang-kami' || hovered === 'tentang-kami'" 
+                             x-transition:enter="transition-all duration-300 ease-out transform origin-center"
+                             x-transition:enter-start="opacity-0 scale-x-0"
+                             x-transition:enter-end="opacity-100 scale-x-100"
+                             x-transition:leave="transition-all duration-200 ease-in transform origin-center"
+                             x-transition:leave-start="opacity-100 scale-x-100"
+                             x-transition:leave-end="opacity-0 scale-x-0"
+                             class="absolute -bottom-1 left-4 right-4 h-1 bg-primary rounded-full shadow-[0_2px_8px_rgba(0,77,77,0.4)]"></div>
+
+                        <!-- Dropdown Menu -->
+                        <div x-show="hovered === 'tentang-kami'" 
+                             x-cloak
+                             x-transition:enter="transition ease-out duration-200"
+                             x-transition:enter-start="opacity-0 translate-y-2 scale-95"
+                             x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                             x-transition:leave="transition ease-in duration-150"
+                             x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                             x-transition:leave-end="opacity-0 translate-y-2 scale-95"
+                             class="absolute left-0 top-full mt-3 w-64 rounded-xl bg-white border border-gray-100 shadow-xl p-2 flex flex-col gap-0.5 z-50">
+                            <a href="{{ route('tentang-kami.index') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->routeIs('tentang-kami.index') ? 'bg-primary/10 text-primary font-bold' : '' }}">Tentang Kami</a>
+                            <a href="{{ route('tentang-kami.pengurus') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->routeIs('tentang-kami.pengurus') ? 'bg-primary/10 text-primary font-bold' : '' }}">Pengurus</a>
+                            <a href="{{ route('reports.index') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->routeIs('reports.*') ? 'bg-primary/10 text-primary font-bold' : '' }}">Laporan Keuangan</a>
+                            <a href="{{ route('promotions.index') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->routeIs('promotions.*') ? 'bg-primary/10 text-primary font-bold' : '' }}">Promo Produk</a>
+                        </div>
+                    </li>
+
+                    <!-- Produk (Dropdown) -->
+                    <li class="relative" @mouseenter="hovered = 'produk'" @mouseleave="hovered = null">
+                        <button class="relative flex items-center justify-center gap-1.5 rounded-lg px-6 py-2.5 text-sm font-semibold transition-all duration-200"
+                                :class="(activeMenu === 'produk' && !hovered) || hovered === 'produk' ? 'text-primary bg-primary/10' : 'text-gray-700 hover:text-primary hover:bg-gray-50'">
+                            Produk
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 transition-transform duration-300" :class="{ 'rotate-180': hovered === 'produk' }" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div x-show="activeMenu === 'produk' || hovered === 'produk'" 
+                             x-transition:enter="transition-all duration-300 ease-out transform origin-center"
+                             x-transition:enter-start="opacity-0 scale-x-0"
+                             x-transition:enter-end="opacity-100 scale-x-100"
+                             x-transition:leave="transition-all duration-200 ease-in transform origin-center"
+                             x-transition:leave-start="opacity-100 scale-x-100"
+                             x-transition:leave-end="opacity-0 scale-x-0"
+                             class="absolute -bottom-1 left-4 right-4 h-1 bg-primary rounded-full shadow-[0_2px_8px_rgba(0,77,77,0.4)]"></div>
+
+                        <!-- Dropdown Menu -->
+                        <div x-show="hovered === 'produk'" 
+                             x-cloak
+                             x-transition:enter="transition ease-out duration-200"
+                             x-transition:enter-start="opacity-0 translate-y-2 scale-95"
+                             x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                             x-transition:leave="transition ease-in duration-150"
+                             x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                             x-transition:leave-end="opacity-0 translate-y-2 scale-95"
+                             class="absolute left-0 top-full mt-3 w-64 rounded-xl bg-white border border-gray-100 shadow-xl p-2 flex flex-col gap-0.5 z-50">
+                            <a href="/produk/loan" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->is('produk/loan') ? 'bg-primary/10 text-primary font-bold' : '' }}">Pinjaman</a>
+                            <a href="/produk/saving" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->is('produk/saving') ? 'bg-primary/10 text-primary font-bold' : '' }}">Simpanan</a>
+                        </div>
+                    </li>
+
+                    <!-- Layanan -->
+                    <li class="relative" @mouseenter="hovered = 'layanan'" @mouseleave="hovered = null">
+                        <a href="{{ url('/#layanan') }}"
+                           class="relative flex items-center justify-center rounded-lg px-6 py-2.5 text-sm font-semibold transition-all duration-200"
+                           :class="(activeMenu === 'layanan' && !hovered) || hovered === 'layanan' ? 'text-primary bg-primary/10' : 'text-gray-700 hover:text-primary hover:bg-gray-50'">
+                            Layanan
+                        </a>
+                        <div x-show="activeMenu === 'layanan' || hovered === 'layanan'"
+                             x-transition:enter="transition-all duration-300 ease-out transform origin-center"
+                             x-transition:enter-start="opacity-0 scale-x-0"
+                             x-transition:enter-end="opacity-100 scale-x-100"
+                             x-transition:leave="transition-all duration-200 ease-in transform origin-center"
+                             x-transition:leave-start="opacity-100 scale-x-100"
+                             x-transition:leave-end="opacity-0 scale-x-0"
+                             class="absolute -bottom-1 left-4 right-4 h-1 bg-primary rounded-full shadow-[0_2px_8px_rgba(0,77,77,0.4)]"></div>
+                    </li>
+
+                    <!-- Informasi -->
+                    <li class="relative" @mouseenter="hovered = 'informasi'" @mouseleave="hovered = null">
+                        <a href="{{ route('informasi.index') }}" 
+                           class="relative flex items-center justify-center rounded-lg px-6 py-2.5 text-sm font-semibold transition-all duration-200"
+                           :class="(activeMenu === 'informasi' && !hovered) || hovered === 'informasi' ? 'text-primary bg-primary/10' : 'text-gray-700 hover:text-primary hover:bg-gray-50'">
+                            Informasi
+                        </a>
+                        <div x-show="activeMenu === 'informasi' || hovered === 'informasi'" 
+                             x-transition:enter="transition-all duration-300 ease-out transform origin-center"
+                             x-transition:enter-start="opacity-0 scale-x-0"
+                             x-transition:enter-end="opacity-100 scale-x-100"
+                             x-transition:leave="transition-all duration-200 ease-in transform origin-center"
+                             x-transition:leave-start="opacity-100 scale-x-100"
+                             x-transition:leave-end="opacity-0 scale-x-0"
+                             class="absolute -bottom-1 left-4 right-4 h-1 bg-primary rounded-full shadow-[0_2px_8px_rgba(0,77,77,0.4)]"></div>
+                    </li>
+                </ul>
             </nav>
 
             <a href="{{ route('eform.create') }}" class="hidden lg:inline-flex bg-primary text-white px-7 py-2.5 rounded-lg font-sans text-sm font-bold shadow-md hover:bg-primary-container hover:-translate-y-0.5 transition-all duration-300">
@@ -50,17 +164,17 @@
         <div x-show="mobileOpen" x-cloak x-transition @click.outside="mobileOpen = false"
              class="lg:hidden mt-2 bg-white rounded-xl shadow-[0_10px_40px_rgb(0,0,0,0.08)] border border-gray-100 py-3 px-2">
             <nav class="flex flex-col">
-                <a href="{{ route('home') }}" class="px-4 py-2.5 text-sm font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors">Home</a>
+                <a href="{{ route('home') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('home') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-700 hover:bg-gray-50' }}">Home</a>
                 <span class="px-4 pt-3 pb-1 text-xs font-bold text-gray-400">Tentang kami</span>
-                <a href="{{ route('tentang-kami.index') }}" class="px-4 py-2.5 text-sm font-medium text-gray-600 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors">Tentang Kami</a>
-                <a href="{{ route('tentang-kami.pengurus') }}" class="px-4 py-2.5 text-sm font-medium text-gray-600 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors">Pengurus</a>
-                <a href="{{ route('reports.index') }}" class="px-4 py-2.5 text-sm font-medium text-gray-600 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors">Laporan Keuangan</a>
-                <a href="{{ route('promotions.index') }}" class="px-4 py-2.5 text-sm font-medium text-gray-600 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors">Promo Produk</a>
+                <a href="{{ route('tentang-kami.index') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('tentang-kami.index') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Tentang Kami</a>
+                <a href="{{ route('tentang-kami.pengurus') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('tentang-kami.pengurus') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Pengurus</a>
+                <a href="{{ route('reports.index') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('reports.*') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Laporan Keuangan</a>
+                <a href="{{ route('promotions.index') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('promotions.*') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Promo Produk</a>
                 <span class="px-4 pt-3 pb-1 text-xs font-bold text-gray-400">Produk</span>
-                <a href="/produk/loan" class="px-4 py-2.5 text-sm font-medium text-gray-600 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors">Pinjaman</a>
-                <a href="/produk/saving" class="px-4 py-2.5 text-sm font-medium text-gray-600 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors">Simpanan</a>
-                <a href="{{ url('/#layanan') }}" class="px-4 py-2.5 text-sm font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors mt-2">Layanan</a>
-                <a href="{{ route('informasi.index') }}" class="px-4 py-2.5 text-sm font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors">Informasi</a>
+                <a href="/produk/loan" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->is('produk/loan') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Pinjaman</a>
+                <a href="/produk/saving" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->is('produk/saving') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Simpanan</a>
+                <a href="{{ url('/#layanan') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors mt-2 {{ request()->routeIs('layanan.*') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-700 hover:text-primary hover:bg-gray-50' }}">Layanan</a>
+                <a href="{{ route('informasi.index') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('informasi.*') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-700 hover:text-primary hover:bg-gray-50' }}">Informasi</a>
                 <a href="{{ route('eform.create') }}" class="mt-3 bg-primary text-white px-6 md:px-7 py-3 rounded-lg font-sans text-sm font-bold shadow-md hover:bg-primary-container hover:-translate-y-0.5 transition-all duration-300 text-center">Buka Rekening</a>
             </nav>
         </div>

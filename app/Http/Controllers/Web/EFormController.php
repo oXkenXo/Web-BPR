@@ -6,6 +6,7 @@ use App\Enums\Agama;
 use App\Enums\JenisIdentitas;
 use App\Enums\JenisKelamin;
 use App\Enums\Kewarganegaraan;
+use App\Enums\PekerjaanSekarang;
 use App\Enums\PendidikanTerakhir;
 use App\Enums\PenghasilanRange;
 use App\Enums\ProductType;
@@ -16,18 +17,27 @@ use App\Models\Branch;
 use App\Models\Product;
 use App\Services\EFormService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Validation\Rules\Enum;
 
 class EFormController extends Controller
 {
     public function __construct(private readonly EFormService $eFormService) {}
 
-    public function create()
+    public function create(Request $request)
     {
-        $products = Product::active()->get();
-        $branches = Branch::orderBy('name')->get();
+        $products = Cache::remember('eform.products', 3600, function () {
+            return Product::active()->get();
+        });
 
-        return view('web.eform.create', compact('products', 'branches'));
+        $branches = Cache::remember('eform.branches', 3600, function () {
+            return Branch::orderBy('name')->get();
+        });
+
+        $selectedProduct = $products->firstWhere('id', (int) $request->query('product_id'))
+            ?? $products->first();
+
+        return view('web.eform.create', compact('products', 'branches', 'selectedProduct'));
     }
 
     public function store(Request $request)
@@ -63,24 +73,23 @@ class EFormController extends Controller
             'email' => ['required', 'email', 'max:255'],
 
             // Data pekerjaan
-            'occupation' => ['required', 'string', 'max:255'],
-            'bidang_pekerjaan' => ['nullable', 'string', 'max:255'],
-            'jabatan' => ['nullable', 'string', 'max:255'],
+            'occupation' => ['required', new Enum(PekerjaanSekarang::class)],
+            'bidang_pekerjaan' => ['required', 'string', 'max:255'],
+            'jabatan' => ['required', 'string', 'max:255'],
             'penghasilan_per_bulan' => ['required', new Enum(PenghasilanRange::class)],
-            'sumber_penghasilan' => ['nullable', 'string', 'max:255'],
-            'tahun_mulai_kerja' => ['nullable', 'integer', 'digits:4'],
-            'nama_perusahaan' => ['nullable', 'string', 'max:255'],
-            'alamat_perusahaan' => ['nullable', 'string'],
-            'provinsi_perusahaan' => ['nullable', 'string', 'max:255'],
-            'kota_perusahaan' => ['nullable', 'string', 'max:255'],
-            'kecamatan_perusahaan' => ['nullable', 'string', 'max:255'],
-            'kelurahan_perusahaan' => ['nullable', 'string', 'max:255'],
-            'kode_pos_perusahaan' => ['nullable', 'string', 'max:10'],
+            'tahun_mulai_kerja' => ['required', 'integer', 'digits:4'],
+            'nama_perusahaan' => ['required', 'string', 'max:255'],
+            'alamat_perusahaan' => ['required', 'string', 'max:255'],
+            'provinsi_perusahaan' => ['required', 'string', 'max:255'],
+            'kota_perusahaan' => ['required', 'string', 'max:255'],
+            'kecamatan_perusahaan' => ['required', 'string', 'max:255'],
+            'kelurahan_perusahaan' => ['required', 'string', 'max:255'],
+            'kode_pos_perusahaan' => ['required', 'string', 'max:10'],
 
             // Persetujuan & lampiran
             'terms_accepted' => ['accepted'],
-            'ktp_file' => ['required', 'file', 'image', 'max:4096'],
-            'selfie_file' => ['required', 'file', 'image', 'max:4096'],
+            'ktp_file' => ['required', 'file', 'mimes:jpg,jpeg,png', 'max:2048'],
+            'selfie_file' => ['required', 'file', 'mimes:jpg,jpeg,png', 'max:2048'],
             'supporting_file' => ['nullable', 'file', 'max:8192'],
         ]);
 

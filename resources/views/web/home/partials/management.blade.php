@@ -12,7 +12,7 @@
 @endphp
 <!-- Abstract background elements -->
 <div class="absolute inset-0 z-0">
-    <img src="{{ asset('media/siluet.jpg') }}" alt="Siluet Kabupaten Bandung" class="w-full h-full object-cover opacity-60">
+    <img src="{{ asset('media/siluet.jpg') }}" alt="Siluet Kabupaten Bandung" class="w-full h-full object-cover opacity-60" loading="lazy">
     <div class="absolute inset-0 bg-primary-container/60 mix-blend-multiply"></div>
     <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:40px_40px] opacity-10"></div>
     <div class="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-primary-container to-transparent"></div>

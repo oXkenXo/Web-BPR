@@ -11,19 +11,19 @@ enum PendidikanTerakhir: string
     case SMA = 'sma';
     case D3 = 'd3';
     case S1 = 's1';
-    case S2 = 's2';
-    case S3 = 's3';
+    case S2_S3 = 's2_s3';
+    case LAINNYA = 'lainnya';
 
     public function label(): string
     {
         return match($this) {
-            self::SD => 'SD',
-            self::SMP => 'SMP',
-            self::SMA => 'SMA',
-            self::D3 => 'D3',
+            self::SD => 'SD dan Sederajat',
+            self::SMP => 'SLTP dan Sederajat',
+            self::SMA => 'SMU dan Sederajat',
+            self::D3 => 'Diploma',
             self::S1 => 'S1 Sarjana',
-            self::S2 => 'S2 Magister',
-            self::S3 => 'S3 Doktor',
+            self::S2_S3 => 'S2/S3/Master/Doktor',
+            self::LAINNYA => 'Lainnya',
         };
     }
 }

@@ -1,7 +1,7 @@
     @if ($latestNews->isNotEmpty())
         <section class="bg-gray-50 border-t border-gray-200/60 px-6 py-24 md:px-12 md:py-28">
             <div class="max-w-[1200px] mx-auto">
-                <div x-reveal class="flex flex-col gap-4 opacity-0 translate-y-6 transition-all duration-700 ease-out-expo sm:flex-row sm:items-end sm:justify-between mb-14">
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-14">
                     <h2 class="text-[36px] font-sans font-extrabold text-primary-900 m-0 max-w-xl leading-[1.2]">Kabar terbaru dari kami</h2>
                     <a href="{{ route('news.index') }}"
                        class="inline-flex items-center gap-2 whitespace-nowrap text-primary-700 font-bold text-[15px] group hover:text-secondary-600 transition-colors">
@@ -13,9 +13,7 @@
                 <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($latestNews as $news)
                         <a href="{{ route('news.show', $news->slug) }}"
-                           x-reveal
-                           class="group flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-100 opacity-0 translate-y-6 shadow-md transition-all duration-500 ease-out-expo hover:shadow-xl hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-                           style="transition-delay: {{ $loop->index * 100 }}ms">
+                           class="group flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-md transition-all duration-500 hover:shadow-xl hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
                             <div class="w-full h-[220px] overflow-hidden bg-gray-100">
                                 <img src="{{ $news->image_url }}" alt="{{ $news->title }}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-110">
                             </div>

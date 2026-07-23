@@ -4,13 +4,22 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#004d4d">
 
     <title>{{ config('app.name', 'BPR Kerta Raharja') }}</title>
 
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <!-- Material Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <!-- Preconnect to Google Fonts for faster load -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Google Fonts with display=swap for non-blocking -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <!-- Material Icons with display=swap for non-blocking -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    </noscript>
 
     <!-- Scripts and Styles -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -43,6 +52,13 @@
         html {
             scroll-behavior: smooth;
         }
+        .reveal-active {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+        img {
+            /* Images load efficiently with lazy loading attributes */
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-primary/20 selection:text-primary">
@@ -54,54 +70,5 @@
     </main>
 
     <x-layout.footer />
-
-    <!-- Script for animations and navbar interaction -->
-    <script>
-        // Header scroll interaction
-        const header = document.getElementById('main-header');
-        window.addEventListener('scroll', () => {
-            if (header) {
-                if (window.scrollY > 40) {
-                    header.classList.remove('py-6');
-                    header.classList.add('py-3');
-                } else {
-                    header.classList.add('py-6');
-                    header.classList.remove('py-3');
-                }
-            }
-        });
-
-        // Fade-in on scroll animation
-        const revealElements = document.querySelectorAll('section > div');
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('reveal-active');
-                }
-            });
-        }, observerOptions);
-
-        revealElements.forEach(el => {
-            el.style.opacity = "0";
-            el.style.transform = "translateY(30px)";
-            el.style.transition = "all 1s cubic-bezier(0.22, 1, 0.36, 1)";
-            revealObserver.observe(el);
-        });
-
-        // Global reveal class style injector
-        const style = document.createElement('style');
-        style.innerHTML = `
-            .reveal-active {
-                opacity: 1 !important;
-                transform: translateY(0) !important;
-            }
-        `;
-        document.head.appendChild(style);
-    </script>
 </body>
 </html>

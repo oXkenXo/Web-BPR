@@ -21,6 +21,7 @@ class ProductObserver
     {
         Cache::forget('products.loans');
         Cache::forget('products.savings');
+        Cache::forget('eform.products');
     }
 
     public function deleted(Product $product): void
@@ -28,5 +29,6 @@ class ProductObserver
         $this->removeImage($product);
         Cache::forget('products.loans');
         Cache::forget('products.savings');
+        Cache::forget('eform.products');
     }
 }
