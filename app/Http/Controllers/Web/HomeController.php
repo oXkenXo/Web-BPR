@@ -30,7 +30,7 @@ class HomeController extends Controller
         $featuredProducts = $this->productService->getLoans()
             ->merge($this->productService->getSavings())
             ->take(3);
-        $promotions = $this->promotionService->getActivePromotions()->take(2);
+        $promotions = $this->promotionService->getActivePromotions()->take(4);
         $companyProfile = $this->companyProfileService->getActive();
         $services = $this->layananService->getActive();
         $komisaris = $this->boardMemberService->getKomisaris();

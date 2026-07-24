@@ -23,6 +23,7 @@ Route::get('/promo/{slug}', [PromotionController::class, 'show'])->name('promoti
 
 Route::get('/berita', [NewsController::class, 'index'])->name('news.index');
 Route::get('/berita/{slug}', [NewsController::class, 'show'])->name('news.show');
+Route::get('/informasi/kategori/{slug}', [NewsController::class, 'category'])->name('news.category');
 
 Route::get('/kantor-cabang', [BranchController::class, 'index'])->name('branches.index');
 
@@ -44,6 +45,6 @@ Route::get('/layanan', [LayananController::class, 'index'])->name('layanan.index
 Route::view('/layanan/jemput-dana', 'web.layanan.jemput-dana')->name('layanan.jemput-dana');
 Route::view('/layanan/customer-services', 'web.layanan.customer-services')->name('layanan.customer-services');
 Route::view('/layanan/simulasi-pinjaman', 'web.layanan.simulasi-pinjaman')->name('layanan.simulasi-pinjaman');
-Route::view('/informasi', 'web.informasi.index')->name('informasi.index');
+Route::get('/informasi', [NewsController::class, 'informasi'])->name('informasi.index');
 
 require __DIR__.'/auth.php';

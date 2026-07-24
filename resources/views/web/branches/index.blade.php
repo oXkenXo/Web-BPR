@@ -9,7 +9,7 @@
                     <p class="text-center text-gray-500 font-medium text-lg">Data jaringan kantor cabang belum tersedia.</p>
                 </div>
             @else
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     @foreach ($branches as $branch)
                         <div class="group bg-white rounded-3xl shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 border border-gray-100 overflow-hidden flex flex-col h-full">
                             

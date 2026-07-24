@@ -1,5 +1,5 @@
 <!-- Team Section -->
-<section class="py-20 px-6 md:px-12 bg-primary-container relative overflow-hidden">
+<section id="pengurus" class="py-20 px-6 md:px-12 bg-primary-container relative overflow-hidden scroll-mt-32">
 @php
     $imageMap = [
         'Drs. H. Idat Mustari Sutarya, S.H., M.H' => 'komisaris utama.png',

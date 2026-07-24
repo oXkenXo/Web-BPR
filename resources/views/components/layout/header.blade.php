@@ -46,7 +46,7 @@
 
                     <!-- Tentang Kami (Dropdown) -->
                     <li class="relative" @mouseenter="hovered = 'tentang-kami'" @mouseleave="hovered = null">
-                        <a href="{{ route('tentang-kami.index') }}" 
+                        <a href="{{ url('/#tentang-kami') }}" 
                            class="relative flex items-center justify-center gap-1.5 rounded-lg px-6 py-2.5 text-sm font-semibold transition-all duration-200"
                            :class="(activeMenu === 'tentang-kami' && !hovered) || hovered === 'tentang-kami' ? 'text-primary bg-primary/10' : 'text-gray-700 hover:text-primary hover:bg-gray-50'">
                             Tentang kami
@@ -73,8 +73,8 @@
                              x-transition:leave-start="opacity-100 translate-y-0 scale-100"
                              x-transition:leave-end="opacity-0 translate-y-2 scale-95"
                              class="absolute left-0 top-full mt-3 w-64 rounded-xl bg-white border border-gray-100 shadow-xl p-2 flex flex-col gap-0.5 z-50">
-                            <a href="{{ route('tentang-kami.index') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->routeIs('tentang-kami.index') ? 'bg-primary/10 text-primary font-bold' : '' }}">Tentang Kami</a>
-                            <a href="{{ route('tentang-kami.pengurus') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->routeIs('tentang-kami.pengurus') ? 'bg-primary/10 text-primary font-bold' : '' }}">Pengurus</a>
+                            <a href="{{ url('/#tentang-kami') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->is('/') || request()->routeIs('home') ? '' : '' }}">Tentang Kami</a>
+                            <a href="{{ url('/#pengurus') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors">Pengurus</a>
                             <a href="{{ route('reports.index') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->routeIs('reports.*') ? 'bg-primary/10 text-primary font-bold' : '' }}">Laporan Keuangan</a>
                             <a href="{{ route('promotions.index') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->routeIs('promotions.*') ? 'bg-primary/10 text-primary font-bold' : '' }}">Promo Produk</a>
                         </div>
@@ -133,9 +133,12 @@
                     <!-- Informasi -->
                     <li class="relative" @mouseenter="hovered = 'informasi'" @mouseleave="hovered = null">
                         <a href="{{ route('informasi.index') }}" 
-                           class="relative flex items-center justify-center rounded-lg px-6 py-2.5 text-sm font-semibold transition-all duration-200"
+                           class="relative flex items-center justify-center gap-1.5 rounded-lg px-6 py-2.5 text-sm font-semibold transition-all duration-200"
                            :class="(activeMenu === 'informasi' && !hovered) || hovered === 'informasi' ? 'text-primary bg-primary/10' : 'text-gray-700 hover:text-primary hover:bg-gray-50'">
                             Informasi
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 transition-transform duration-300" :class="{ 'rotate-180': hovered === 'informasi' }" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
                         </a>
                         <div x-show="activeMenu === 'informasi' || hovered === 'informasi'" 
                              x-transition:enter="transition-all duration-300 ease-out transform origin-center"
@@ -145,6 +148,22 @@
                              x-transition:leave-start="opacity-100 scale-x-100"
                              x-transition:leave-end="opacity-0 scale-x-0"
                              class="absolute -bottom-1 left-4 right-4 h-1 bg-primary rounded-full shadow-[0_2px_8px_rgba(0,77,77,0.4)]"></div>
+
+                        <!-- Dropdown Menu -->
+                        <div x-show="hovered === 'informasi'" 
+                             x-cloak
+                             x-transition:enter="transition ease-out duration-200"
+                             x-transition:enter-start="opacity-0 translate-y-2 scale-95"
+                             x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                             x-transition:leave="transition ease-in duration-150"
+                             x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                             x-transition:leave-end="opacity-0 translate-y-2 scale-95"
+                             class="absolute left-0 top-full mt-3 w-64 rounded-xl bg-white border border-gray-100 shadow-xl p-2 flex flex-col gap-0.5 z-50">
+                            <a href="{{ route('news.category', 'berita-ekonomi') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->is('informasi/kategori/berita-ekonomi') ? 'bg-primary/10 text-primary font-bold' : '' }}">Berita Ekonomi</a>
+                            <a href="{{ route('news.category', 'berita-publik') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->is('informasi/kategori/berita-publik') ? 'bg-primary/10 text-primary font-bold' : '' }}">Berita Publik</a>
+                            <a href="{{ route('promotions.index') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->routeIs('promotions.*') ? 'bg-primary/10 text-primary font-bold' : '' }}">Promo</a>
+                            <a href="{{ route('informasi.index') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors border-t border-gray-100 mt-1 pt-2 {{ request()->routeIs('informasi.index') ? 'bg-primary/10 text-primary font-bold' : '' }}">Pusat Informasi</a>
+                        </div>
                     </li>
                 </ul>
             </nav>
@@ -166,15 +185,19 @@
             <nav class="flex flex-col">
                 <a href="{{ route('home') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('home') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-700 hover:bg-gray-50' }}">Home</a>
                 <span class="px-4 pt-3 pb-1 text-xs font-bold text-gray-400">Tentang kami</span>
-                <a href="{{ route('tentang-kami.index') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('tentang-kami.index') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Tentang Kami</a>
-                <a href="{{ route('tentang-kami.pengurus') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('tentang-kami.pengurus') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Pengurus</a>
+                <a href="{{ url('/#tentang-kami') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors text-gray-600 hover:text-primary hover:bg-gray-50">Tentang Kami</a>
+                <a href="{{ url('/#pengurus') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors text-gray-600 hover:text-primary hover:bg-gray-50">Pengurus</a>
                 <a href="{{ route('reports.index') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('reports.*') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Laporan Keuangan</a>
                 <a href="{{ route('promotions.index') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('promotions.*') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Promo Produk</a>
                 <span class="px-4 pt-3 pb-1 text-xs font-bold text-gray-400">Produk</span>
                 <a href="/produk/loan" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->is('produk/loan') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Pinjaman</a>
                 <a href="/produk/saving" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->is('produk/saving') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Simpanan</a>
                 <a href="{{ url('/#layanan') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors mt-2 {{ request()->routeIs('layanan.*') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-700 hover:text-primary hover:bg-gray-50' }}">Layanan</a>
-                <a href="{{ route('informasi.index') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('informasi.*') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-700 hover:text-primary hover:bg-gray-50' }}">Informasi</a>
+                <span class="px-4 pt-3 pb-1 text-xs font-bold text-gray-400">Informasi</span>
+                <a href="{{ route('news.category', 'berita-ekonomi') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->is('informasi/kategori/berita-ekonomi') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Berita Ekonomi</a>
+                <a href="{{ route('news.category', 'berita-publik') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->is('informasi/kategori/berita-publik') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Berita Publik</a>
+                <a href="{{ route('promotions.index') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('promotions.*') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Promo</a>
+                <a href="{{ route('informasi.index') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('informasi.index') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-700 hover:text-primary hover:bg-gray-50' }}">Pusat Informasi</a>
                 <a href="{{ route('eform.create') }}" class="mt-3 bg-primary text-white px-6 md:px-7 py-3 rounded-lg font-sans text-sm font-bold shadow-md hover:bg-primary-container hover:-translate-y-0.5 transition-all duration-300 text-center">Buka Rekening</a>
             </nav>
         </div>

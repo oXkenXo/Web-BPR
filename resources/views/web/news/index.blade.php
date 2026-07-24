@@ -17,7 +17,7 @@
                                 <h3 class="text-lg font-bold text-gray-900 mb-2">{{ $item->title }}</h3>
                                 <p class="text-sm text-gray-600 mb-4">{{ \App\Support\FormatHelper::excerpt($item->excerpt ?: $item->content, 100) }}</p>
                                 <a href="{{ route('news.show', $item->slug) }}" class="text-primary-600 font-semibold text-sm">
-                                    Baca Selengkapnya &rarr;
+                                    Baca Selengkapnya
                                 </a>
                             </div>
                         </div>

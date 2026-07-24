@@ -21,26 +21,10 @@
             </a>
         </div>
 
-        @php
-            // Ensure there are 4 items for layout demonstration
-            $displayPromotions = clone $promotions;
-            if ($displayPromotions->count() < 4) {
-                $needed = 4 - $displayPromotions->count();
-                for ($i = 0; $i < $needed; $i++) {
-                    $displayPromotions->push((object)[
-                        'title' => 'Promo Spesial BPR KR ' . ($i + 1),
-                        'slug' => '#',
-                        'start_date' => now(),
-                        'end_date' => now()->addDays(30),
-                    ]);
-                }
-            }
-        @endphp
-
         <!-- 4-Column Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
-            @foreach ($displayPromotions as $index => $promo)
-            <a href="{{ $promo->slug !== '#' ? route('promotions.show', $promo->slug) : '#' }}"
+            @foreach ($promotions as $index => $promo)
+            <a href="{{ route('promotions.show', $promo->slug) }}"
                class="group bg-white rounded-2xl overflow-hidden border border-primary-100 shadow-[0_8px_30px_rgb(0,61,61,0.08)] hover:shadow-[0_20px_45px_rgb(0,61,61,0.16)] hover:border-primary/40 transition-all duration-500 flex flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
 
                 <!-- Image Banner -->
@@ -70,7 +54,7 @@
 
                     <!-- Card Footer (Button & Socials) -->
                     <div class="mt-auto pt-4 border-t border-gray-100 flex flex-col gap-4">
-                        <span class="bg-primary text-white px-5 py-2 w-full rounded-xl font-bold text-[13px] shadow-sm flex items-center justify-center group-hover:bg-[#005371] transition-colors">
+                        <span class="bg-primary text-white px-5 py-2 w-full rounded-lg font-bold text-[13px] shadow-sm flex items-center justify-center group-hover:bg-[#005371] transition-colors">
                             Cek Detail Promo
                         </span>
                         

@@ -13,11 +13,15 @@ class ProductController extends Controller
 
     public function index(string $type)
     {
-        abort_unless(in_array($type, ['loan', 'saving']), 404);
+        abort_unless(in_array($type, ['pinjaman', 'simpanan', 'loan', 'saving']), 404);
         
-        $products = $type === 'loan'
+        $dbType = in_array($type, ['pinjaman', 'loan']) ? 'loan' : 'saving';
+
+        $products = $dbType === 'loan'
             ? $this->productService->getLoans()
             : $this->productService->getSavings();
+            
+        $type = in_array($type, ['pinjaman', 'loan']) ? 'pinjaman' : 'simpanan';
 
         return view('web.products.index', compact('products', 'type'));
     }

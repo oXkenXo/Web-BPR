@@ -5,6 +5,5 @@
     @include('web.home.partials.promo')
     @include('web.home.partials.about')
     @include('web.home.partials.services')
-    @include('web.home.partials.news')
     @include('web.home.partials.management')
 </x-layout.app>

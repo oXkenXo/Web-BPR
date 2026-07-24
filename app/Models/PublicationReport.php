@@ -26,4 +26,23 @@ class PublicationReport extends Model
             'published_at' => 'datetime',
         ];
     }
+
+    public function getFileSizeAttribute(): string
+    {
+        if ($this->pdf_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($this->pdf_path)) {
+            $bytes = \Illuminate\Support\Facades\Storage::disk('public')->size($this->pdf_path);
+            if ($bytes >= 1048576) {
+                return number_format($bytes / 1048576, 2) . ' mb';
+            } elseif ($bytes >= 1024) {
+                return number_format($bytes / 1024, 2) . ' kb';
+            } elseif ($bytes > 1) {
+                return $bytes . ' bytes';
+            } elseif ($bytes == 1) {
+                return $bytes . ' byte';
+            } else {
+                return '0 bytes';
+            }
+        }
+        return 'N/A';
+    }
 }
