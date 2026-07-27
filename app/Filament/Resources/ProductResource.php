@@ -24,14 +24,11 @@ class ProductResource extends Resource
         return $form
             ->schema([
                 Forms\Components\TextInput::make('type')
-                    ->required()
-                    ->maxLength(255),
+                    ->required(),
                 Forms\Components\TextInput::make('name')
-                    ->required()
-                    ->maxLength(255),
+                    ->required(),
                 Forms\Components\TextInput::make('slug')
-                    ->required()
-                    ->maxLength(255),
+                    ->required(),
                 Forms\Components\Textarea::make('description')
                     ->columnSpanFull(),
                 Forms\Components\Textarea::make('features')
@@ -41,9 +38,7 @@ class ProductResource extends Resource
                 Forms\Components\Textarea::make('terms')
                     ->columnSpanFull(),
                 Forms\Components\FileUpload::make('image_path')
-                    ->image()
-                    ->directory('products')
-                    ->disk('public'),
+                    ->image(),
                 Forms\Components\Toggle::make('is_active')
                     ->required(),
             ]);

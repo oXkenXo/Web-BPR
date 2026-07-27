@@ -2,45 +2,41 @@
 
 namespace App\Filament\Resources;
 
-use App\Enums\BoardMemberType;
 use App\Filament\Resources\BoardMemberResource\Pages;
+use App\Filament\Resources\BoardMemberResource\RelationManagers;
 use App\Models\BoardMember;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class BoardMemberResource extends Resource
 {
     protected static ?string $model = BoardMember::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-user-group';
+    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                Forms\Components\Select::make('type')
-                    ->options(collect(BoardMemberType::cases())->mapWithKeys(fn ($case) => [$case->value => $case->label()]))
+                Forms\Components\TextInput::make('type')
                     ->required(),
                 Forms\Components\TextInput::make('name')
-                    ->required()
-                    ->maxLength(255),
-                Forms\Components\TextInput::make('position')
-                    ->required()
-                    ->maxLength(255),
-                Forms\Components\FileUpload::make('image_path')
-                    ->image()
-                    ->directory('board-members')
-                    ->disk('public'),
-                Forms\Components\TextInput::make('sort_order')
-                    ->numeric()
-                    ->default(0)
                     ->required(),
-                Forms\Components\Toggle::make('is_active')
+                Forms\Components\TextInput::make('position')
+                    ->required(),
+                Forms\Components\FileUpload::make('image_path')
+                    ->image(),
+                Forms\Components\TextInput::make('sort_order')
                     ->required()
-                    ->default(true),
+                    ->numeric()
+                    ->default(0),
+                Forms\Components\Toggle::make('is_active')
+                    ->required(),
             ]);
     }
 
@@ -49,7 +45,6 @@ class BoardMemberResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('type')
-                    ->formatStateUsing(fn (BoardMemberType $state) => $state->label())
                     ->searchable(),
                 Tables\Columns\TextColumn::make('name')
                     ->searchable(),
@@ -70,7 +65,6 @@ class BoardMemberResource extends Resource
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
-            ->defaultSort('sort_order')
             ->filters([
                 //
             ])

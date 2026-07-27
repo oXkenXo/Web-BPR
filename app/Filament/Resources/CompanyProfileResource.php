@@ -3,28 +3,28 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\CompanyProfileResource\Pages;
+use App\Filament\Resources\CompanyProfileResource\RelationManagers;
 use App\Models\CompanyProfile;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class CompanyProfileResource extends Resource
 {
     protected static ?string $model = CompanyProfile::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-building-office-2';
-
-    protected static ?string $navigationLabel = 'Profil Perusahaan';
+    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
                 Forms\Components\TextInput::make('title')
-                    ->required()
-                    ->maxLength(255),
+                    ->required(),
                 Forms\Components\Textarea::make('content')
                     ->required()
                     ->columnSpanFull(),
@@ -33,12 +33,9 @@ class CompanyProfileResource extends Resource
                 Forms\Components\Textarea::make('mission')
                     ->columnSpanFull(),
                 Forms\Components\FileUpload::make('image_path')
-                    ->image()
-                    ->directory('company-profiles')
-                    ->disk('public'),
+                    ->image(),
                 Forms\Components\Toggle::make('is_active')
-                    ->required()
-                    ->default(true),
+                    ->required(),
             ]);
     }
 
@@ -48,11 +45,17 @@ class CompanyProfileResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('title')
                     ->searchable(),
+                Tables\Columns\ImageColumn::make('image_path'),
                 Tables\Columns\IconColumn::make('is_active')
                     ->boolean(),
+                Tables\Columns\TextColumn::make('created_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('updated_at')
                     ->dateTime()
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 //

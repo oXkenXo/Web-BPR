@@ -3,50 +3,37 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\ServiceResource\Pages;
+use App\Filament\Resources\ServiceResource\RelationManagers;
 use App\Models\Service;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class ServiceResource extends Resource
 {
     protected static ?string $model = Service::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-briefcase';
-
-    /**
-     * Restricted to icons already used in the "Layanan" section on the
-     * homepage so the icon always resolves to a real heroicon component.
-     */
-    private const ICON_OPTIONS = [
-        'credit-card' => 'Kartu / ATM',
-        'bolt' => 'Cepat / Instan',
-        'user-group' => 'Layanan Pelanggan',
-        'map-pin' => 'Jaringan / Lokasi',
-        'banknotes' => 'Simpan Pinjam',
-        'shield-check' => 'Keamanan',
-    ];
+    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
                 Forms\Components\TextInput::make('title')
-                    ->required()
-                    ->maxLength(255),
+                    ->required(),
                 Forms\Components\Textarea::make('description')
                     ->columnSpanFull(),
-                Forms\Components\Select::make('icon')
-                    ->options(self::ICON_OPTIONS),
+                Forms\Components\TextInput::make('icon'),
                 Forms\Components\TextInput::make('sort_order')
-                    ->numeric()
-                    ->default(0)
-                    ->required(),
-                Forms\Components\Toggle::make('is_active')
                     ->required()
-                    ->default(true),
+                    ->numeric()
+                    ->default(0),
+                Forms\Components\Toggle::make('is_active')
+                    ->required(),
             ]);
     }
 
@@ -56,7 +43,8 @@ class ServiceResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('title')
                     ->searchable(),
-                Tables\Columns\TextColumn::make('icon'),
+                Tables\Columns\TextColumn::make('icon')
+                    ->searchable(),
                 Tables\Columns\TextColumn::make('sort_order')
                     ->numeric()
                     ->sortable(),
@@ -71,7 +59,6 @@ class ServiceResource extends Resource
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
-            ->defaultSort('sort_order')
             ->filters([
                 //
             ])

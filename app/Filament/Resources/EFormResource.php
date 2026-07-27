@@ -2,17 +2,6 @@
 
 namespace App\Filament\Resources;
 
-use App\Enums\Agama;
-use App\Enums\EFormStatus;
-use App\Enums\JenisIdentitas;
-use App\Enums\JenisKelamin;
-use App\Enums\Kewarganegaraan;
-use App\Enums\PekerjaanSekarang;
-use App\Enums\PendidikanTerakhir;
-use App\Enums\PenghasilanRange;
-use App\Enums\ProductType;
-use App\Enums\StatusPerkawinan;
-use App\Enums\StatusTempatTinggal;
 use App\Filament\Resources\EFormResource\Pages;
 use App\Filament\Resources\EFormResource\RelationManagers;
 use App\Models\EForm;
@@ -21,6 +10,8 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class EFormResource extends Resource
 {
@@ -28,128 +19,64 @@ class EFormResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    private static function enumOptions(string $enumClass): array
-    {
-        return collect($enumClass::cases())->mapWithKeys(fn ($case) => [$case->value => $case->label()])->toArray();
-    }
-
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Produk & Cabang')
-                    ->schema([
-                        Forms\Components\Select::make('type')
-                            ->options(collect(ProductType::cases())->mapWithKeys(fn ($case) => [$case->value => $case->label()]))
-                            ->required(),
-                        Forms\Components\Select::make('product_id')
-                            ->relationship('product', 'name'),
-                        Forms\Components\Select::make('branch_id')
-                            ->label('Kantor Cabang Terdekat')
-                            ->relationship('branch', 'name'),
-                    ])->columns(3),
-
-                Forms\Components\Section::make('Data Pribadi')
-                    ->schema([
-                        Forms\Components\Select::make('kewarganegaraan')
-                            ->options(self::enumOptions(Kewarganegaraan::class))
-                            ->default('wni')
-                            ->required(),
-                        Forms\Components\Select::make('jenis_identitas')
-                            ->options(self::enumOptions(JenisIdentitas::class))
-                            ->default('ktp')
-                            ->required(),
-                        Forms\Components\TextInput::make('nik')
-                            ->label('No Identitas')
-                            ->required()
-                            ->maxLength(16),
-                        Forms\Components\DatePicker::make('tanggal_lahir'),
-                        Forms\Components\TextInput::make('full_name')
-                            ->label('Nama Nasabah')
-                            ->required()
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('tempat_lahir')
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('nama_ibu_kandung')
-                            ->maxLength(255),
-                        Forms\Components\Select::make('jenis_kelamin')
-                            ->options(self::enumOptions(JenisKelamin::class)),
-                        Forms\Components\Select::make('pendidikan_terakhir')
-                            ->options(self::enumOptions(PendidikanTerakhir::class)),
-                        Forms\Components\Select::make('agama')
-                            ->options(self::enumOptions(Agama::class)),
-                        Forms\Components\Select::make('status_perkawinan')
-                            ->options(self::enumOptions(StatusPerkawinan::class)),
-                    ])->columns(3),
-
-                Forms\Components\Section::make('Informasi Kontak')
-                    ->schema([
-                        Forms\Components\TextInput::make('phone')
-                            ->label('Telepon Seluler')
-                            ->tel()
-                            ->required()
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('email')
-                            ->email()
-                            ->maxLength(255),
-                        Forms\Components\Textarea::make('address')
-                            ->label('Alamat Sesuai Identitas')
-                            ->required()
-                            ->columnSpanFull(),
-                        Forms\Components\TextInput::make('provinsi')
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('kota')
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('kecamatan')
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('kelurahan')
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('kode_pos')
-                            ->maxLength(255),
-                        Forms\Components\Select::make('status_tempat_tinggal')
-                            ->options(self::enumOptions(StatusTempatTinggal::class)),
-                    ])->columns(3),
-
-                Forms\Components\Section::make('Data Pekerjaan')
-                    ->schema([
-                        Forms\Components\Select::make('occupation')
-                            ->label('Pekerjaan Sekarang')
-                            ->options(self::enumOptions(PekerjaanSekarang::class)),
-                        Forms\Components\TextInput::make('bidang_pekerjaan')
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('jabatan')
-                            ->maxLength(255),
-                        Forms\Components\Select::make('penghasilan_per_bulan')
-                            ->options(self::enumOptions(PenghasilanRange::class)),
-                        Forms\Components\TextInput::make('sumber_penghasilan')
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('tahun_mulai_kerja')
-                            ->numeric(),
-                        Forms\Components\TextInput::make('nama_perusahaan')
-                            ->maxLength(255),
-                        Forms\Components\Textarea::make('alamat_perusahaan')
-                            ->columnSpanFull(),
-                        Forms\Components\TextInput::make('provinsi_perusahaan')
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('kota_perusahaan')
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('kecamatan_perusahaan')
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('kelurahan_perusahaan')
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('kode_pos_perusahaan')
-                            ->maxLength(255),
-                    ])->columns(3),
-
-                Forms\Components\Section::make('Status Pengajuan')
-                    ->schema([
-                        Forms\Components\Select::make('status')
-                            ->options(self::enumOptions(EFormStatus::class))
-                            ->default('pending')
-                            ->required(),
-                        Forms\Components\Toggle::make('terms_accepted')
-                            ->label('Syarat & Ketentuan Disetujui'),
-                    ])->columns(2),
+                Forms\Components\TextInput::make('type')
+                    ->required(),
+                Forms\Components\Select::make('product_id')
+                    ->relationship('product', 'name'),
+                Forms\Components\TextInput::make('full_name')
+                    ->required(),
+                Forms\Components\TextInput::make('nik')
+                    ->required(),
+                Forms\Components\TextInput::make('phone')
+                    ->tel()
+                    ->required(),
+                Forms\Components\TextInput::make('email')
+                    ->email(),
+                Forms\Components\Textarea::make('address')
+                    ->required()
+                    ->columnSpanFull(),
+                Forms\Components\TextInput::make('occupation'),
+                Forms\Components\TextInput::make('status')
+                    ->required(),
+                Forms\Components\Select::make('branch_id')
+                    ->relationship('branch', 'name'),
+                Forms\Components\TextInput::make('kewarganegaraan')
+                    ->required(),
+                Forms\Components\TextInput::make('jenis_identitas')
+                    ->required(),
+                Forms\Components\DatePicker::make('tanggal_lahir'),
+                Forms\Components\TextInput::make('tempat_lahir'),
+                Forms\Components\TextInput::make('nama_ibu_kandung'),
+                Forms\Components\TextInput::make('jenis_kelamin'),
+                Forms\Components\TextInput::make('pendidikan_terakhir'),
+                Forms\Components\TextInput::make('agama'),
+                Forms\Components\TextInput::make('status_perkawinan'),
+                Forms\Components\TextInput::make('provinsi'),
+                Forms\Components\TextInput::make('kota'),
+                Forms\Components\TextInput::make('kecamatan'),
+                Forms\Components\TextInput::make('kelurahan'),
+                Forms\Components\TextInput::make('kode_pos'),
+                Forms\Components\TextInput::make('status_tempat_tinggal'),
+                Forms\Components\TextInput::make('bidang_pekerjaan'),
+                Forms\Components\TextInput::make('jabatan'),
+                Forms\Components\TextInput::make('penghasilan_per_bulan'),
+                Forms\Components\TextInput::make('sumber_penghasilan'),
+                Forms\Components\TextInput::make('tahun_mulai_kerja')
+                    ->numeric(),
+                Forms\Components\TextInput::make('nama_perusahaan'),
+                Forms\Components\Textarea::make('alamat_perusahaan')
+                    ->columnSpanFull(),
+                Forms\Components\TextInput::make('provinsi_perusahaan'),
+                Forms\Components\TextInput::make('kota_perusahaan'),
+                Forms\Components\TextInput::make('kecamatan_perusahaan'),
+                Forms\Components\TextInput::make('kelurahan_perusahaan'),
+                Forms\Components\TextInput::make('kode_pos_perusahaan'),
+                Forms\Components\Toggle::make('terms_accepted')
+                    ->required(),
             ]);
     }
 
@@ -160,14 +87,11 @@ class EFormResource extends Resource
                 Tables\Columns\TextColumn::make('type')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('product.name')
-                    ->sortable(),
-                Tables\Columns\TextColumn::make('branch.name')
-                    ->label('Kantor Cabang')
+                    ->numeric()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('full_name')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('nik')
-                    ->label('No Identitas')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('phone')
                     ->searchable(),
@@ -176,7 +100,6 @@ class EFormResource extends Resource
                 Tables\Columns\TextColumn::make('occupation')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('status')
-                    ->badge()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
@@ -186,6 +109,65 @@ class EFormResource extends Resource
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\TextColumn::make('branch.name')
+                    ->numeric()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('kewarganegaraan')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('jenis_identitas')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('tanggal_lahir')
+                    ->date()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('tempat_lahir')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('nama_ibu_kandung')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('jenis_kelamin')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('pendidikan_terakhir')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('agama')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('status_perkawinan')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('provinsi')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('kota')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('kecamatan')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('kelurahan')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('kode_pos')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('status_tempat_tinggal')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('bidang_pekerjaan')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('jabatan')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('penghasilan_per_bulan')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('sumber_penghasilan')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('tahun_mulai_kerja')
+                    ->numeric()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('nama_perusahaan')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('provinsi_perusahaan')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('kota_perusahaan')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('kecamatan_perusahaan')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('kelurahan_perusahaan')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('kode_pos_perusahaan')
+                    ->searchable(),
+                Tables\Columns\IconColumn::make('terms_accepted')
+                    ->boolean(),
             ])
             ->filters([
                 //
@@ -203,7 +185,7 @@ class EFormResource extends Resource
     public static function getRelations(): array
     {
         return [
-            RelationManagers\MediaRelationManager::class,
+            //
         ];
     }
 

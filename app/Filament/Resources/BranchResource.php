@@ -24,20 +24,15 @@ class BranchResource extends Resource
         return $form
             ->schema([
                 Forms\Components\TextInput::make('name')
-                    ->required()
-                    ->maxLength(255),
+                    ->required(),
                 Forms\Components\TextInput::make('type')
-                    ->required()
-                    ->maxLength(255)
-                    ->default('branch'),
+                    ->required(),
                 Forms\Components\Textarea::make('address')
                     ->columnSpanFull(),
                 Forms\Components\TextInput::make('phone')
-                    ->tel()
-                    ->maxLength(255),
+                    ->tel(),
                 Forms\Components\TextInput::make('email')
-                    ->email()
-                    ->maxLength(255),
+                    ->email(),
                 Forms\Components\Textarea::make('map_url')
                     ->columnSpanFull(),
             ]);

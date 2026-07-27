@@ -24,18 +24,14 @@ class ContactMessageResource extends Resource
         return $form
             ->schema([
                 Forms\Components\TextInput::make('name')
-                    ->required()
-                    ->maxLength(255),
+                    ->required(),
                 Forms\Components\TextInput::make('email')
                     ->email()
-                    ->required()
-                    ->maxLength(255),
+                    ->required(),
                 Forms\Components\TextInput::make('phone')
-                    ->tel()
-                    ->maxLength(255),
+                    ->tel(),
                 Forms\Components\TextInput::make('subject')
-                    ->required()
-                    ->maxLength(255),
+                    ->required(),
                 Forms\Components\Textarea::make('message')
                     ->required()
                     ->columnSpanFull(),

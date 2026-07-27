@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources;
 
-use App\Enums\BannerPosition;
 use App\Filament\Resources\BannerResource\Pages;
 use App\Filament\Resources\BannerResource\RelationManagers;
 use App\Models\Banner;
@@ -24,28 +23,20 @@ class BannerResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('title')
-                    ->maxLength(255),
-                Forms\Components\TextInput::make('subtitle')
-                    ->maxLength(255),
+                Forms\Components\TextInput::make('title'),
+                Forms\Components\TextInput::make('subtitle'),
                 Forms\Components\FileUpload::make('image_path')
                     ->image()
-                    ->directory('banners')
-                    ->disk('public')
                     ->required(),
-                Forms\Components\TextInput::make('link_url')
-                    ->maxLength(255),
-                Forms\Components\Select::make('position')
-                    ->options(collect(BannerPosition::cases())->mapWithKeys(fn ($case) => [$case->value => $case->label()]))
-                    ->default('hero')
+                Forms\Components\TextInput::make('link_url'),
+                Forms\Components\TextInput::make('position')
                     ->required(),
                 Forms\Components\TextInput::make('sort_order')
                     ->required()
                     ->numeric()
                     ->default(0),
                 Forms\Components\Toggle::make('is_active')
-                    ->required()
-                    ->default(true),
+                    ->required(),
             ]);
     }
 

@@ -24,17 +24,12 @@ class PublicationReportResource extends Resource
         return $form
             ->schema([
                 Forms\Components\TextInput::make('title')
-                    ->required()
-                    ->maxLength(255),
+                    ->required(),
                 Forms\Components\TextInput::make('year')
                     ->required()
                     ->numeric(),
-                Forms\Components\TextInput::make('period')
-                    ->maxLength(255),
-                Forms\Components\FileUpload::make('pdf_path')
-                    ->directory('reports')
-                    ->disk('public')
-                    ->acceptedFileTypes(['application/pdf'])
+                Forms\Components\TextInput::make('period'),
+                Forms\Components\TextInput::make('pdf_path')
                     ->required(),
                 Forms\Components\DateTimePicker::make('published_at'),
             ]);
