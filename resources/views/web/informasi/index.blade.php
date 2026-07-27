@@ -5,7 +5,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-16 md:gap-20">
             
             <!-- Berita Ekonomi Section -->
-            <div class="relative bg-white rounded-3xl border border-gray-200/60 p-6 pt-12 md:p-10 md:pt-14 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+            <div class="relative bg-white rounded-lg border border-gray-200/60 p-6 pt-12 md:p-10 md:pt-14 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
                 <!-- Badge -->
                 <div class="absolute -top-4 left-6 md:left-10 inline-flex items-center justify-center px-6 py-2 rounded-lg border-2 border-white bg-primary text-white font-bold text-sm shadow-md">
                     Berita Ekonomi
@@ -16,7 +16,7 @@
                 @else
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
                         @foreach ($ekonomiNews as $item)
-                            <a href="{{ route('news.show', $item->slug) }}" class="group flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+                            <a href="{{ route('news.show', $item->slug) }}" class="group flex flex-col bg-white rounded-lg overflow-hidden border border-gray-100 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
                                 <div class="w-full h-48 md:h-52 overflow-hidden bg-gray-50">
                                     <img src="{{ asset($item->image_path ?: 'media/berita1.png') }}" alt="{{ $item->title }}" class="w-full h-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105">
                                 </div>
@@ -37,7 +37,7 @@
             </div>
 
             <!-- Berita Publik Section -->
-            <div class="relative bg-white rounded-3xl border border-gray-200/60 p-6 pt-12 md:p-10 md:pt-14 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+            <div class="relative bg-white rounded-lg border border-gray-200/60 p-6 pt-12 md:p-10 md:pt-14 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
                 <!-- Badge -->
                 <div class="absolute -top-4 left-6 md:left-10 inline-flex items-center justify-center px-6 py-2 rounded-lg border-2 border-white bg-primary text-white font-bold text-sm shadow-md">
                     Berita Publik
@@ -48,7 +48,7 @@
                 @else
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
                         @foreach ($publikNews as $item)
-                            <a href="{{ route('news.show', $item->slug) }}" class="group flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+                            <a href="{{ route('news.show', $item->slug) }}" class="group flex flex-col bg-white rounded-lg overflow-hidden border border-gray-100 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
                                 <div class="w-full h-48 md:h-52 overflow-hidden bg-gray-50">
                                     <img src="{{ asset($item->image_path ?: 'media/berita2.png') }}" alt="{{ $item->title }}" class="w-full h-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105">
                                 </div>
@@ -69,7 +69,7 @@
             </div>
 
             <!-- Promosi Section -->
-            <div class="relative bg-white rounded-3xl border border-gray-200/60 p-6 pt-12 md:p-10 md:pt-14 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+            <div class="relative bg-white rounded-lg border border-gray-200/60 p-6 pt-12 md:p-10 md:pt-14 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
                 <!-- Badge -->
                 <div class="absolute -top-4 left-6 md:left-10 inline-flex items-center justify-center px-6 py-2 rounded-lg border-2 border-white bg-primary text-white font-bold text-sm shadow-md">
                     Promosi Spesial
@@ -80,7 +80,7 @@
                 @else
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
                         @foreach ($promotions as $index => $promo)
-                            <a href="{{ route('promotions.show', $promo->slug) }}" class="group flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+                            <a href="{{ route('promotions.show', $promo->slug) }}" class="group flex flex-col bg-white rounded-lg overflow-hidden border border-gray-100 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
                                 <div class="w-full aspect-[4/3] overflow-hidden bg-gray-50 border-b border-gray-100">
                                     <img src="{{ asset($promo->image_path ?: 'media/promo' . (($index % 2) + 1) . '.png') }}" alt="{{ $promo->title }}" class="w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-105">
                                 </div>

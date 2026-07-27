@@ -16,4 +16,12 @@ enum ProductType: string
             self::SAVING => 'Simpanan / Tabungan',
         };
     }
+
+    public function slug(): string
+    {
+        return match($this) {
+            self::LOAN => 'pinjaman',
+            self::SAVING => 'simpanan',
+        };
+    }
 }

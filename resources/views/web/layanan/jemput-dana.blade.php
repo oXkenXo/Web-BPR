@@ -85,7 +85,7 @@
                 <!-- Kemudahan (large) -->
                 <div class="lg:col-span-2 bg-gradient-to-br from-white to-primary-50/60 p-8 lg:p-10 rounded-[2rem] border border-primary-100 shadow-[0_8px_30px_rgb(0,61,61,0.06)] hover:shadow-[0_20px_45px_rgb(0,61,61,0.14)] transition-all duration-500 hover:-translate-y-1">
                     <div class="flex items-center gap-4 mb-6">
-                        <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
+                        <div class="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                             <x-heroicon-o-hand-thumb-up class="w-7 h-7 text-primary" />
                         </div>
                         <h3 class="text-2xl font-bold font-sans text-gray-900">Kemudahan Operasional</h3>
@@ -117,7 +117,7 @@
                 <div class="bg-primary p-8 rounded-[2rem] shadow-lg text-white flex flex-col justify-between relative overflow-hidden">
                     <div class="absolute -bottom-16 -right-16 w-56 h-56 bg-secondary/20 rounded-full blur-3xl pointer-events-none"></div>
                     <div class="relative z-10">
-                        <div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center mb-6">
+                        <div class="w-14 h-14 rounded-lg bg-white/10 flex items-center justify-center mb-6">
                             <x-heroicon-o-finger-print class="w-7 h-7 text-secondary-300" />
                         </div>
                         <h3 class="text-2xl font-bold font-sans mb-3">Keamanan Berlapis</h3>
@@ -129,7 +129,7 @@
 
                 <!-- Transparansi -->
                 <div class="bg-gradient-to-br from-white to-secondary-50/60 p-8 rounded-[2rem] border border-secondary-100 shadow-[0_8px_30px_rgb(0,102,137,0.06)] hover:shadow-[0_20px_45px_rgb(0,102,137,0.14)] transition-all duration-500 hover:-translate-y-1">
-                    <div class="w-14 h-14 rounded-2xl bg-secondary/10 flex items-center justify-center mb-6">
+                    <div class="w-14 h-14 rounded-lg bg-secondary/10 flex items-center justify-center mb-6">
                         <x-heroicon-o-eye class="w-7 h-7 text-secondary" />
                     </div>
                     <h3 class="text-2xl font-bold font-sans text-gray-900 mb-3">Transparansi</h3>
@@ -141,7 +141,7 @@
                 <!-- Metode Penghitungan (wide) -->
                 <div class="lg:col-span-2 bg-gradient-to-br from-white to-primary-50/60 p-8 rounded-[2rem] border border-primary-100 shadow-[0_8px_30px_rgb(0,61,61,0.06)] hover:shadow-[0_20px_45px_rgb(0,61,61,0.14)] transition-all duration-500 hover:-translate-y-1">
                     <div class="flex items-center gap-4 mb-6">
-                        <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
+                        <div class="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                             <x-heroicon-o-calculator class="w-7 h-7 text-primary" />
                         </div>
                         <h3 class="text-2xl font-bold font-sans text-gray-900">Metode Penghitungan &amp; Jadwal</h3>
@@ -193,7 +193,7 @@
                         <div class="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-white border-2 border-primary/15 shadow-md flex items-center justify-center text-primary font-black z-10 group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all duration-300">
                             0{{ $index + 1 }}
                         </div>
-                        <div class="h-full bg-gradient-to-br from-white to-gray-50 border border-gray-100 rounded-2xl pt-11 pb-6 px-5 shadow-sm group-hover:shadow-lg transition-all duration-300">
+                        <div class="h-full bg-gradient-to-br from-white to-gray-50 border border-gray-100 rounded-lg pt-11 pb-6 px-5 shadow-sm group-hover:shadow-lg transition-all duration-300">
                             <div class="flex items-center justify-center gap-2 mb-2">
                                 <x-dynamic-component :component="'heroicon-o-' . $step['icon']" class="w-5 h-5 text-primary shrink-0" stroke-width="1.5" />
                                 <h4 class="font-bold font-sans text-gray-900">{{ $step['title'] }}</h4>

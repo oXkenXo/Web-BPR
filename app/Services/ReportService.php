@@ -18,11 +18,4 @@ class ReportService
                 ->groupBy('year');
         });
     }
-
-    public function getPaginated($perPage = 10)
-    {
-        return PublicationReport::orderByDesc('year')
-            ->orderByDesc('published_at')
-            ->paginate($perPage);
-    }
 }

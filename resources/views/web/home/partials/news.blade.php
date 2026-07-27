@@ -13,7 +13,7 @@
                 <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($latestNews as $news)
                         <a href="{{ route('news.show', $news->slug) }}"
-                           class="group flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-md transition-all duration-500 hover:shadow-xl hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+                           class="group flex flex-col bg-white rounded-lg overflow-hidden border border-gray-100 shadow-md transition-all duration-500 hover:shadow-xl hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
                             <div class="w-full h-[220px] overflow-hidden bg-gray-100">
                                 <img src="{{ $news->image_url }}" alt="{{ $news->title }}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-110">
                             </div>

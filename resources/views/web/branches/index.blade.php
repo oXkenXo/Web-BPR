@@ -4,14 +4,14 @@
     <section class="py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             @if ($branches->isEmpty())
-                <div class="flex flex-col items-center justify-center py-20 bg-white rounded-3xl shadow-sm border border-gray-100">
+                <div class="flex flex-col items-center justify-center py-20 bg-white rounded-lg shadow-sm border border-gray-100">
                     <svg class="w-16 h-16 text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
                     <p class="text-center text-gray-500 font-medium text-lg">Data jaringan kantor cabang belum tersedia.</p>
                 </div>
             @else
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     @foreach ($branches as $branch)
-                        <div class="group bg-white rounded-3xl shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 border border-gray-100 overflow-hidden flex flex-col h-full">
+                        <div class="group bg-white rounded-lg shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500 border border-primary/10 overflow-hidden flex flex-col h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                             
                             <!-- Branch Image -->
                             <div class="relative h-56 w-full overflow-hidden bg-gray-100">
@@ -23,7 +23,7 @@
                                     </div>
                                 @endif
                                 <div class="absolute top-4 left-4">
-                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-white/90 text-primary shadow-sm backdrop-blur-sm border border-white/50">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wide bg-white/90 text-primary shadow-sm backdrop-blur-sm border border-white/50">
                                         {{ $branch->type ?? 'Cabang' }}
                                     </span>
                                 </div>
@@ -58,7 +58,7 @@
                                 
                                 @if ($branch->map_url)
                                     <div class="mt-2">
-                                        <a href="{{ $branch->map_url }}" target="_blank" rel="noopener" class="inline-flex w-full items-center justify-center gap-2 px-4 py-3 bg-gray-50 hover:bg-primary hover:text-white rounded-xl text-primary font-bold text-sm transition-colors duration-300">
+                                        <a href="{{ $branch->map_url }}" target="_blank" rel="noopener" class="inline-flex w-full items-center justify-center gap-2 px-4 py-3 bg-gray-50 hover:bg-primary hover:text-white rounded-lg text-primary font-bold text-sm transition-colors duration-300">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path></svg>
                                             Lihat di Peta
                                         </a>

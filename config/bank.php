@@ -49,8 +49,8 @@ return [
         [
             'label' => 'Produk',
             'children' => [
-                ['label' => 'Pinjaman', 'url' => '/produk/loan'],
-                ['label' => 'Simpanan', 'url' => '/produk/saving'],
+                ['label' => 'Pinjaman', 'url' => '/produk/pinjaman'],
+                ['label' => 'Simpanan', 'url' => '/produk/simpanan'],
             ],
         ],
         ['label' => 'Layanan', 'route' => 'layanan.index'],

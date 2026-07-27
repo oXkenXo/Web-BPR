@@ -8,7 +8,7 @@
             @else
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
                     @foreach ($news as $item)
-                        <div class="rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+                        <div class="rounded-lg overflow-hidden shadow-lg border border-gray-100">
                             <div class="h-40 bg-cover bg-center" style="background-image: url('{{ $item->image_url }}')"></div>
                             <div class="p-6">
                                 @if ($item->published_at)

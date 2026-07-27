@@ -44,12 +44,12 @@
             @endif
 
             @if ($products->isEmpty())
-                <div class="bg-white rounded-2xl p-12 text-center shadow-sm border border-gray-200">
+                <div class="bg-white rounded-lg p-12 text-center shadow-sm border border-gray-200">
                     <p class="text-gray-500">Belum ada produk yang tersedia untuk diajukan saat ini.</p>
                 </div>
             @else
                 <!-- Form Card -->
-                <div class="bg-white rounded-3xl shadow-[0_20px_60px_rgba(0,61,61,0.08)] border border-gray-100 overflow-hidden relative -mt-8">
+                <div class="bg-white rounded-lg shadow-[0_20px_60px_rgba(0,61,61,0.08)] border border-gray-100 overflow-hidden relative -mt-8">
                     <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-primary via-secondary to-primary"></div>
 
                     <!-- Progress Tabs -->

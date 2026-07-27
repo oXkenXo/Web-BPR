@@ -7,6 +7,7 @@
     <meta name="theme-color" content="#004d4d">
 
     <title>{{ config('app.name', 'BPR Kerta Raharja') }}</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/KertaRaharja-cropped.png') }}">
 
     <!-- Preconnect to Google Fonts for faster load -->
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />

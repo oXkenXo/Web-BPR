@@ -39,7 +39,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
                 <!-- Hallo BKR -->
                 <a href="tel:0225893334" class="group bg-gradient-to-br from-white to-primary-50/60 p-8 rounded-[2rem] border border-primary-100 shadow-[0_8px_30px_rgb(0,61,61,0.06)] hover:shadow-[0_20px_45px_rgb(0,61,61,0.14)] transition-all duration-500 hover:-translate-y-1 block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                    <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 group-hover:bg-primary transition-colors duration-300">
+                    <div class="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-8 group-hover:bg-primary transition-colors duration-300">
                         <x-heroicon-o-phone class="w-7 h-7 text-primary group-hover:text-white transition-colors" stroke-width="1.5" />
                     </div>
                     <h4 class="font-sans text-lg font-bold mb-2 text-gray-900">Hallo BKR</h4>
@@ -48,7 +48,7 @@
 
                 <!-- WhatsApp BKR -->
                 <a href="https://api.whatsapp.com/send/?phone=6282119536338&text=%23Halo%20BPR%20KR&app_absent=0" target="_blank" class="group bg-gradient-to-br from-white to-secondary-50/60 p-8 rounded-[2rem] border border-secondary-100 shadow-[0_8px_30px_rgb(0,102,137,0.06)] hover:shadow-[0_20px_45px_rgb(0,102,137,0.14)] transition-all duration-500 hover:-translate-y-1 block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                    <div class="w-14 h-14 rounded-2xl bg-secondary/10 flex items-center justify-center mb-8 group-hover:bg-secondary transition-colors duration-300">
+                    <div class="w-14 h-14 rounded-lg bg-secondary/10 flex items-center justify-center mb-8 group-hover:bg-secondary transition-colors duration-300">
                         <x-heroicon-o-chat-bubble-left-right class="w-7 h-7 text-secondary group-hover:text-white transition-colors" stroke-width="1.5" />
                     </div>
                     <h4 class="font-sans text-lg font-bold mb-2 text-gray-900">WhatsApp BKR</h4>
@@ -57,7 +57,7 @@
 
                 <!-- Simulasi Pinjaman -->
                 <a href="{{ route('layanan.simulasi-pinjaman') }}" class="group bg-gradient-to-br from-white to-primary-50/60 p-8 rounded-[2rem] border border-primary-100 shadow-[0_8px_30px_rgb(0,61,61,0.06)] hover:shadow-[0_20px_45px_rgb(0,61,61,0.14)] transition-all duration-500 hover:-translate-y-1 block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                    <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 group-hover:bg-primary transition-colors duration-300">
+                    <div class="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-8 group-hover:bg-primary transition-colors duration-300">
                         <x-heroicon-o-calculator class="w-7 h-7 text-primary group-hover:text-white transition-colors" stroke-width="1.5" />
                     </div>
                     <h4 class="font-sans text-lg font-bold mb-2 text-gray-900">Simulasi Pinjaman</h4>
@@ -66,7 +66,7 @@
 
                 <!-- Jemput Dana -->
                 <a href="{{ route('layanan.jemput-dana') }}" class="group bg-gradient-to-br from-white to-secondary-50/60 p-8 rounded-[2rem] border border-secondary-100 shadow-[0_8px_30px_rgb(0,102,137,0.06)] hover:shadow-[0_20px_45px_rgb(0,102,137,0.14)] transition-all duration-500 hover:-translate-y-1 block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                    <div class="w-14 h-14 rounded-2xl bg-secondary/10 flex items-center justify-center mb-8 group-hover:bg-secondary transition-colors duration-300">
+                    <div class="w-14 h-14 rounded-lg bg-secondary/10 flex items-center justify-center mb-8 group-hover:bg-secondary transition-colors duration-300">
                         <x-heroicon-o-truck class="w-7 h-7 text-secondary group-hover:text-white transition-colors" stroke-width="1.5" />
                     </div>
                     <h4 class="font-sans text-lg font-bold mb-2 text-gray-900">Jemput Dana</h4>

@@ -12,7 +12,7 @@ class ReportController extends Controller
 
     public function index()
     {
-        $reports = $this->reportService->getPaginated(10);
-        return view('web.reports.index', compact('reports'));
+        $reportsByYear = $this->reportService->getGroupedByYear();
+        return view('web.reports.index', compact('reportsByYear'));
     }
 }

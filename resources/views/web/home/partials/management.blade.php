@@ -1,5 +1,5 @@
 <!-- Team Section -->
-<section id="pengurus" class="py-20 px-6 md:px-12 bg-primary-container relative overflow-hidden scroll-mt-32">
+<section id="pengurus" class="py-24 md:py-28 px-6 md:px-12 bg-primary-container relative overflow-hidden scroll-mt-32">
 @php
     $imageMap = [
         'Drs. H. Idat Mustari Sutarya, S.H., M.H' => 'komisaris utama.png',
@@ -18,15 +18,14 @@
     <div class="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-primary-container to-transparent"></div>
 </div>
 <div class="max-w-7xl mx-auto relative z-10">
-<div class="text-center mb-24 space-y-4">
-<h2 class="font-sans text-3xl md:text-4xl font-bold text-white">Komisaris dan Dewan Direksi</h2>
-<div class="h-1 w-20 bg-white/20 mx-auto rounded-full"></div>
+<div class="max-w-2xl mb-24">
+<h2 class="text-[36px] md:text-[44px] font-sans font-black text-white leading-[1.05] tracking-tight">Komisaris dan Dewan Direksi</h2>
 </div>
 <!-- Commissioners -->
 @if ($komisaris->isNotEmpty())
 <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-24">
     @foreach ($komisaris as $person)
-    <div class="bg-white/5 backdrop-blur-md rounded-2xl overflow-hidden group border border-white/10 transition-all duration-500">
+    <div class="bg-white/5 backdrop-blur-md rounded-lg overflow-hidden group border border-white/10 transition-colors duration-300 hover:border-white/25">
         <div class="aspect-[4/5] relative overflow-hidden">
             <img class="w-full h-full object-cover object-top transition-transform duration-1000" alt="{{ $person->name }}" loading="lazy" src="{{ isset($imageMap[$person->name]) ? asset('media/' . $imageMap[$person->name]) : $person->image_url }}"/>
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
@@ -43,7 +42,7 @@
 @if ($direksi->isNotEmpty())
 <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
     @foreach ($direksi as $person)
-    <div class="bg-white/5 backdrop-blur-md rounded-2xl overflow-hidden group border border-white/10 transition-all duration-500">
+    <div class="bg-white/5 backdrop-blur-md rounded-lg overflow-hidden group border border-white/10 transition-colors duration-300 hover:border-white/25">
         <div class="aspect-[4/5] relative overflow-hidden">
             <img class="w-full h-full object-cover object-top transition-transform duration-1000" alt="{{ $person->name }}" loading="lazy" src="{{ isset($imageMap[$person->name]) ? asset('media/' . $imageMap[$person->name]) : $person->image_url }}"/>
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>

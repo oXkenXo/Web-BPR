@@ -1,12 +1,12 @@
 @php
     $activeMenu = 'home';
-    if (request()->routeIs('tentang-kami.*') || request()->routeIs('reports.*') || request()->routeIs('promotions.*')) {
+    if (request()->routeIs('tentang-kami.*') || request()->routeIs('reports.*')) {
         $activeMenu = 'tentang-kami';
     } elseif (request()->is('produk*')) {
         $activeMenu = 'produk';
     } elseif (request()->routeIs('layanan.*')) {
         $activeMenu = 'layanan';
-    } elseif (request()->routeIs('informasi.*')) {
+    } elseif (request()->routeIs('informasi.*') || request()->routeIs('promotions.*') || request()->routeIs('news.*') || request()->is('informasi*')) {
         $activeMenu = 'informasi';
     } elseif (request()->routeIs('home')) {
         $activeMenu = 'home';
@@ -76,7 +76,6 @@
                             <a href="{{ url('/#tentang-kami') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->is('/') || request()->routeIs('home') ? '' : '' }}">Tentang Kami</a>
                             <a href="{{ url('/#pengurus') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors">Pengurus</a>
                             <a href="{{ route('reports.index') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->routeIs('reports.*') ? 'bg-primary/10 text-primary font-bold' : '' }}">Laporan Keuangan</a>
-                            <a href="{{ route('promotions.index') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->routeIs('promotions.*') ? 'bg-primary/10 text-primary font-bold' : '' }}">Promo Produk</a>
                         </div>
                     </li>
 
@@ -108,8 +107,8 @@
                              x-transition:leave-start="opacity-100 translate-y-0 scale-100"
                              x-transition:leave-end="opacity-0 translate-y-2 scale-95"
                              class="absolute left-0 top-full mt-3 w-64 rounded-xl bg-white border border-gray-100 shadow-xl p-2 flex flex-col gap-0.5 z-50">
-                            <a href="/produk/loan" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->is('produk/loan') ? 'bg-primary/10 text-primary font-bold' : '' }}">Pinjaman</a>
-                            <a href="/produk/saving" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->is('produk/saving') ? 'bg-primary/10 text-primary font-bold' : '' }}">Simpanan</a>
+                            <a href="/produk/pinjaman" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->is('produk/pinjaman') ? 'bg-primary/10 text-primary font-bold' : '' }}">Pinjaman</a>
+                            <a href="/produk/simpanan" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->is('produk/simpanan') ? 'bg-primary/10 text-primary font-bold' : '' }}">Simpanan</a>
                         </div>
                     </li>
 
@@ -188,10 +187,9 @@
                 <a href="{{ url('/#tentang-kami') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors text-gray-600 hover:text-primary hover:bg-gray-50">Tentang Kami</a>
                 <a href="{{ url('/#pengurus') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors text-gray-600 hover:text-primary hover:bg-gray-50">Pengurus</a>
                 <a href="{{ route('reports.index') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('reports.*') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Laporan Keuangan</a>
-                <a href="{{ route('promotions.index') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('promotions.*') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Promo Produk</a>
                 <span class="px-4 pt-3 pb-1 text-xs font-bold text-gray-400">Produk</span>
-                <a href="/produk/loan" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->is('produk/loan') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Pinjaman</a>
-                <a href="/produk/saving" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->is('produk/saving') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Simpanan</a>
+                <a href="/produk/pinjaman" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->is('produk/pinjaman') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Pinjaman</a>
+                <a href="/produk/simpanan" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->is('produk/simpanan') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Simpanan</a>
                 <a href="{{ url('/#layanan') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors mt-2 {{ request()->routeIs('layanan.*') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-700 hover:text-primary hover:bg-gray-50' }}">Layanan</a>
                 <span class="px-4 pt-3 pb-1 text-xs font-bold text-gray-400">Informasi</span>
                 <a href="{{ route('news.category', 'berita-ekonomi') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->is('informasi/kategori/berita-ekonomi') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Berita Ekonomi</a>

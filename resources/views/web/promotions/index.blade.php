@@ -9,7 +9,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     @foreach ($promotions as $index => $promo)
                     <a href="{{ route('promotions.show', $promo->slug) }}"
-                       class="group bg-white rounded-2xl overflow-hidden border border-primary-100 shadow-[0_8px_30px_rgb(0,61,61,0.08)] hover:shadow-[0_20px_45px_rgb(0,61,61,0.16)] hover:border-primary/40 transition-all duration-500 flex flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                       class="group bg-white rounded-lg overflow-hidden border border-primary-100 shadow-[0_8px_30px_rgb(0,61,61,0.08)] hover:shadow-[0_20px_45px_rgb(0,61,61,0.16)] hover:border-primary/40 transition-all duration-500 flex flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
         
                         <!-- Image Banner -->
                         <div class="relative overflow-hidden aspect-[4/3] bg-gray-50 border-b border-gray-100">

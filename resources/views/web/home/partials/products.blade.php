@@ -1,31 +1,56 @@
     @if ($featuredProducts->isNotEmpty())
         <section class="bg-white border-t border-gray-100 px-6 py-24 md:px-12 md:py-28">
             <div class="max-w-[1200px] mx-auto">
-                <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-14">
-                    <h2 class="text-[36px] font-sans font-extrabold text-primary-900 m-0 max-w-xl leading-[1.2]">Pilihan simpanan &amp; pinjaman terpercaya</h2>
-                    <a href="{{ route('products.index', 'saving') }}"
-                       class="inline-flex items-center gap-2 whitespace-nowrap text-primary-700 font-bold text-[15px] group hover:text-secondary-600 transition-colors">
+                <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between mb-14">
+                    <div>
+                        <h2 class="text-[36px] md:text-[44px] font-sans font-black text-primary-900 m-0 max-w-xl leading-[1.05] tracking-tight">Pilihan simpanan &amp; pinjaman terpercaya</h2>
+                    </div>
+                    <a href="{{ route('products.index', 'simpanan') }}"
+                       class="inline-flex items-center justify-center whitespace-nowrap bg-white border border-primary-900/15 text-primary-700 hover:bg-primary-50 hover:border-primary-900/30 px-6 py-2.5 rounded-xl font-bold text-sm transition-colors shrink-0">
                         Lihat semua produk
-                        <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                     </a>
                 </div>
 
                 <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($featuredProducts as $product)
-                        <a href="{{ route('products.show', [$product->type->value, $product->slug]) }}"
-                           class="group flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-md transition-all duration-500 hover:shadow-xl hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
-                            <div class="w-full h-[220px] overflow-hidden bg-gray-100">
-                                <img src="{{ $product->image_url }}" alt="{{ $product->name }}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-110">
+                        <a href="{{ route('products.show', [$product->type->slug(), $product->slug]) }}"
+                           class="group bg-white rounded-lg overflow-hidden border border-primary/10 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            
+                            <!-- Image Banner -->
+                            <div class="relative overflow-hidden aspect-[4/3] bg-gray-100 flex justify-center items-center">
+                                @php
+                                    $defaultImages = [
+                                        'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80',
+                                        'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80',
+                                        'https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?auto=format&fit=crop&w=600&q=80',
+                                        'https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&fit=crop&w=600&q=80',
+                                        'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=600&q=80',
+                                        'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80',
+                                        'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80'
+                                    ];
+                                    // Use original image if it exists and isn't dummy, else fallback
+                                    $imgSrc = ($product->image_path && !str_contains($product->image_path, 'dummy')) 
+                                        ? \Illuminate\Support\Facades\Storage::url($product->image_path)
+                                        : $defaultImages[$product->id % 7];
+                                @endphp
+                                <img class="w-full h-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
+                                     alt="{{ $product->name }}"
+                                     loading="lazy"
+                                     src="{{ $imgSrc }}"/>
+                                <!-- Subtle Gradient Overlay on Hover -->
+                                <div class="absolute inset-0 bg-gradient-to-t from-primary-900/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                             </div>
-                            <div class="flex flex-1 flex-col p-6 md:p-7">
-                                <span class="inline-block w-fit rounded-full bg-primary-50 px-3.5 py-1.5 text-[12px] font-bold text-primary-600 border border-primary-100">
-                                    {{ $product->type->label() }}
-                                </span>
-                                <h3 class="text-[18px] font-sans font-bold text-primary-900 m-0 mt-4 mb-2">{{ $product->name }}</h3>
-                                <p class="text-[14px] leading-[1.6] text-gray-600 font-sans flex-1 line-clamp-2 m-0">{{ \App\Support\FormatHelper::excerpt($product->description, 90) }}</p>
-                                <span class="bg-primary text-white px-5 py-2 w-fit rounded-xl font-bold text-[13px] shadow-sm flex items-center justify-center mt-5 group-hover:bg-[#005371] transition-colors">
-                                    Cek Detail
-                                </span>
+            
+                            <!-- Card Body -->
+                            <div class="p-6 flex flex-col flex-1 bg-gradient-to-b from-white to-gray-50">
+                                <h3 class="font-sans text-lg font-bold text-gray-900 group-hover:text-primary-600 transition-colors line-clamp-2 leading-snug mb-3">
+                                    {{ $product->name }}
+                                </h3>
+                                @if($product->description)
+                                <p class="text-sm text-gray-500 line-clamp-3 leading-relaxed m-0">
+                                    {{ \App\Support\FormatHelper::excerpt($product->description, 100) }}
+                                </p>
+                                @endif
                             </div>
                         </a>
                     @endforeach

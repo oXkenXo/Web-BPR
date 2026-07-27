@@ -54,7 +54,7 @@
                                 <div class="flex justify-between items-center mb-2">
                                     <label for="jumlah_pinjaman" class="block text-sm font-bold text-gray-900">Jumlah Pinjaman</label>
                                 </div>
-                                <div class="flex items-center bg-gray-50/80 border border-gray-200 rounded-2xl px-5 focus-within:bg-white focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10 transition-all duration-300">
+                                <div class="flex items-center bg-gray-50/80 border border-gray-200 rounded-lg px-5 focus-within:bg-white focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10 transition-all duration-300">
                                     <span class="text-primary font-black text-lg pr-3">Rp</span>
                                     <input type="text" id="jumlah_pinjaman" style="border: none !important; box-shadow: none !important; outline: none !important;" class="w-full py-4 bg-transparent text-gray-900 font-extrabold text-xl focus:ring-0 p-0 m-0" value="10.000.000" oninput="formatCurrencyInput(this)">
                                 </div>
@@ -71,7 +71,7 @@
                             <!-- Tipe Angsuran -->
                             <div>
                                 <label for="tipe_angsuran" class="block text-sm font-bold text-gray-900 mb-2">Tipe Angsuran</label>
-                                <div class="flex items-center bg-gray-50/80 border border-gray-200 rounded-2xl px-3 focus-within:bg-white focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10 transition-all duration-300">
+                                <div class="flex items-center bg-gray-50/80 border border-gray-200 rounded-lg px-3 focus-within:bg-white focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10 transition-all duration-300">
                                     <select id="tipe_angsuran" style="border: none !important; box-shadow: none !important; outline: none !important;" class="w-full px-3 py-4 bg-transparent text-gray-900 font-extrabold cursor-pointer focus:ring-0">
                                         <option value="flat" selected>Flat (Tetap tiap bulan)</option>
                                         <option value="anuitas">Anuitas (Bunga menurun)</option>
@@ -84,7 +84,7 @@
                             <!-- Jangka Waktu -->
                             <div>
                                 <label for="jangka_waktu" class="block text-sm font-bold text-gray-900 mb-2">Tenor (Jangka Waktu)</label>
-                                <div class="flex items-center bg-gray-50/80 border border-gray-200 rounded-2xl px-5 focus-within:bg-white focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10 transition-all duration-300">
+                                <div class="flex items-center bg-gray-50/80 border border-gray-200 rounded-lg px-5 focus-within:bg-white focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10 transition-all duration-300">
                                     <input type="number" id="jangka_waktu" style="border: none !important; box-shadow: none !important; outline: none !important;" class="w-full py-4 bg-transparent text-gray-900 font-extrabold text-lg focus:ring-0 p-0 m-0" value="24" min="1">
                                     <span class="text-gray-500 font-bold pl-3">Bulan</span>
                                 </div>
@@ -101,7 +101,7 @@
                             <!-- Suku Bunga -->
                             <div>
                                 <label for="suku_bunga" class="block text-sm font-bold text-gray-900 mb-2">Suku Bunga Per Tahun</label>
-                                <div class="flex items-center bg-gray-50/80 border border-gray-200 rounded-2xl px-5 focus-within:bg-white focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10 transition-all duration-300">
+                                <div class="flex items-center bg-gray-50/80 border border-gray-200 rounded-lg px-5 focus-within:bg-white focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10 transition-all duration-300">
                                     <input type="number" id="suku_bunga" step="0.1" style="border: none !important; box-shadow: none !important; outline: none !important;" class="w-full py-4 bg-transparent text-gray-900 font-extrabold text-lg focus:ring-0 p-0 m-0" value="18" min="0">
                                     <span class="text-gray-500 font-bold whitespace-nowrap pl-3">% / tahun</span>
                                 </div>
@@ -110,7 +110,7 @@
 
                             <!-- Button -->
                             <div class="md:col-span-2 pt-4">
-                                <button type="submit" class="w-full py-5 bg-gradient-to-r from-primary to-primary-700 hover:from-primary-700 hover:to-primary text-white font-extrabold text-lg rounded-2xl shadow-xl shadow-primary/25 transition-all duration-300 hover:-translate-y-1 active:translate-y-0 flex items-center justify-center gap-3 group">
+                                <button type="submit" class="w-full py-5 bg-gradient-to-r from-primary to-primary-700 hover:from-primary-700 hover:to-primary text-white font-extrabold text-lg rounded-lg shadow-xl shadow-primary/25 transition-all duration-300 hover:-translate-y-1 active:translate-y-0 flex items-center justify-center gap-3 group">
                                     <svg class="w-6 h-6 text-white group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
                                     <span>Hitung Angsuran Sekarang</span>
                                 </button>
@@ -128,22 +128,22 @@
 
                     <!-- Summary Cards -->
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div class="bg-gradient-to-br from-white to-gray-50 rounded-2xl p-5 border border-gray-100 shadow-sm text-center">
+                        <div class="bg-gradient-to-br from-white to-gray-50 rounded-lg p-5 border border-gray-100 shadow-sm text-center">
                             <p class="text-xs font-bold text-on-surface-variant mb-2 tracking-wide">Total Pokok</p>
                             <p class="text-xl font-extrabold text-on-background" id="summaryPokok">Rp 0</p>
                         </div>
-                        <div class="bg-gradient-to-br from-white to-orange-50 rounded-2xl p-5 border border-orange-100 shadow-sm text-center">
+                        <div class="bg-gradient-to-br from-white to-orange-50 rounded-lg p-5 border border-orange-100 shadow-sm text-center">
                             <p class="text-xs font-bold text-on-surface-variant mb-2 tracking-wide">Total Bunga</p>
                             <p class="text-xl font-extrabold text-orange-600" id="summaryBunga">Rp 0</p>
                         </div>
-                        <div class="bg-primary rounded-2xl p-5 shadow-lg shadow-primary/20 text-white text-center">
+                        <div class="bg-primary rounded-lg p-5 shadow-lg shadow-primary/20 text-white text-center">
                             <p class="text-xs font-bold text-white/80 mb-2 tracking-wide">Total Pengembalian</p>
                             <p class="text-xl font-extrabold" id="summaryTotal">Rp 0</p>
                         </div>
                     </div>
 
                     <!-- Table Card -->
-                    <div class="bg-white rounded-3xl border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden flex flex-col">
+                    <div class="bg-white rounded-lg border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden flex flex-col">
                         <div class="px-6 py-5 border-b border-gray-100 bg-gray-50 flex justify-between items-center">
                             <h3 class="font-bold text-on-background text-lg">Jadwal Angsuran</h3>
                             <span class="text-xs font-extrabold text-primary tracking-wide" id="badgeSistem">Flat</span>
