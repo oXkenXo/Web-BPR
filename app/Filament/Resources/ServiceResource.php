@@ -19,6 +19,11 @@ class ServiceResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+    protected static ?string $modelLabel = 'Layanan';
+    protected static ?string $pluralModelLabel = 'Layanan';
+    protected static ?string $navigationGroup = 'Produk & Layanan';
+
+
     public static function form(Form $form): Form
     {
         return $form

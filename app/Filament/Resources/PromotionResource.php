@@ -19,6 +19,11 @@ class PromotionResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+    protected static ?string $modelLabel = 'Promo';
+    protected static ?string $pluralModelLabel = 'Promo';
+    protected static ?string $navigationGroup = 'Manajemen Konten';
+
+
     public static function form(Form $form): Form
     {
         return $form
@@ -35,6 +40,30 @@ class PromotionResource extends Resource
                 Forms\Components\DatePicker::make('end_date'),
                 Forms\Components\Toggle::make('is_active')
                     ->required(),
+                Forms\Components\Toggle::make('show_on_home')
+                    ->label('Tampilkan di Beranda (Banner Utama)'),
+                Forms\Components\Repeater::make('features')
+                    ->label('Fitur / Checklist')
+                    ->schema([
+                        Forms\Components\TextInput::make('feature')
+                            ->required()
+                            ->label('Teks Fitur'),
+                    ])
+                    ->columnSpanFull(),
+                Forms\Components\Fieldset::make('Tombol 1 (Utama)')
+                    ->schema([
+                        Forms\Components\TextInput::make('button_1_label')
+                            ->label('Label Tombol 1'),
+                        Forms\Components\TextInput::make('button_1_url')
+                            ->label('URL Tombol 1'),
+                    ]),
+                Forms\Components\Fieldset::make('Tombol 2 (Sekunder)')
+                    ->schema([
+                        Forms\Components\TextInput::make('button_2_label')
+                            ->label('Label Tombol 2'),
+                        Forms\Components\TextInput::make('button_2_url')
+                            ->label('URL Tombol 2'),
+                    ]),
             ]);
     }
 
@@ -55,6 +84,9 @@ class PromotionResource extends Resource
                     ->sortable(),
                 Tables\Columns\IconColumn::make('is_active')
                     ->boolean(),
+                Tables\Columns\IconColumn::make('show_on_home')
+                    ->boolean()
+                    ->label('Beranda'),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

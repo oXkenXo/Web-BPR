@@ -10,9 +10,14 @@ class EditProduct extends EditRecord
 {
     protected static string $resource = ProductResource::class;
 
-    protected function getHeaderActions(): array
+        protected function getHeaderActions(): array
     {
         return [
+            \Filament\Actions\Action::make('back')
+                ->label('Kembali')
+                ->url(static::getResource()::getUrl('index'))
+                ->color('gray')
+                ->icon('heroicon-o-arrow-left'),
             Actions\DeleteAction::make(),
         ];
     }

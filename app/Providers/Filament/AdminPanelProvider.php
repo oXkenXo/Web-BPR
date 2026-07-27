@@ -10,6 +10,8 @@ use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\Support\Facades\FilamentView;
+use Illuminate\Support\Facades\Blade;
 use Filament\Widgets;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -28,7 +30,22 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->colors([
                 'primary' => Color::Hex('#003d3d'),
+                'gray' => Color::Slate,
             ])
+            ->font('Inter')
+            ->sidebarCollapsibleOnDesktop()
+            ->darkMode(false)
+            ->brandName('')
+            ->renderHook(
+                'panels::head.end',
+                fn (): string => Blade::render('
+                    <style>
+                        .fi-topbar nav { background-color: #003d3d !important; border-bottom: none !important; }
+                        .fi-topbar nav * { color: #ffffff !important; }
+                        .fi-dropdown-panel * { color: #111827 !important; }
+                    </style>
+                ')
+            )
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([

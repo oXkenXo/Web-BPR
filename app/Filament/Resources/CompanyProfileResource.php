@@ -19,6 +19,11 @@ class CompanyProfileResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+    protected static ?string $modelLabel = 'Profil Perusahaan';
+    protected static ?string $pluralModelLabel = 'Profil Perusahaan';
+    protected static ?string $navigationGroup = 'Profil & Informasi';
+
+
     public static function form(Form $form): Form
     {
         return $form
@@ -28,12 +33,11 @@ class CompanyProfileResource extends Resource
                 Forms\Components\Textarea::make('content')
                     ->required()
                     ->columnSpanFull(),
-                Forms\Components\Textarea::make('vision')
-                    ->columnSpanFull(),
-                Forms\Components\Textarea::make('mission')
-                    ->columnSpanFull(),
-                Forms\Components\FileUpload::make('image_path')
-                    ->image(),
+
+                Forms\Components\TextInput::make('video_url')
+                    ->url()
+                    ->label('URL Video YouTube')
+                    ->placeholder('https://www.youtube.com/embed/...'),
                 Forms\Components\Toggle::make('is_active')
                     ->required(),
             ]);
@@ -45,7 +49,7 @@ class CompanyProfileResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('title')
                     ->searchable(),
-                Tables\Columns\ImageColumn::make('image_path'),
+
                 Tables\Columns\IconColumn::make('is_active')
                     ->boolean(),
                 Tables\Columns\TextColumn::make('created_at')

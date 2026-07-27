@@ -20,11 +20,13 @@ class PromotionObserver
     public function saved(Promotion $promotion): void
     {
         Cache::forget('promotions.active');
+        Cache::forget('promotions.hero_info');
     }
 
     public function deleted(Promotion $promotion): void
     {
         $this->removeImage($promotion);
         Cache::forget('promotions.active');
+        Cache::forget('promotions.hero_info');
     }
 }

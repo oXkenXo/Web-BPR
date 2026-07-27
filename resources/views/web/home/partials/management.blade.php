@@ -1,14 +1,7 @@
 <!-- Team Section -->
 <section id="pengurus" class="py-24 md:py-28 px-6 md:px-12 bg-primary-container relative overflow-hidden scroll-mt-32">
 @php
-    $imageMap = [
-        'Drs. H. Idat Mustari Sutarya, S.H., M.H' => 'komisaris utama.png',
-        'Firman Budiawan, S.H., M.H.' => 'komisaris independen.png',
-        'H. Uya Mulyana, S.H.I.' => 'komisaris independen2.png',
-        'Ir. H. Aep Hendar Cahyad, M.H' => 'Ir. H. Aep Hendar Cahyad, M.H.png',
-        'Evi Yulianti, S.T.' => 'Evi Yulianti, S.T..png',
-        'Roni Maryono, S.E.' => 'Roni Maryono, S.E..png'
-    ];
+    // Images are dynamically pulled from $person->image_url
 @endphp
 <!-- Abstract background elements -->
 <div class="absolute inset-0 z-0">
@@ -27,7 +20,7 @@
     @foreach ($komisaris as $person)
     <div class="bg-white/5 backdrop-blur-md rounded-lg overflow-hidden group border border-white/10 transition-colors duration-300 hover:border-white/25">
         <div class="aspect-[4/5] relative overflow-hidden">
-            <img class="w-full h-full object-cover object-top transition-transform duration-1000" alt="{{ $person->name }}" loading="lazy" src="{{ isset($imageMap[$person->name]) ? asset('media/' . $imageMap[$person->name]) : $person->image_url }}"/>
+            <img class="w-full h-full object-cover object-top transition-transform duration-1000" alt="{{ $person->name }}" loading="lazy" src="{{ $person->image_url }}"/>
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
         </div>
         <div class="p-8 text-center">
@@ -44,7 +37,7 @@
     @foreach ($direksi as $person)
     <div class="bg-white/5 backdrop-blur-md rounded-lg overflow-hidden group border border-white/10 transition-colors duration-300 hover:border-white/25">
         <div class="aspect-[4/5] relative overflow-hidden">
-            <img class="w-full h-full object-cover object-top transition-transform duration-1000" alt="{{ $person->name }}" loading="lazy" src="{{ isset($imageMap[$person->name]) ? asset('media/' . $imageMap[$person->name]) : $person->image_url }}"/>
+            <img class="w-full h-full object-cover object-top transition-transform duration-1000" alt="{{ $person->name }}" loading="lazy" src="{{ $person->image_url }}"/>
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
         </div>
         <div class="p-8 text-center">

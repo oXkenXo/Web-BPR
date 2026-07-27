@@ -19,6 +19,11 @@ class ContactMessageResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+    protected static ?string $modelLabel = 'Pesan Kontak';
+    protected static ?string $pluralModelLabel = 'Pesan Kontak';
+    protected static ?string $navigationGroup = 'Pesan & Pengajuan';
+
+
     public static function form(Form $form): Form
     {
         return $form

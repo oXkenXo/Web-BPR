@@ -19,9 +19,8 @@ class CompanyProfile extends Model
     protected $fillable = [
         'title',
         'content',
-        'vision',
-        'mission',
-        'image_path',
+
+        'video_url',
         'is_active',
     ];
 
@@ -30,5 +29,18 @@ class CompanyProfile extends Model
         return [
             'is_active' => 'boolean',
         ];
+    }
+
+    public function getEmbedVideoUrlAttribute(): ?string
+    {
+        if (empty($this->video_url)) {
+            return null;
+        }
+
+        if (preg_match('/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i', $this->video_url, $match)) {
+            return "https://www.youtube.com/embed/" . $match[1];
+        }
+
+        return $this->video_url;
     }
 }

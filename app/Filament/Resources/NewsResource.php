@@ -19,6 +19,11 @@ class NewsResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+    protected static ?string $modelLabel = 'Berita';
+    protected static ?string $pluralModelLabel = 'Berita';
+    protected static ?string $navigationGroup = 'Manajemen Konten';
+
+
     public static function form(Form $form): Form
     {
         return $form
@@ -36,7 +41,10 @@ class NewsResource extends Resource
                     ->image(),
                 Forms\Components\DateTimePicker::make('published_at'),
                 Forms\Components\Toggle::make('is_active')
-                    ->required(),
+                    ->required()
+                    ->label('Status Aktif'),
+                Forms\Components\Toggle::make('show_on_home')
+                    ->label('Tampilkan di Beranda'),
                 Forms\Components\TextInput::make('user_id')
                     ->numeric(),
                 Forms\Components\Select::make('category_id')
@@ -57,7 +65,11 @@ class NewsResource extends Resource
                     ->dateTime()
                     ->sortable(),
                 Tables\Columns\IconColumn::make('is_active')
-                    ->boolean(),
+                    ->boolean()
+                    ->label('Aktif'),
+                Tables\Columns\IconColumn::make('show_on_home')
+                    ->boolean()
+                    ->label('Beranda'),
                 Tables\Columns\TextColumn::make('user_id')
                     ->numeric()
                     ->sortable(),

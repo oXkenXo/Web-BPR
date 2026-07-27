@@ -13,6 +13,10 @@
     } else {
         $activeMenu = '';
     }
+
+    $navCategories = \Illuminate\Support\Facades\Cache::rememberForever('categories.all', function () {
+        return \App\Models\Category::orderBy('name')->get();
+    });
 @endphp
 
 <header class="fixed top-0 left-0 w-full z-50 transition-all duration-500 py-6" id="main-header" 
@@ -158,8 +162,9 @@
                              x-transition:leave-start="opacity-100 translate-y-0 scale-100"
                              x-transition:leave-end="opacity-0 translate-y-2 scale-95"
                              class="absolute left-0 top-full mt-3 w-64 rounded-xl bg-white border border-gray-100 shadow-xl p-2 flex flex-col gap-0.5 z-50">
-                            <a href="{{ route('news.category', 'berita-ekonomi') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->is('informasi/kategori/berita-ekonomi') ? 'bg-primary/10 text-primary font-bold' : '' }}">Berita Ekonomi</a>
-                            <a href="{{ route('news.category', 'berita-publik') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->is('informasi/kategori/berita-publik') ? 'bg-primary/10 text-primary font-bold' : '' }}">Berita Publik</a>
+                            @foreach($navCategories as $cat)
+                                <a href="{{ route('news.category', $cat->slug) }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->is('informasi/kategori/' . $cat->slug) ? 'bg-primary/10 text-primary font-bold' : '' }}">{{ $cat->name }}</a>
+                            @endforeach
                             <a href="{{ route('promotions.index') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors {{ request()->routeIs('promotions.*') ? 'bg-primary/10 text-primary font-bold' : '' }}">Promo</a>
                             <a href="{{ route('informasi.index') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors border-t border-gray-100 mt-1 pt-2 {{ request()->routeIs('informasi.index') ? 'bg-primary/10 text-primary font-bold' : '' }}">Pusat Informasi</a>
                         </div>
@@ -192,8 +197,9 @@
                 <a href="/produk/simpanan" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->is('produk/simpanan') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Simpanan</a>
                 <a href="{{ url('/#layanan') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors mt-2 {{ request()->routeIs('layanan.*') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-700 hover:text-primary hover:bg-gray-50' }}">Layanan</a>
                 <span class="px-4 pt-3 pb-1 text-xs font-bold text-gray-400">Informasi</span>
-                <a href="{{ route('news.category', 'berita-ekonomi') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->is('informasi/kategori/berita-ekonomi') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Berita Ekonomi</a>
-                <a href="{{ route('news.category', 'berita-publik') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->is('informasi/kategori/berita-publik') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Berita Publik</a>
+                @foreach($navCategories as $cat)
+                    <a href="{{ route('news.category', $cat->slug) }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->is('informasi/kategori/' . $cat->slug) ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">{{ $cat->name }}</a>
+                @endforeach
                 <a href="{{ route('promotions.index') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('promotions.*') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Promo</a>
                 <a href="{{ route('informasi.index') }}" class="px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('informasi.index') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-700 hover:text-primary hover:bg-gray-50' }}">Pusat Informasi</a>
                 <a href="{{ route('eform.create') }}" class="mt-3 bg-primary text-white px-6 md:px-7 py-3 rounded-lg font-sans text-sm font-bold shadow-md hover:bg-primary-container hover:-translate-y-0.5 transition-all duration-300 text-center">Buka Rekening</a>

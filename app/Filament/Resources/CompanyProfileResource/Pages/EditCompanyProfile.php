@@ -13,6 +13,11 @@ class EditCompanyProfile extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            Actions\Action::make('back')
+                ->label('Kembali')
+                ->url(static::getResource()::getUrl('index'))
+                ->color('gray')
+                ->icon('heroicon-o-arrow-left'),
             Actions\DeleteAction::make(),
         ];
     }

@@ -26,7 +26,7 @@ class HomeController extends Controller
     public function index()
     {
         $banners = $this->bannerService->getHeroBanners();
-        $latestNews = $this->newsService->getLatest(3);
+        $latestNews = $this->newsService->getFeaturedForHome(3);
         $featuredProducts = $this->productService->getLoans()
             ->merge($this->productService->getSavings())
             ->take(3);
@@ -36,8 +36,11 @@ class HomeController extends Controller
         $komisaris = $this->boardMemberService->getKomisaris();
         $direksi = $this->boardMemberService->getDireksi();
 
+        $heroInfo = $this->promotionService->getHeroInfo();
+        
         return view('web.home.index', compact(
             'banners',
+            'heroInfo',
             'latestNews',
             'featuredProducts',
             'promotions',

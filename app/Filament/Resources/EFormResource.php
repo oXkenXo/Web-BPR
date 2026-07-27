@@ -19,6 +19,11 @@ class EFormResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+    protected static ?string $modelLabel = 'Pengajuan Akun';
+    protected static ?string $pluralModelLabel = 'Pengajuan Akun';
+    protected static ?string $navigationGroup = 'Pesan & Pengajuan';
+
+
     public static function form(Form $form): Form
     {
         return $form

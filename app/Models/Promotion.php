@@ -27,6 +27,12 @@ class Promotion extends Model
         'start_date',
         'end_date',
         'is_active',
+        'show_on_home',
+        'features',
+        'button_1_label',
+        'button_1_url',
+        'button_2_label',
+        'button_2_url',
     ];
 
     protected function casts(): array
@@ -35,6 +41,8 @@ class Promotion extends Model
             'start_date' => 'date',
             'end_date' => 'date',
             'is_active' => 'boolean',
+            'show_on_home' => 'boolean',
+            'features' => 'array',
         ];
     }
 

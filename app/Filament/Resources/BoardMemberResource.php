@@ -19,6 +19,11 @@ class BoardMemberResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+    protected static ?string $modelLabel = 'Pengurus';
+    protected static ?string $pluralModelLabel = 'Pengurus';
+    protected static ?string $navigationGroup = 'Profil & Informasi';
+
+
     public static function form(Form $form): Form
     {
         return $form

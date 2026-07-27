@@ -19,6 +19,11 @@ class SettingResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+    protected static ?string $modelLabel = 'Pengaturan';
+    protected static ?string $pluralModelLabel = 'Pengaturan';
+    protected static ?string $navigationGroup = 'Pengaturan Web';
+
+
     public static function form(Form $form): Form
     {
         return $form

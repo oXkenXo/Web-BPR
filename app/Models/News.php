@@ -28,6 +28,7 @@ class News extends Model
         'image_path',
         'published_at',
         'is_active',
+        'show_on_home',
         'user_id',
     ];
 
@@ -36,6 +37,7 @@ class News extends Model
         return [
             'published_at' => 'datetime',
             'is_active' => 'boolean',
+            'show_on_home' => 'boolean',
         ];
     }
 

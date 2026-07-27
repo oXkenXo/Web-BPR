@@ -19,6 +19,11 @@ class BannerResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+    protected static ?string $modelLabel = 'Banner';
+    protected static ?string $pluralModelLabel = 'Banner';
+    protected static ?string $navigationGroup = 'Pengaturan Web';
+
+
     public static function form(Form $form): Form
     {
         return $form

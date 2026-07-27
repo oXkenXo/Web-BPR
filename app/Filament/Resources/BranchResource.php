@@ -19,6 +19,11 @@ class BranchResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+    protected static ?string $modelLabel = 'Kantor Cabang';
+    protected static ?string $pluralModelLabel = 'Kantor Cabang';
+    protected static ?string $navigationGroup = 'Profil & Informasi';
+
+
     public static function form(Form $form): Form
     {
         return $form
@@ -35,6 +40,11 @@ class BranchResource extends Resource
                     ->email(),
                 Forms\Components\Textarea::make('map_url')
                     ->columnSpanFull(),
+                Forms\Components\FileUpload::make('image_url')
+                    ->label('Foto Cabang')
+                    ->image()
+                    ->directory('branches')
+                    ->columnSpanFull(),
             ]);
     }
 
@@ -42,6 +52,9 @@ class BranchResource extends Resource
     {
         return $table
             ->columns([
+                Tables\Columns\ImageColumn::make('image_url')
+                    ->label('Foto')
+                    ->circular(),
                 Tables\Columns\TextColumn::make('name')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('type')

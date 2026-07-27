@@ -19,6 +19,11 @@ class ProductResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+    protected static ?string $modelLabel = 'Produk';
+    protected static ?string $pluralModelLabel = 'Produk';
+    protected static ?string $navigationGroup = 'Produk & Layanan';
+
+
     public static function form(Form $form): Form
     {
         return $form
