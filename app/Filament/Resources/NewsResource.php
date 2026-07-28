@@ -29,24 +29,34 @@ class NewsResource extends Resource
         return $form
             ->schema([
                 Forms\Components\TextInput::make('title')
-                    ->required(),
-                Forms\Components\TextInput::make('slug')
-                    ->required(),
+                    ->required()
+                    ->live(onBlur: true)
+                    ->afterStateUpdated(fn (string $operation, $state, Forms\Set $set) => $operation === 'create' ? $set('slug', \Illuminate\Support\Str::slug($state)) : null),
+                Forms\Components\Hidden::make('slug')
+                    ->unique(News::class, 'slug', ignoreRecord: true),
                 Forms\Components\Textarea::make('excerpt')
                     ->columnSpanFull(),
                 Forms\Components\Textarea::make('content')
                     ->required()
                     ->columnSpanFull(),
-                Forms\Components\FileUpload::make('image_path')
-                    ->image(),
+                Forms\Components\FileUpload::make('additional_images')
+                    ->label('Gambar (Upload hingga 4 gambar)')
+                    ->image()
+                    ->multiple()
+                    ->maxFiles(4)
+                    ->disk('public')
+                    ->directory('news/images'),
                 Forms\Components\DateTimePicker::make('published_at'),
                 Forms\Components\Toggle::make('is_active')
                     ->required()
                     ->label('Status Aktif'),
                 Forms\Components\Toggle::make('show_on_home')
                     ->label('Tampilkan di Beranda'),
-                Forms\Components\TextInput::make('user_id')
-                    ->numeric(),
+                Forms\Components\Select::make('user_id')
+                    ->relationship('author', 'name')
+                    ->default(auth()->id())
+                    ->label('Penulis (Author)')
+                    ->required(),
                 Forms\Components\Select::make('category_id')
                     ->relationship('category', 'name'),
             ]);
@@ -70,8 +80,8 @@ class NewsResource extends Resource
                 Tables\Columns\IconColumn::make('show_on_home')
                     ->boolean()
                     ->label('Beranda'),
-                Tables\Columns\TextColumn::make('user_id')
-                    ->numeric()
+                Tables\Columns\TextColumn::make('author.name')
+                    ->label('Penulis')
                     ->sortable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()

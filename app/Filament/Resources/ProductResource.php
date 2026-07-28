@@ -28,12 +28,15 @@ class ProductResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('type')
+                Forms\Components\Select::make('type')
+                    ->options([
+                        'loan' => 'Pinjaman',
+                        'saving' => 'Simpanan',
+                    ])
                     ->required(),
                 Forms\Components\TextInput::make('name')
                     ->required(),
-                Forms\Components\TextInput::make('slug')
-                    ->required(),
+                Forms\Components\Hidden::make('slug'),
                 Forms\Components\Textarea::make('description')
                     ->columnSpanFull(),
                 Forms\Components\Textarea::make('features')
@@ -54,10 +57,13 @@ class ProductResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('type')
+                    ->formatStateUsing(fn (?\App\Enums\ProductType $state): string => match ($state?->value) {
+                        'loan' => 'Pinjaman',
+                        'saving' => 'Simpanan',
+                        default => (string) $state?->value,
+                    })
                     ->searchable(),
                 Tables\Columns\TextColumn::make('name')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('slug')
                     ->searchable(),
                 Tables\Columns\ImageColumn::make('image_path'),
                 Tables\Columns\IconColumn::make('is_active')

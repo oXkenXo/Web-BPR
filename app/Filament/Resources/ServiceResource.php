@@ -32,7 +32,11 @@ class ServiceResource extends Resource
                     ->required(),
                 Forms\Components\Textarea::make('description')
                     ->columnSpanFull(),
-                Forms\Components\TextInput::make('icon'),
+                Forms\Components\FileUpload::make('icon')
+                    ->label('Icon (Gambar/SVG)')
+                    ->image()
+                    ->disk('public')
+                    ->directory('services/icons'),
                 Forms\Components\TextInput::make('sort_order')
                     ->required()
                     ->numeric()
@@ -48,8 +52,7 @@ class ServiceResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('title')
                     ->searchable(),
-                Tables\Columns\TextColumn::make('icon')
-                    ->searchable(),
+                Tables\Columns\ImageColumn::make('icon'),
                 Tables\Columns\TextColumn::make('sort_order')
                     ->numeric()
                     ->sortable(),

@@ -6,18 +6,7 @@
             ? 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1920&q=80'
             : 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1920&q=80';
             
-        $defaultImages = [
-            'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80',
-            'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80',
-            'https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?auto=format&fit=crop&w=800&q=80',
-            'https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&fit=crop&w=800&q=80',
-            'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=800&q=80',
-            'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80',
-            'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=800&q=80'
-        ];
-        
-        $hasRealImage = $product->image_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($product->image_path);
-        $imgSrc = $hasRealImage ? $product->image_url : $defaultImages[$product->id % 7];
+        $imgSrc = $product->image_url;
     @endphp
 
     <x-page-header :title="$product->name" :subtitle="'Detail dan Informasi Lengkap mengenai ' . $product->name" :bg-image="$bgImage" />

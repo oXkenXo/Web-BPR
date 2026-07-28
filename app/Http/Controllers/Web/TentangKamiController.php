@@ -16,9 +16,8 @@ class TentangKamiController extends Controller
     public function index()
     {
         $companyProfile = $this->companyProfileService->getActive();
-        $komisaris = $this->boardMemberService->getKomisaris();
-        $direksi = $this->boardMemberService->getDireksi();
+        $pengurus = $this->boardMemberService->getAll();
 
-        return view('web.tentang-kami.index', compact('companyProfile', 'komisaris', 'direksi'));
+        return view('web.tentang-kami.index', compact('companyProfile', 'pengurus'));
     }
 }

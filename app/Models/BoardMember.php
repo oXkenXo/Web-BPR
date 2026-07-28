@@ -28,7 +28,6 @@ class BoardMember extends Model
     protected function casts(): array
     {
         return [
-            'type' => BoardMemberType::class,
             'sort_order' => 'integer',
             'is_active' => 'boolean',
         ];

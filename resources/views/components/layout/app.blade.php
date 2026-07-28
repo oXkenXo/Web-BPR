@@ -61,6 +61,7 @@
             /* Images load efficiently with lazy loading attributes */
         }
     </style>
+    @stack('styles')
 </head>
 <body class="antialiased selection:bg-primary/20 selection:text-primary">
 
@@ -71,5 +72,7 @@
     </main>
 
     <x-layout.footer />
+
+    @stack('scripts')
 </body>
 </html>

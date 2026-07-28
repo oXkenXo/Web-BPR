@@ -8,19 +8,19 @@
             @else
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
                     @foreach ($news as $item)
-                        <div class="rounded-lg overflow-hidden shadow-lg border border-gray-100">
+                        <a href="{{ route('news.show', $item->slug) }}" class="rounded-lg overflow-hidden shadow-lg border border-gray-100 block hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                             <div class="h-40 bg-cover bg-center" style="background-image: url('{{ $item->image_url }}')"></div>
                             <div class="p-6">
                                 @if ($item->published_at)
                                     <p class="text-xs text-gray-400 mb-2">{{ $item->published_at->translatedFormat('d F Y') }}</p>
                                 @endif
-                                <h3 class="text-lg font-bold text-gray-900 mb-2">{{ $item->title }}</h3>
+                                <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">{{ $item->title }}</h3>
                                 <p class="text-sm text-gray-600 mb-4">{{ \App\Support\FormatHelper::excerpt($item->excerpt ?: $item->content, 100) }}</p>
-                                <a href="{{ route('news.show', $item->slug) }}" class="text-primary-600 font-semibold text-sm">
+                                <span class="text-primary-600 font-semibold text-sm">
                                     Baca Selengkapnya
-                                </a>
+                                </span>
                             </div>
-                        </div>
+                        </a>
                     @endforeach
                 </div>
 

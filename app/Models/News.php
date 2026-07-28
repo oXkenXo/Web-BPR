@@ -26,6 +26,7 @@ class News extends Model
         'excerpt',
         'content',
         'image_path',
+        'additional_images',
         'published_at',
         'is_active',
         'show_on_home',
@@ -38,6 +39,7 @@ class News extends Model
             'published_at' => 'datetime',
             'is_active' => 'boolean',
             'show_on_home' => 'boolean',
+            'additional_images' => 'array',
         ];
     }
 
@@ -56,5 +58,19 @@ class News extends Model
         return SlugOptions::create()
             ->generateSlugsFrom('title')
             ->saveSlugsTo('slug');
+    }
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::saving(function ($model) {
+            if (is_array($model->additional_images) && count($model->additional_images) > 0) {
+                $images = array_values($model->additional_images);
+                $model->image_path = $images[0];
+            } else {
+                $model->image_path = null;
+            }
+        });
     }
 }

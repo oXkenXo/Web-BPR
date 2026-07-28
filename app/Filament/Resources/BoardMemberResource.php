@@ -29,6 +29,7 @@ class BoardMemberResource extends Resource
         return $form
             ->schema([
                 Forms\Components\TextInput::make('type')
+                    ->datalist(fn () => \App\Models\BoardMember::distinct()->whereNotNull('type')->pluck('type')->toArray())
                     ->required(),
                 Forms\Components\TextInput::make('name')
                     ->required(),

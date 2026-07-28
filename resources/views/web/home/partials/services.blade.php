@@ -37,7 +37,11 @@
                    class="group aspect-square flex flex-col p-6 md:p-7 rounded-lg bg-white border border-primary-900/10 shadow-none hover:shadow-lg hover:border-primary-900/25 hover:-translate-y-1.5 transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                     <div class="w-14 h-14 rounded-lg bg-gradient-to-br from-primary to-primary-700 shadow-sm shadow-primary/30 flex items-center justify-center shrink-0">
                         @if (!empty($service->icon))
-                            <x-dynamic-component :component="'heroicon-o-'.$service->icon" class="w-7 h-7 text-white" stroke-width="1.5" />
+                            @if(str_contains($service->icon, '/') || str_contains($service->icon, '.'))
+                                <img src="{{ asset('storage/' . $service->icon) }}" class="w-8 h-8 object-contain" alt="{{ $service->title }}" />
+                            @else
+                                <x-dynamic-component :component="'heroicon-o-'.$service->icon" class="w-7 h-7 text-white" stroke-width="1.5" />
+                            @endif
                         @else
                             <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><rect x="2" y="6" width="20" height="13" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
                         @endif

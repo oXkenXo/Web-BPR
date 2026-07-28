@@ -11,9 +11,8 @@ class BoardMemberController extends Controller
 
     public function index()
     {
-        $komisaris = $this->boardMemberService->getKomisaris();
-        $direksi = $this->boardMemberService->getDireksi();
+        $pengurus = $this->boardMemberService->getAll();
 
-        return view('web.tentang-kami.pengurus', compact('komisaris', 'direksi'));
+        return view('web.tentang-kami.pengurus', compact('pengurus'));
     }
 }

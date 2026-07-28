@@ -19,14 +19,12 @@ class BoardMemberObserver
 
     public function saved(BoardMember $boardMember): void
     {
-        Cache::forget('board-members.komisaris');
-        Cache::forget('board-members.direksi');
+        Cache::forget('board-members.all');
     }
 
     public function deleted(BoardMember $boardMember): void
     {
         $this->removeImage($boardMember);
-        Cache::forget('board-members.komisaris');
-        Cache::forget('board-members.direksi');
+        Cache::forget('board-members.all');
     }
 }

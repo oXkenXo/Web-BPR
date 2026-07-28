@@ -9,38 +9,29 @@
         <h1 class="font-sans text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-white leading-[1.05] tracking-tight max-w-2xl text-balance">
             {{ $heroInfo?->title ?? 'Selamat Datang di Bank Kerta Raharja' }}
         </h1>
+        @if(!empty($heroInfo?->description))
         <p class="font-sans text-base md:text-lg text-white/70 max-w-xl leading-relaxed">
-            {{ $heroInfo?->description ?? 'Hadir untuk melayani berbagai kebutuhan finansial Anda dengan proses yang cepat, mudah, dan terpercaya.' }}
+            {{ $heroInfo->description }}
         </p>
+        @endif
     </div>
 
-    @php
-        $defaultFeatures = [
-            ['feature' => 'Proses mudah & nyaman'],
-            ['feature' => 'Kapan & di mana saja'],
-            ['feature' => 'Cukup via smartphone'],
-            ['feature' => 'Perbankan digital'],
-        ];
-        $features = !empty($heroInfo?->features) ? $heroInfo->features : $defaultFeatures;
-    @endphp
-
+    @if(!empty($heroInfo?->features) && count($heroInfo->features) > 0)
     <dl class="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-6 max-w-xl border-t border-white/15 pt-7">
-        @foreach($features as $item)
+        @foreach($heroInfo->features as $item)
         <div class="flex items-start gap-2.5">
             <svg class="w-4 h-4 mt-0.5 text-primary-fixed-dim flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
             <dd class="font-sans text-white/85 text-sm leading-snug">{{ $item['feature'] ?? '' }}</dd>
         </div>
         @endforeach
     </dl>
+    @endif
 
+    @if(!empty($heroInfo?->button_1_label) || !empty($heroInfo?->button_2_label))
     <div class="flex flex-col sm:flex-row gap-4 pt-2">
         @if(!empty($heroInfo?->button_1_label))
             <a href="{{ $heroInfo->button_1_url ?? '#' }}" class="bg-primary text-white border border-white/15 px-9 py-4 rounded-xl font-bold text-sm shadow-lg hover:bg-on-secondary-container hover:border-transparent transition-colors flex items-center justify-center gap-3 w-fit focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                 {{ $heroInfo->button_1_label }}
-            </a>
-        @else
-            <a href="{{ route('eform.create') }}" class="bg-primary text-white border border-white/15 px-9 py-4 rounded-xl font-bold text-sm shadow-lg hover:bg-on-secondary-container hover:border-transparent transition-colors flex items-center justify-center gap-3 w-fit focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                Pembukaan Rekening
             </a>
         @endif
 
@@ -48,12 +39,9 @@
             <a href="{{ $heroInfo->button_2_url ?? '#' }}" class="border border-white/15 text-white px-9 py-4 rounded-xl font-bold text-sm hover:bg-white/10 transition-colors flex items-center justify-center gap-3 w-fit focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                 {{ $heroInfo->button_2_label }}
             </a>
-        @else
-            <a href="#about" class="border border-white/15 text-white px-9 py-4 rounded-xl font-bold text-sm hover:bg-white/10 transition-colors flex items-center justify-center gap-3 w-fit focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                Pelajari BDS Pay
-            </a>
         @endif
     </div>
+    @endif
 </div>
 
 <div class="lg:col-span-5 relative mt-4 lg:mt-0">

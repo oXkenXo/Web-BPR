@@ -32,16 +32,7 @@
                             <!-- Image Banner -->
                             <div class="relative overflow-hidden aspect-[4/3] bg-gray-100 flex justify-center items-center">
                                 @php
-                                    $defaultImages = [
-                                        'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80',
-                                        'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80',
-                                        'https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?auto=format&fit=crop&w=600&q=80',
-                                        'https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&fit=crop&w=600&q=80',
-                                        'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=600&q=80',
-                                        'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80',
-                                        'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80'
-                                    ];
-                                    $imgSrc = $defaultImages[$product->id % 7];
+                                    $imgSrc = $product->image_url;
                                 @endphp
                                 <img class="w-full h-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
                                      alt="{{ $product->name }}"

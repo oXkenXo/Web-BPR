@@ -33,8 +33,7 @@ class HomeController extends Controller
         $promotions = $this->promotionService->getActivePromotions()->take(4);
         $companyProfile = $this->companyProfileService->getActive();
         $services = $this->layananService->getActive();
-        $komisaris = $this->boardMemberService->getKomisaris();
-        $direksi = $this->boardMemberService->getDireksi();
+        $pengurus = $this->boardMemberService->getAll();
 
         $heroInfo = $this->promotionService->getHeroInfo();
         
@@ -46,8 +45,7 @@ class HomeController extends Controller
             'promotions',
             'companyProfile',
             'services',
-            'komisaris',
-            'direksi',
+            'pengurus',
         ));
     }
 }

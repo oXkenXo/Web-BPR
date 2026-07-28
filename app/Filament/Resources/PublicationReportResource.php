@@ -34,7 +34,11 @@ class PublicationReportResource extends Resource
                     ->required()
                     ->numeric(),
                 Forms\Components\TextInput::make('period'),
-                Forms\Components\TextInput::make('pdf_path')
+                Forms\Components\FileUpload::make('pdf_path')
+                    ->label('File Laporan (PDF)')
+                    ->acceptedFileTypes(['application/pdf'])
+                    ->disk('public')
+                    ->directory('reports/pdfs')
                     ->required(),
                 Forms\Components\DateTimePicker::make('published_at'),
             ]);

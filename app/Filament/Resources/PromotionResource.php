@@ -29,13 +29,20 @@ class PromotionResource extends Resource
         return $form
             ->schema([
                 Forms\Components\TextInput::make('title')
-                    ->required(),
-                Forms\Components\TextInput::make('slug')
-                    ->required(),
+                    ->required()
+                    ->live(onBlur: true)
+                    ->afterStateUpdated(fn (string $operation, $state, Forms\Set $set) => $operation === 'create' ? $set('slug', \Illuminate\Support\Str::slug($state)) : null),
+                Forms\Components\Hidden::make('slug')
+                    ->unique(\App\Models\Promotion::class, 'slug', ignoreRecord: true),
                 Forms\Components\Textarea::make('description')
                     ->columnSpanFull(),
-                Forms\Components\FileUpload::make('image_path')
-                    ->image(),
+                Forms\Components\FileUpload::make('additional_images')
+                    ->label('Gambar (Upload hingga 4 gambar)')
+                    ->image()
+                    ->multiple()
+                    ->maxFiles(4)
+                    ->disk('public')
+                    ->directory('promotions/images'),
                 Forms\Components\DatePicker::make('start_date'),
                 Forms\Components\DatePicker::make('end_date'),
                 Forms\Components\Toggle::make('is_active')
