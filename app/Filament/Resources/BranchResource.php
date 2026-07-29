@@ -54,7 +54,8 @@ class BranchResource extends Resource
             ->columns([
                 Tables\Columns\ImageColumn::make('image_url')
                     ->label('Foto')
-                    ->circular(),
+                    ->circular()
+                    ->checkFileExistence(false),
                 Tables\Columns\TextColumn::make('name')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('type')

@@ -82,7 +82,8 @@ class PromotionResource extends Resource
                     ->searchable(),
                 Tables\Columns\TextColumn::make('slug')
                     ->searchable(),
-                Tables\Columns\ImageColumn::make('image_path'),
+                Tables\Columns\ImageColumn::make('image_path')
+                    ->checkFileExistence(false),
                 Tables\Columns\TextColumn::make('start_date')
                     ->date()
                     ->sortable(),

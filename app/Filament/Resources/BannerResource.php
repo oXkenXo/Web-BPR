@@ -53,7 +53,8 @@ class BannerResource extends Resource
                     ->searchable(),
                 Tables\Columns\TextColumn::make('subtitle')
                     ->searchable(),
-                Tables\Columns\ImageColumn::make('image_path'),
+                Tables\Columns\ImageColumn::make('image_path')
+                    ->checkFileExistence(false),
                 Tables\Columns\TextColumn::make('link_url')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('position')

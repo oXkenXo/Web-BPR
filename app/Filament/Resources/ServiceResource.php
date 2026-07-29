@@ -52,7 +52,8 @@ class ServiceResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('title')
                     ->searchable(),
-                Tables\Columns\ImageColumn::make('icon'),
+                Tables\Columns\ImageColumn::make('icon')
+                    ->checkFileExistence(false),
                 Tables\Columns\TextColumn::make('sort_order')
                     ->numeric()
                     ->sortable(),
