@@ -24,14 +24,19 @@ class Banner extends Model
         'position',
         'sort_order',
         'is_active',
+        'service_id',
     ];
 
     protected function casts(): array
     {
         return [
-            'position' => BannerPosition::class,
             'is_active' => 'boolean',
             'sort_order' => 'integer',
         ];
+    }
+
+    public function service()
+    {
+        return $this->belongsTo(Service::class);
     }
 }

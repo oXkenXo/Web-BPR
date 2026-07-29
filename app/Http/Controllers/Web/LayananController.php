@@ -15,4 +15,13 @@ class LayananController extends Controller
 
         return view('web.layanan.index', compact('services'));
     }
+
+    public function show($slug)
+    {
+        $service = \App\Models\Service::where('slug', $slug)
+            ->where('is_active', true)
+            ->firstOrFail();
+
+        return view('web.layanan.show', compact('service'));
+    }
 }

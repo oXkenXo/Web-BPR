@@ -12,9 +12,10 @@
             $subtitleText
         );
         
-        $bgImage = $isPinjaman 
-            ? 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1920&q=80'
-            : 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1920&q=80';
+        $bannerPosition = $isPinjaman ? \App\Enums\BannerPosition::HEADER_PINJAMAN : \App\Enums\BannerPosition::HEADER_SIMPANAN;
+        $banner = app(\App\Services\BannerService::class)->getHeaderBanner($bannerPosition);
+
+        $bgImage = $banner && $banner->image_path ? $banner->image_url : null;
     @endphp
 
     <x-page-header :title="$title" :subtitle="$subtitle" :bg-image="$bgImage" />

@@ -778,5 +778,99 @@
                 }
             }
         });
+
+        function regionPicker() {
+            return {
+                provinces: [], regencies: [], districts: [], villages: [],
+                filteredProvinces: [], filteredRegencies: [], filteredDistricts: [], filteredVillages: [],
+                
+                provinceId: '', regencyId: '', districtId: '', villageId: '',
+                provinceName: '', regencyName: '', districtName: '', villageName: '',
+                
+                openProvince: false, openRegency: false, openDistrict: false, openVillage: false,
+                
+                searchProvince: '', searchRegency: '', searchDistrict: '', searchVillage: '',
+                
+                loadingRegency: false, loadingDistrict: false, loadingVillage: false,
+                
+                init() {
+                    fetch('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json')
+                        .then(r => r.json())
+                        .then(data => {
+                            this.provinces = data;
+                            this.filteredProvinces = data;
+                        });
+                        
+                    this.$watch('searchProvince', v => {
+                        this.filteredProvinces = this.provinces.filter(p => p.name.toLowerCase().includes(v.toLowerCase()));
+                    });
+                    this.$watch('searchRegency', v => {
+                        this.filteredRegencies = this.regencies.filter(p => p.name.toLowerCase().includes(v.toLowerCase()));
+                    });
+                    this.$watch('searchDistrict', v => {
+                        this.filteredDistricts = this.districts.filter(p => p.name.toLowerCase().includes(v.toLowerCase()));
+                    });
+                    this.$watch('searchVillage', v => {
+                        this.filteredVillages = this.villages.filter(p => p.name.toLowerCase().includes(v.toLowerCase()));
+                    });
+                },
+                
+                selectProvince(p) {
+                    this.provinceId = p.id; this.provinceName = p.name;
+                    this.openProvince = false; this.searchProvince = '';
+                    
+                    this.regencyId = ''; this.regencyName = ''; this.regencies = []; this.filteredRegencies = [];
+                    this.districtId = ''; this.districtName = ''; this.districts = []; this.filteredDistricts = [];
+                    this.villageId = ''; this.villageName = ''; this.villages = []; this.filteredVillages = [];
+                    
+                    this.loadingRegency = true;
+                    fetch(`https://www.emsifa.com/api-wilayah-indonesia/api/regencies/${p.id}.json`)
+                        .then(r => r.json())
+                        .then(data => {
+                            this.regencies = data;
+                            this.filteredRegencies = data;
+                            this.loadingRegency = false;
+                        });
+                },
+                
+                selectRegency(r) {
+                    this.regencyId = r.id; this.regencyName = r.name;
+                    this.openRegency = false; this.searchRegency = '';
+                    
+                    this.districtId = ''; this.districtName = ''; this.districts = []; this.filteredDistricts = [];
+                    this.villageId = ''; this.villageName = ''; this.villages = []; this.filteredVillages = [];
+                    
+                    this.loadingDistrict = true;
+                    fetch(`https://www.emsifa.com/api-wilayah-indonesia/api/districts/${r.id}.json`)
+                        .then(r => r.json())
+                        .then(data => {
+                            this.districts = data;
+                            this.filteredDistricts = data;
+                            this.loadingDistrict = false;
+                        });
+                },
+                
+                selectDistrict(d) {
+                    this.districtId = d.id; this.districtName = d.name;
+                    this.openDistrict = false; this.searchDistrict = '';
+                    
+                    this.villageId = ''; this.villageName = ''; this.villages = []; this.filteredVillages = [];
+                    
+                    this.loadingVillage = true;
+                    fetch(`https://www.emsifa.com/api-wilayah-indonesia/api/villages/${d.id}.json`)
+                        .then(r => r.json())
+                        .then(data => {
+                            this.villages = data;
+                            this.filteredVillages = data;
+                            this.loadingVillage = false;
+                        });
+                },
+                
+                selectVillage(v) {
+                    this.villageId = v.id; this.villageName = v.name;
+                    this.openVillage = false; this.searchVillage = '';
+                }
+            }
+        }
     </script>
 </x-layout.app>

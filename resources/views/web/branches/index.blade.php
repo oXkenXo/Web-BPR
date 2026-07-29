@@ -1,5 +1,9 @@
 <x-layout.app>
-    <x-page-header title="Jaringan Kantor Cabang" subtitle="Kunjungi kantor kami yang tersebar di berbagai wilayah." />
+    @php
+        $banner = app(\App\Services\BannerService::class)->getHeaderBanner(\App\Enums\BannerPosition::HEADER_LAYANAN_CABANG);
+        $bgImage = $banner && $banner->image_path ? $banner->image_url : null;
+    @endphp
+    <x-page-header title="Jaringan Kantor Cabang" subtitle="Kunjungi kantor kami yang tersebar di berbagai wilayah." :bg-image="$bgImage" />
 
     <section class="py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

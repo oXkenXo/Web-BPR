@@ -1,5 +1,13 @@
 <x-layout.app>
-    <x-page-header title="Informasi" subtitle="Pusat informasi seputar layanan dan publikasi kami." />
+    @php
+        $banner = app(\App\Services\BannerService::class)->getHeaderBanner(\App\Enums\BannerPosition::HEADER_INFORMASI);
+        $bgImage = $banner && $banner->image_path ? $banner->image_url : null;
+    @endphp
+    <x-page-header 
+        :title="$banner?->title ?: 'Informasi'" 
+        :subtitle="$banner?->subtitle ?: 'Pusat informasi seputar layanan dan publikasi kami.'" 
+        :bg-image="$bgImage" 
+    />
 
     <section class="py-16 md:py-24 bg-gray-50/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-16 md:gap-20">

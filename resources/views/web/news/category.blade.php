@@ -1,5 +1,18 @@
 <x-layout.app>
-    <x-page-header title="{{ $category->name }}" subtitle="Semua berita dan publikasi dalam kategori {{ $category->name }}." :bg-image="asset('images/news-header.jpg')" />
+    @php
+        $position = match($category->slug) {
+            'ekonomi' => \App\Enums\BannerPosition::HEADER_BERITA_EKONOMI,
+            'publik' => \App\Enums\BannerPosition::HEADER_BERITA_PUBLIK,
+            default => null,
+        };
+        $banner = $position ? app(\App\Services\BannerService::class)->getHeaderBanner($position) : null;
+        $bgImage = ($banner && $banner->image_path) ? $banner->image_url : asset('images/news-header.jpg');
+    @endphp
+    <x-page-header
+        :title="$banner?->title ?: $category->name"
+        :subtitle="$banner?->subtitle ?: 'Semua berita dan publikasi dalam kategori ' . $category->name . '.'"
+        :bg-image="$bgImage"
+    />
 
     <section class="py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -15,6 +15,11 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class BannerResource extends Resource
 {
+    public static function canViewAny(): bool
+    {
+        return auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_Banner');
+    }
+
     protected static ?string $model = Banner::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-photo';
@@ -29,17 +34,26 @@ class BannerResource extends Resource
         return $form
             ->schema([
                 Forms\Components\TextInput::make('title'),
-                Forms\Components\TextInput::make('subtitle'),
+                Forms\Components\TextInput::make('subtitle')
+                    ->label('Deskripsi'),
                 Forms\Components\FileUpload::make('image_path')
                     ->image()
-                    ->required(),
-                Forms\Components\TextInput::make('link_url'),
-                Forms\Components\TextInput::make('position')
-                    ->required(),
-                Forms\Components\TextInput::make('sort_order')
+                    ->directory('banners'),
+                Forms\Components\Select::make('position')
+                    ->options(function () {
+                        $baseOptions = collect(\App\Enums\BannerPosition::cases())
+                            ->mapWithKeys(fn ($enum) => [$enum->value => $enum->getLabel()])
+                            ->toArray();
+                        
+                        $dynamicOptions = \App\Models\Banner::whereNotNull('service_id')
+                            ->pluck('position')
+                            ->mapWithKeys(fn ($pos) => [$pos => 'Layanan: ' . str_replace('header_layanan_', '', $pos)])
+                            ->toArray();
+                            
+                        return array_merge($baseOptions, $dynamicOptions);
+                    })
                     ->required()
-                    ->numeric()
-                    ->default(0),
+                    ->searchable(),
                 Forms\Components\Toggle::make('is_active')
                     ->required(),
             ]);
@@ -52,16 +66,12 @@ class BannerResource extends Resource
                 Tables\Columns\TextColumn::make('title')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('subtitle')
+                    ->label('Deskripsi')
                     ->searchable(),
                 Tables\Columns\ImageColumn::make('image_path')
                     ->checkFileExistence(false),
-                Tables\Columns\TextColumn::make('link_url')
-                    ->searchable(),
                 Tables\Columns\TextColumn::make('position')
                     ->searchable(),
-                Tables\Columns\TextColumn::make('sort_order')
-                    ->numeric()
-                    ->sortable(),
                 Tables\Columns\IconColumn::make('is_active')
                     ->boolean(),
                 Tables\Columns\TextColumn::make('created_at')

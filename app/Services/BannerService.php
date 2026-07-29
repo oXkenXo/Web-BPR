@@ -19,4 +19,14 @@ class BannerService
                 ->get();
         });
     }
+
+    public function getHeaderBanner(BannerPosition $position)
+    {
+        return Cache::remember('banners.' . $position->value, 3600, function () use ($position) {
+            return Banner::where('is_active', true)
+                ->where('position', $position)
+                ->orderBy('sort_order')
+                ->first();
+        });
+    }
 }

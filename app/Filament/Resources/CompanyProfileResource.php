@@ -15,13 +15,18 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class CompanyProfileResource extends Resource
 {
+    public static function canViewAny(): bool
+    {
+        return auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_CompanyProfile');
+    }
+
     protected static ?string $model = CompanyProfile::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-building-library';
 
     protected static ?string $modelLabel = 'Profil Perusahaan';
     protected static ?string $pluralModelLabel = 'Profil Perusahaan';
-    protected static ?string $navigationGroup = 'Profil & Informasi';
+    protected static ?string $navigationGroup = 'Tentang Kami';
 
 
     public static function form(Form $form): Form
