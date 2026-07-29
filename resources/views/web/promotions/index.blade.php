@@ -1,5 +1,13 @@
 <x-layout.app>
-    <x-page-header title="Promo & Penawaran" subtitle="Nikmati berbagai promo menarik dari kami." />
+    @php
+        $banner = app(\App\Services\BannerService::class)->getHeaderBanner(\App\Enums\BannerPosition::HEADER_PROMO);
+        $bgImage = $banner && $banner->image_path ? $banner->image_url : null;
+    @endphp
+    <x-page-header 
+        :title="$banner?->title ?: 'Promo & Penawaran'" 
+        :subtitle="$banner?->subtitle ?: 'Nikmati berbagai promo menarik dari kami.'" 
+        :bg-image="$bgImage" 
+    />
 
     <section class="py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

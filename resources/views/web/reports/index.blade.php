@@ -1,9 +1,15 @@
 <x-layout.app>
+    @php
+        $banner = app(\App\Services\BannerService::class)->getHeaderBanner(\App\Enums\BannerPosition::HEADER_LAPORAN);
+        $bgImage = $banner && $banner->image_path ? $banner->image_url : null;
+    @endphp
     <!-- Hero -->
     <section class="premium-gradient pt-32 md:pt-40 pb-20 md:pb-28 px-6 md:px-12 relative overflow-hidden">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=2070&q=80" alt="Laporan Publikasi" class="w-full h-full object-cover opacity-35" loading="lazy">
+            @if($bgImage)
+                <img src="{{ $bgImage }}" alt="Laporan Publikasi" class="w-full h-full object-cover opacity-35" loading="lazy">
+            @endif
             <div class="absolute inset-0 bg-primary-950/80 mix-blend-multiply"></div>
             <div class="absolute inset-0 bg-gradient-to-r from-primary-950/95 via-primary-900/70 to-primary-950/40"></div>
         </div>

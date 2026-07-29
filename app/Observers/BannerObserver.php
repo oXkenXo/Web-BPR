@@ -19,12 +19,12 @@ class BannerObserver
 
     public function saved(Banner $banner): void
     {
-        Cache::forget('banners.hero');
+        Cache::forget('banners.' . $banner->position->value);
     }
 
     public function deleted(Banner $banner): void
     {
         $this->removeImage($banner);
-        Cache::forget('banners.hero');
+        Cache::forget('banners.' . $banner->position->value);
     }
 }

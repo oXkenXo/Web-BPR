@@ -29,17 +29,14 @@ class BannerResource extends Resource
         return $form
             ->schema([
                 Forms\Components\TextInput::make('title'),
-                Forms\Components\TextInput::make('subtitle'),
+                Forms\Components\TextInput::make('subtitle')
+                    ->label('Deskripsi'),
                 Forms\Components\FileUpload::make('image_path')
                     ->image()
+                    ->directory('banners'),
+                Forms\Components\Select::make('position')
+                    ->options(\App\Enums\BannerPosition::class)
                     ->required(),
-                Forms\Components\TextInput::make('link_url'),
-                Forms\Components\TextInput::make('position')
-                    ->required(),
-                Forms\Components\TextInput::make('sort_order')
-                    ->required()
-                    ->numeric()
-                    ->default(0),
                 Forms\Components\Toggle::make('is_active')
                     ->required(),
             ]);
@@ -52,15 +49,11 @@ class BannerResource extends Resource
                 Tables\Columns\TextColumn::make('title')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('subtitle')
+                    ->label('Deskripsi')
                     ->searchable(),
                 Tables\Columns\ImageColumn::make('image_path'),
-                Tables\Columns\TextColumn::make('link_url')
-                    ->searchable(),
                 Tables\Columns\TextColumn::make('position')
                     ->searchable(),
-                Tables\Columns\TextColumn::make('sort_order')
-                    ->numeric()
-                    ->sortable(),
                 Tables\Columns\IconColumn::make('is_active')
                     ->boolean(),
                 Tables\Columns\TextColumn::make('created_at')
