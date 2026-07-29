@@ -10,11 +10,11 @@ trait HasStatus
 {
     public function scopeActive(Builder $query): Builder
     {
-        return $query->where('is_active', true);
+        return $query->whereRaw('is_active IS TRUE');
     }
 
     public function scopeInactive(Builder $query): Builder
     {
-        return $query->where('is_active', false);
+        return $query->whereRaw('is_active IS NOT TRUE');
     }
 }

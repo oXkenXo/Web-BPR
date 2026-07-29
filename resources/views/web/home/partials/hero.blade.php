@@ -46,13 +46,7 @@
 
 <div class="lg:col-span-5 relative mt-4 lg:mt-0">
     <div class="relative z-10 rounded-lg overflow-hidden border border-white/15 max-w-sm sm:max-w-md w-full mx-auto lg:mx-0 lg:ml-auto">
-        @if(!empty($heroInfo?->image_path))
-            <img class="w-full h-auto object-cover" alt="{{ $heroInfo?->title }}" src="{{ Storage::url($heroInfo->image_path) }}" fetchpriority="high"/>
-        @else
-            <div class="w-full bg-white flex items-center justify-center" style="aspect-ratio: 4/3;">
-                <span class="text-gray-400 font-medium text-2xl">None</span>
-            </div>
-        @endif
+        <img class="w-full h-auto object-cover" alt="{{ $heroInfo?->title ?? 'Bank Kerta Raharja' }}" src="{{ $heroInfo?->image_url ?? asset('images/placeholder.webp') }}" fetchpriority="high"/>
     </div>
 </div>
 

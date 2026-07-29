@@ -13,7 +13,7 @@
         <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/20 blur-[100px] rounded-full translate-y-1/3 -translate-x-1/4 pointer-events-none z-0"></div>
 
         <div class="max-w-7xl mx-auto relative z-10">
-            <a href="{{ route('layanan.customer-services') }}" class="inline-block text-sm font-bold text-white/60 hover:text-white transition-colors mb-10 border-b border-white/20 hover:border-white/60">
+            <a href="{{ route('layanan.customer-services') }}" class="inline-block text-base font-semibold text-primary-100 hover:text-white transition-colors mb-10 border-b border-primary-100/60 hover:border-white pb-0.5">
                 Kembali ke Customer Services
             </a>
 
@@ -32,7 +32,7 @@
                 </div>
 
                 <div class="relative">
-                    <div class="rounded-[2rem] bg-white/[0.07] border border-white/15 shadow-2xl relative overflow-hidden backdrop-blur-sm p-8 md:p-10">
+                    <div class="rounded-lg bg-white/[0.07] border border-white/15 shadow-2xl relative overflow-hidden backdrop-blur-sm p-8 md:p-10">
                         <h3 class="font-sans text-white font-bold text-xl mb-2">Aman &amp; Terpercaya</h3>
                         <p class="text-white/75 text-sm leading-relaxed">Setiap proses penjemputan dilindungi dan tercatat resmi.</p>
 
@@ -65,7 +65,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="absolute inset-0 border-2 border-white/10 rounded-[2rem] -translate-x-3 translate-y-3 -z-10"></div>
+                    <div class="absolute inset-0 border-2 border-white/10 rounded-lg -translate-x-3 translate-y-3 -z-10"></div>
                 </div>
             </div>
         </div>
@@ -83,7 +83,7 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <!-- Kemudahan (large) -->
-                <div class="lg:col-span-2 bg-gradient-to-br from-white to-primary-50/60 p-8 lg:p-10 rounded-[2rem] border border-primary-100 shadow-[0_8px_30px_rgb(0,61,61,0.06)] hover:shadow-[0_20px_45px_rgb(0,61,61,0.14)] transition-all duration-500 hover:-translate-y-1">
+                <div class="lg:col-span-2 bg-gradient-to-br from-white to-primary-50/60 p-8 lg:p-10 rounded-lg border border-primary-100 shadow-[0_8px_30px_rgb(0,61,61,0.06)] hover:shadow-[0_20px_45px_rgb(0,61,61,0.14)] transition-all duration-500 hover:-translate-y-1">
                     <div class="flex items-center gap-4 mb-6">
                         <div class="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                             <x-heroicon-o-hand-thumb-up class="w-7 h-7 text-primary" />
@@ -114,7 +114,7 @@
                 </div>
 
                 <!-- Keamanan Berlapis (accent) -->
-                <div class="bg-primary p-8 rounded-[2rem] shadow-lg text-white flex flex-col justify-between relative overflow-hidden">
+                <div class="bg-primary p-8 rounded-lg shadow-lg text-white flex flex-col justify-between relative overflow-hidden">
                     <div class="absolute -bottom-16 -right-16 w-56 h-56 bg-secondary/20 rounded-full blur-3xl pointer-events-none"></div>
                     <div class="relative z-10">
                         <div class="w-14 h-14 rounded-lg bg-white/10 flex items-center justify-center mb-6">
@@ -128,7 +128,7 @@
                 </div>
 
                 <!-- Transparansi -->
-                <div class="bg-gradient-to-br from-white to-secondary-50/60 p-8 rounded-[2rem] border border-secondary-100 shadow-[0_8px_30px_rgb(0,102,137,0.06)] hover:shadow-[0_20px_45px_rgb(0,102,137,0.14)] transition-all duration-500 hover:-translate-y-1">
+                <div class="bg-gradient-to-br from-white to-secondary-50/60 p-8 rounded-lg border border-secondary-100 shadow-[0_8px_30px_rgb(0,102,137,0.06)] hover:shadow-[0_20px_45px_rgb(0,102,137,0.14)] transition-all duration-500 hover:-translate-y-1">
                     <div class="w-14 h-14 rounded-lg bg-secondary/10 flex items-center justify-center mb-6">
                         <x-heroicon-o-eye class="w-7 h-7 text-secondary" />
                     </div>
@@ -139,7 +139,7 @@
                 </div>
 
                 <!-- Metode Penghitungan (wide) -->
-                <div class="lg:col-span-2 bg-gradient-to-br from-white to-primary-50/60 p-8 rounded-[2rem] border border-primary-100 shadow-[0_8px_30px_rgb(0,61,61,0.06)] hover:shadow-[0_20px_45px_rgb(0,61,61,0.14)] transition-all duration-500 hover:-translate-y-1">
+                <div class="lg:col-span-2 bg-gradient-to-br from-white to-primary-50/60 p-8 rounded-lg border border-primary-100 shadow-[0_8px_30px_rgb(0,61,61,0.06)] hover:shadow-[0_20px_45px_rgb(0,61,61,0.14)] transition-all duration-500 hover:-translate-y-1">
                     <div class="flex items-center gap-4 mb-6">
                         <div class="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                             <x-heroicon-o-calculator class="w-7 h-7 text-primary" />
@@ -205,7 +205,7 @@
             </div>
             
             <!-- Contact CTA -->
-            <div class="mt-16 relative bg-primary rounded-[2rem] p-8 md:p-12 shadow-2xl overflow-hidden group">
+            <div class="mt-16 relative bg-primary rounded-lg p-8 md:p-12 shadow-2xl overflow-hidden group">
                 <div class="absolute -top-24 -right-24 w-64 h-64 bg-white/10 rounded-full blur-3xl group-hover:bg-white/20 transition-colors duration-700 pointer-events-none"></div>
                 <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-secondary/30 rounded-full blur-3xl group-hover:bg-secondary/40 transition-colors duration-700 pointer-events-none"></div>
 

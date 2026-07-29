@@ -13,7 +13,7 @@
         <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/20 blur-[100px] rounded-full translate-y-1/3 -translate-x-1/4 pointer-events-none z-0"></div>
 
         <div class="max-w-7xl mx-auto relative z-10">
-            <a href="{{ route('layanan.customer-services') }}" class="inline-block text-sm font-bold text-white/60 hover:text-white transition-colors mb-10 border-b border-white/20 hover:border-white/60">
+            <a href="{{ route('layanan.customer-services') }}" class="inline-block text-base font-semibold text-primary-100 hover:text-white transition-colors mb-10 border-b border-primary-100/60 hover:border-white pb-0.5">
                 Kembali ke Customer Services
             </a>
 
@@ -36,7 +36,7 @@
             <div class="max-w-4xl mx-auto">
 
                 <!-- Form Kalkulator Premium Card -->
-                <div class="bg-white rounded-[2.5rem] shadow-[0_20px_60px_rgba(0,61,61,0.08)] p-8 md:p-12 border border-primary-100/80 mb-12 relative z-10 overflow-hidden">
+                <div class="bg-white rounded-lg shadow-[0_20px_60px_rgba(0,61,61,0.08)] p-8 md:p-12 border border-primary-100/80 mb-12 relative z-10 overflow-hidden">
                     <!-- Top Accent Gradient Bar -->
                     <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-primary via-secondary to-primary"></div>
 
@@ -128,9 +128,9 @@
 
                     <!-- Summary Cards -->
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div class="bg-gradient-to-br from-white to-gray-50 rounded-lg p-5 border border-gray-100 shadow-sm text-center">
-                            <p class="text-xs font-bold text-on-surface-variant mb-2 tracking-wide">Total Pokok</p>
-                            <p class="text-xl font-extrabold text-on-background" id="summaryPokok">Rp 0</p>
+                        <div id="hasilSimulasi" class="hidden bg-gradient-to-br from-primary-900 to-primary text-white rounded-lg p-6 md:p-8 shadow-lg relative overflow-hidden">
+                            <p class="text-xs font-bold text-white/80 mb-2 tracking-wide">Total Pokok</p>
+                            <p class="text-xl font-extrabold text-white" id="summaryPokok">Rp 0</p>
                         </div>
                         <div class="bg-gradient-to-br from-white to-orange-50 rounded-lg p-5 border border-orange-100 shadow-sm text-center">
                             <p class="text-xs font-bold text-on-surface-variant mb-2 tracking-wide">Total Bunga</p>
@@ -143,7 +143,7 @@
                     </div>
 
                     <!-- Table Card -->
-                    <div class="bg-white rounded-lg border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden flex flex-col">
+                    <div class="bg-white rounded-lg shadow-2xl border border-gray-100 overflow-hidden relative z-10">
                         <div class="px-6 py-5 border-b border-gray-100 bg-gray-50 flex justify-between items-center">
                             <h3 class="font-bold text-on-background text-lg">Jadwal Angsuran</h3>
                             <span class="text-xs font-extrabold text-primary tracking-wide" id="badgeSistem">Flat</span>

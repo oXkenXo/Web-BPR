@@ -13,7 +13,7 @@ class BannerService
     public function getHeroBanners()
     {
         return Cache::remember('banners.hero', 3600, function () {
-            return Banner::where('is_active', true)
+            return Banner::active()
                 ->where('position', BannerPosition::HERO)
                 ->orderBy('sort_order')
                 ->get();

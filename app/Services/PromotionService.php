@@ -30,7 +30,7 @@ class PromotionService
     {
         return Cache::remember('promotions.hero_info', 3600, function () {
             return Promotion::active()
-                ->where('show_on_home', true)
+                ->whereRaw('show_on_home IS TRUE')
                 ->latest()
                 ->first();
         });

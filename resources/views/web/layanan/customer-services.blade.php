@@ -13,7 +13,7 @@
         <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/20 blur-[100px] rounded-full translate-y-1/3 -translate-x-1/4 pointer-events-none z-0"></div>
 
         <div class="max-w-7xl mx-auto relative z-10">
-            <a href="{{ route('layanan.index') }}" class="inline-block text-sm font-bold text-white/60 hover:text-white transition-colors mb-10 border-b border-white/20 hover:border-white/60">
+            <a href="{{ route('layanan.index') }}" class="inline-block text-base font-semibold text-primary-100 hover:text-white transition-colors mb-10 border-b border-primary-100/60 hover:border-white pb-0.5">
                 Kembali ke Layanan
             </a>
 
@@ -38,7 +38,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
                 <!-- Hallo BKR -->
-                <a href="tel:0225893334" class="group bg-gradient-to-br from-white to-primary-50/60 p-8 rounded-[2rem] border border-primary-100 shadow-[0_8px_30px_rgb(0,61,61,0.06)] hover:shadow-[0_20px_45px_rgb(0,61,61,0.14)] transition-all duration-500 hover:-translate-y-1 block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <a href="tel:0225893334" class="group bg-gradient-to-br from-white to-primary-50/60 p-8 rounded-lg border border-primary-100 shadow-[0_8px_30px_rgb(0,61,61,0.06)] hover:shadow-[0_20px_45px_rgb(0,61,61,0.14)] transition-all duration-500 hover:-translate-y-1 block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                     <div class="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-8 group-hover:bg-primary transition-colors duration-300">
                         <x-heroicon-o-phone class="w-7 h-7 text-primary group-hover:text-white transition-colors" stroke-width="1.5" />
                     </div>
@@ -47,7 +47,7 @@
                 </a>
 
                 <!-- WhatsApp BKR -->
-                <a href="https://api.whatsapp.com/send/?phone=6282119536338&text=%23Halo%20BPR%20KR&app_absent=0" target="_blank" class="group bg-gradient-to-br from-white to-secondary-50/60 p-8 rounded-[2rem] border border-secondary-100 shadow-[0_8px_30px_rgb(0,102,137,0.06)] hover:shadow-[0_20px_45px_rgb(0,102,137,0.14)] transition-all duration-500 hover:-translate-y-1 block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <a href="https://api.whatsapp.com/send/?phone=6282119536338&text=%23Halo%20BPR%20KR&app_absent=0" target="_blank" class="group bg-gradient-to-br from-white to-secondary-50/60 p-8 rounded-lg border border-secondary-100 shadow-[0_8px_30px_rgb(0,102,137,0.06)] hover:shadow-[0_20px_45px_rgb(0,102,137,0.14)] transition-all duration-500 hover:-translate-y-1 block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                     <div class="w-14 h-14 rounded-lg bg-secondary/10 flex items-center justify-center mb-8 group-hover:bg-secondary transition-colors duration-300">
                         <x-heroicon-o-chat-bubble-left-right class="w-7 h-7 text-secondary group-hover:text-white transition-colors" stroke-width="1.5" />
                     </div>
@@ -56,7 +56,7 @@
                 </a>
 
                 <!-- Simulasi Pinjaman -->
-                <a href="{{ route('layanan.simulasi-pinjaman') }}" class="group bg-gradient-to-br from-white to-primary-50/60 p-8 rounded-[2rem] border border-primary-100 shadow-[0_8px_30px_rgb(0,61,61,0.06)] hover:shadow-[0_20px_45px_rgb(0,61,61,0.14)] transition-all duration-500 hover:-translate-y-1 block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <a href="{{ route('layanan.simulasi-pinjaman') }}" class="group bg-gradient-to-br from-white to-primary-50/60 p-8 rounded-lg border border-primary-100 shadow-[0_8px_30px_rgb(0,61,61,0.06)] hover:shadow-[0_20px_45px_rgb(0,61,61,0.14)] transition-all duration-500 hover:-translate-y-1 block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                     <div class="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-8 group-hover:bg-primary transition-colors duration-300">
                         <x-heroicon-o-calculator class="w-7 h-7 text-primary group-hover:text-white transition-colors" stroke-width="1.5" />
                     </div>
@@ -65,7 +65,7 @@
                 </a>
 
                 <!-- Jemput Dana -->
-                <a href="{{ route('layanan.jemput-dana') }}" class="group bg-gradient-to-br from-white to-secondary-50/60 p-8 rounded-[2rem] border border-secondary-100 shadow-[0_8px_30px_rgb(0,102,137,0.06)] hover:shadow-[0_20px_45px_rgb(0,102,137,0.14)] transition-all duration-500 hover:-translate-y-1 block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <a href="{{ route('layanan.jemput-dana') }}" class="group bg-gradient-to-br from-white to-secondary-50/60 p-8 rounded-lg border border-secondary-100 shadow-[0_8px_30px_rgb(0,102,137,0.06)] hover:shadow-[0_20px_45px_rgb(0,102,137,0.14)] transition-all duration-500 hover:-translate-y-1 block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                     <div class="w-14 h-14 rounded-lg bg-secondary/10 flex items-center justify-center mb-8 group-hover:bg-secondary transition-colors duration-300">
                         <x-heroicon-o-truck class="w-7 h-7 text-secondary group-hover:text-white transition-colors" stroke-width="1.5" />
                     </div>
@@ -79,7 +79,7 @@
     <!-- CTA: Kantor Cabang -->
     <section class="py-20 md:py-24 px-6 md:px-12 bg-white">
         <div class="max-w-7xl mx-auto">
-            <div class="relative bg-primary rounded-[2rem] p-8 md:p-12 shadow-2xl overflow-hidden group">
+            <div class="relative bg-primary rounded-lg p-8 md:p-12 shadow-2xl overflow-hidden group">
                 <div class="absolute -top-24 -right-24 w-64 h-64 bg-white/10 rounded-full blur-3xl group-hover:bg-white/20 transition-colors duration-700 pointer-events-none"></div>
                 <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-secondary/30 rounded-full blur-3xl group-hover:bg-secondary/40 transition-colors duration-700 pointer-events-none"></div>
 

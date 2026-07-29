@@ -46,6 +46,9 @@
                     @endif
 
                     <h3 class="text-[20px] font-sans font-bold text-gray-900 m-0 line-clamp-2 leading-snug">{{ $promo->title }}</h3>
+                    @if ($promo->description)
+                        <p class="text-sm text-gray-600 mt-2 line-clamp-2 leading-relaxed">{{ \App\Support\FormatHelper::excerpt($promo->description, 100) }}</p>
+                    @endif
 
                     <!-- Share -->
                     <div class="relative z-10 flex items-center gap-2 mt-4">

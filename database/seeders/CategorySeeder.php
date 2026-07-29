@@ -18,6 +18,6 @@ class CategorySeeder extends Seeder
         \App\Models\Category::create(['name' => 'Berita Publik', 'slug' => 'berita-publik']);
         
         // When categories are reset, we should also re-seed news so the relations match.
-        \Illuminate\Support\Facades\Artisan::call('db:seed', ['--class' => 'NewsSeeder']);
+        \Illuminate\Support\Facades\Artisan::call('db:seed', ['--class' => 'NewsSeeder', '--force' => true]);
     }
 }

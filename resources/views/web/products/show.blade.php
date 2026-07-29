@@ -13,13 +13,9 @@
 
     <section class="py-16 bg-gray-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <a href="{{ route('products.index', ['type' => $isPinjaman ? 'pinjaman' : 'simpanan']) }}" class="inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 font-semibold text-sm mb-6 transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                </svg>
-                Kembali ke daftar {{ $isPinjaman ? 'Pinjaman' : 'Simpanan' }}
+            <a href="{{ route('products.index', ['type' => $product->type->slug()]) }}" class="inline-block text-base font-semibold text-primary-600 hover:text-primary-800 transition-colors mb-8 border-b border-primary-600/60 hover:border-primary-800 pb-0.5">
+                Kembali ke {{ $isPinjaman ? 'Pinjaman' : 'Simpanan' }}
             </a>
-            
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
                 <!-- Foto -->
                 <div class="w-full flex">

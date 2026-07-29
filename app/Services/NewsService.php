@@ -46,7 +46,7 @@ class NewsService
     {
         return Cache::remember('news.featured_home', 3600, function () use ($limit) {
             return News::active()
-                ->where('show_on_home', true)
+                ->whereRaw('show_on_home IS TRUE')
                 ->with('author')
                 ->latest('published_at')
                 ->take($limit)
@@ -59,7 +59,7 @@ class NewsService
         return Cache::remember('news.hero_info', 3600, function () {
             // We look for 'show_on_home' = true and ideally from 'Informasi Publik' category.
             // For flexibility, if 'Informasi Publik' doesn't exist, we fallback to just show_on_home = true.
-            $query = News::active()->where('show_on_home', true);
+            $query = News::active()->whereRaw('show_on_home IS TRUE');
             
             $infoPublik = $query->clone()->whereHas('category', function ($q) {
                 $q->where('name', 'Informasi Publik');

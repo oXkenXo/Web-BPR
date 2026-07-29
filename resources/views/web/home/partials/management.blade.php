@@ -1,3 +1,4 @@
+@if ($pengurus->isNotEmpty())
 <!-- Team Section -->
 <section id="pengurus" class="py-24 md:py-28 px-6 md:px-12 bg-primary-container relative overflow-hidden scroll-mt-32">
 @php
@@ -15,7 +16,6 @@
 <h2 class="text-[36px] md:text-[44px] font-sans font-black text-white leading-[1.05] tracking-tight">Komisaris dan Dewan Direksi</h2>
 </div>
 <!-- Pengurus -->
-@if ($pengurus->isNotEmpty())
 <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-24 justify-center">
     @foreach ($pengurus as $person)
     <div class="bg-white/5 backdrop-blur-md rounded-lg overflow-hidden group border border-white/10 transition-colors duration-300 hover:border-white/25">
@@ -31,6 +31,6 @@
     </div>
     @endforeach
 </div>
-@endif
 </div>
 </section>
+@endif
