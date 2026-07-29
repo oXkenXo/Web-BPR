@@ -10,6 +10,15 @@ class EditBoardMember extends EditRecord
 {
     protected static string $resource = BoardMemberResource::class;
 
+    protected function mutateFormDataBeforeSave(array $data): array
+    {
+        if (blank($data['type'] ?? null)) {
+            $data['type'] = BoardMemberResource::deriveType($data['position'] ?? null);
+        }
+
+        return $data;
+    }
+
         protected function getHeaderActions(): array
     {
         return [

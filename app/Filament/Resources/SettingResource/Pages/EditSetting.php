@@ -10,6 +10,26 @@ class EditSetting extends EditRecord
 {
     protected static string $resource = SettingResource::class;
 
+    protected function mutateFormDataBeforeFill(array $data): array
+    {
+        if (($data['key'] ?? null) === 'company_logo') {
+            $data['logo_upload'] = $data['value'] ?? null;
+        }
+
+        return $data;
+    }
+
+    protected function mutateFormDataBeforeSave(array $data): array
+    {
+        if (($data['key'] ?? null) === 'company_logo' && filled($data['logo_upload'] ?? null)) {
+            $data['value'] = $data['logo_upload'];
+        }
+
+        unset($data['logo_upload']);
+
+        return $data;
+    }
+
         protected function getHeaderActions(): array
     {
         return [

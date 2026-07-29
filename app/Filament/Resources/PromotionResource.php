@@ -17,7 +17,7 @@ class PromotionResource extends Resource
 {
     protected static ?string $model = Promotion::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-megaphone';
 
     protected static ?string $modelLabel = 'Promo';
     protected static ?string $pluralModelLabel = 'Promo';
@@ -34,7 +34,7 @@ class PromotionResource extends Resource
                     ->afterStateUpdated(fn (string $operation, $state, Forms\Set $set) => $operation === 'create' ? $set('slug', \Illuminate\Support\Str::slug($state)) : null),
                 Forms\Components\Hidden::make('slug')
                     ->unique(\App\Models\Promotion::class, 'slug', ignoreRecord: true),
-                Forms\Components\Textarea::make('description')
+                Forms\Components\RichEditor::make('description')
                     ->columnSpanFull(),
                 Forms\Components\FileUpload::make('additional_images')
                     ->label('Gambar (Upload hingga 4 gambar)')
@@ -49,28 +49,6 @@ class PromotionResource extends Resource
                     ->required(),
                 Forms\Components\Toggle::make('show_on_home')
                     ->label('Tampilkan di Beranda (Banner Utama)'),
-                Forms\Components\Repeater::make('features')
-                    ->label('Fitur / Checklist')
-                    ->schema([
-                        Forms\Components\TextInput::make('feature')
-                            ->required()
-                            ->label('Teks Fitur'),
-                    ])
-                    ->columnSpanFull(),
-                Forms\Components\Fieldset::make('Tombol 1 (Utama)')
-                    ->schema([
-                        Forms\Components\TextInput::make('button_1_label')
-                            ->label('Label Tombol 1'),
-                        Forms\Components\TextInput::make('button_1_url')
-                            ->label('URL Tombol 1'),
-                    ]),
-                Forms\Components\Fieldset::make('Tombol 2 (Sekunder)')
-                    ->schema([
-                        Forms\Components\TextInput::make('button_2_label')
-                            ->label('Label Tombol 2'),
-                        Forms\Components\TextInput::make('button_2_url')
-                            ->label('URL Tombol 2'),
-                    ]),
             ]);
     }
 

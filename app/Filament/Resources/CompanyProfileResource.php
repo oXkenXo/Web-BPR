@@ -17,7 +17,7 @@ class CompanyProfileResource extends Resource
 {
     protected static ?string $model = CompanyProfile::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-building-library';
 
     protected static ?string $modelLabel = 'Profil Perusahaan';
     protected static ?string $pluralModelLabel = 'Profil Perusahaan';

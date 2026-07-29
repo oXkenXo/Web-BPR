@@ -9,6 +9,7 @@ use App\Filament\Resources\CompanyProfileResource;
 use App\Filament\Resources\NewsResource;
 use App\Filament\Resources\PromotionResource;
 use App\Filament\Resources\ServiceResource;
+use App\Filament\Resources\TrustBadgeResource;
 use Filament\Pages\Page;
 
 class HomeSections extends Page
@@ -32,6 +33,14 @@ class HomeSections extends Page
         return [
             [
                 'number' => 1,
+                'name' => 'Trust Banner (Aman & Terpercaya / Milik Pemerintah / 50+ Tahun)',
+                'description' => 'Strip 3 badge kepercayaan di bawah hero, sekarang dari database. Kalau belum ada data sama sekali, otomatis dipakaikan 3 badge default bawaan (Aman & Terpercaya, Milik Pemerintah, 50+ Tahun Melayani).',
+                'actions' => [
+                    ['label' => 'Kelola Trust Banner', 'url' => TrustBadgeResource::getUrl()],
+                ],
+            ],
+            [
+                'number' => 2,
                 'name' => 'Hero (Judul Utama)',
                 'description' => 'Judul, gambar, dan deskripsi besar di paling atas halaman. Diambil otomatis dari Promo ATAU Berita yang ditandai "Tampilkan di Beranda" — kalau dua-duanya ada, yang paling baru diubah yang tampil. Kalau tidak ada satu pun yang ditandai, judul & gambar default yang muncul.',
                 'actions' => [
@@ -40,7 +49,7 @@ class HomeSections extends Page
                 ],
             ],
             [
-                'number' => 2,
+                'number' => 3,
                 'name' => 'Penawaran & Promo',
                 'description' => 'Menampilkan sampai 4 promo yang sedang aktif dan masih dalam rentang tanggal berlaku.',
                 'actions' => [
@@ -49,7 +58,7 @@ class HomeSections extends Page
                 ],
             ],
             [
-                'number' => 3,
+                'number' => 4,
                 'name' => 'Kabar Terbaru',
                 'description' => 'Menampilkan sampai 3 berita yang ditandai "Tampilkan di Beranda" dan sudah aktif/terbit.',
                 'actions' => [
@@ -58,7 +67,7 @@ class HomeSections extends Page
                 ],
             ],
             [
-                'number' => 4,
+                'number' => 5,
                 'name' => 'Tentang Kami',
                 'description' => 'Video atau gambar, judul, dan deskripsi perusahaan. Diambil dari satu Profil Perusahaan yang ditandai aktif.',
                 'actions' => [
@@ -66,15 +75,15 @@ class HomeSections extends Page
                 ],
             ],
             [
-                'number' => 5,
+                'number' => 6,
                 'name' => 'Layanan Individu',
-                'description' => 'Menampilkan Layanan yang aktif. Kalau belum ada data sama sekali, otomatis dipakaikan 4 layanan default bawaan (ATM Cardless, Jemput Dana, Customer Services, Jaringan Cabang) supaya section ini tidak pernah kosong.',
+                'description' => 'Menampilkan Layanan yang aktif. Kalau belum ada data sama sekali, otomatis dipakaikan 3 layanan default bawaan (Jemput Dana, Customer Services, Jaringan Cabang) supaya section ini tidak pernah kosong.',
                 'actions' => [
                     ['label' => 'Kelola Layanan', 'url' => ServiceResource::getUrl()],
                 ],
             ],
             [
-                'number' => 6,
+                'number' => 7,
                 'name' => 'Komisaris & Direksi',
                 'description' => 'Foto, nama, dan jabatan pengurus yang ditandai aktif.',
                 'actions' => [
@@ -91,7 +100,6 @@ class HomeSections extends Page
     public function getNotes(): array
     {
         return [
-            'Bagian "Aman & Terpercaya / Milik Pemerintah / 50+ Tahun" (trust banner) di bawah hero itu teks tetap di kode, bukan dari database — tidak bisa diubah lewat panel admin.',
             'Menu "Banner" (di grup Pengaturan Web) saat ini belum tersambung ke halaman utama mana pun — data tersimpan tapi tidak ditampilkan di situs.',
             'Data Produk Unggulan diambil untuk halaman utama tapi bagiannya belum ditampilkan di tata letak saat ini.',
         ];

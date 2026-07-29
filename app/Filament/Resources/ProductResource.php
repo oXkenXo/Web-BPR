@@ -17,7 +17,7 @@ class ProductResource extends Resource
 {
     protected static ?string $model = Product::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-banknotes';
 
     protected static ?string $modelLabel = 'Produk';
     protected static ?string $pluralModelLabel = 'Produk';
@@ -37,13 +37,13 @@ class ProductResource extends Resource
                 Forms\Components\TextInput::make('name')
                     ->required(),
                 Forms\Components\Hidden::make('slug'),
-                Forms\Components\Textarea::make('description')
+                Forms\Components\RichEditor::make('description')
                     ->columnSpanFull(),
-                Forms\Components\Textarea::make('features')
+                Forms\Components\RichEditor::make('features')
                     ->columnSpanFull(),
-                Forms\Components\Textarea::make('requirements')
+                Forms\Components\RichEditor::make('requirements')
                     ->columnSpanFull(),
-                Forms\Components\Textarea::make('terms')
+                Forms\Components\RichEditor::make('terms')
                     ->columnSpanFull(),
                 Forms\Components\FileUpload::make('image_path')
                     ->image(),

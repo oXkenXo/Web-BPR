@@ -17,7 +17,7 @@ class EFormResource extends Resource
 {
     protected static ?string $model = EForm::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-document-text';
 
     protected static ?string $modelLabel = 'Pengajuan Akun';
     protected static ?string $pluralModelLabel = 'Pengajuan Akun';

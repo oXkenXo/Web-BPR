@@ -17,7 +17,7 @@ class NewsResource extends Resource
 {
     protected static ?string $model = News::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-newspaper';
 
     protected static ?string $modelLabel = 'Berita';
     protected static ?string $pluralModelLabel = 'Berita';
@@ -36,7 +36,7 @@ class NewsResource extends Resource
                     ->unique(News::class, 'slug', ignoreRecord: true),
                 Forms\Components\Textarea::make('excerpt')
                     ->columnSpanFull(),
-                Forms\Components\Textarea::make('content')
+                Forms\Components\RichEditor::make('content')
                     ->required()
                     ->columnSpanFull(),
                 Forms\Components\FileUpload::make('additional_images')

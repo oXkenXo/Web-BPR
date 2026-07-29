@@ -10,6 +10,15 @@ class CreateBoardMember extends CreateRecord
 {
     protected static string $resource = BoardMemberResource::class;
 
+    protected function mutateFormDataBeforeCreate(array $data): array
+    {
+        if (blank($data['type'] ?? null)) {
+            $data['type'] = BoardMemberResource::deriveType($data['position'] ?? null);
+        }
+
+        return $data;
+    }
+
     protected function getHeaderActions(): array
     {
         return [

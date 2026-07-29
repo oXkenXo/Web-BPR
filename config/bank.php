@@ -18,18 +18,21 @@ return [
     'legal_name' => env('BANK_LEGAL_NAME', 'PT. BPR Kerta Raharja (Perseroda)'),
     'short_name' => env('BANK_SHORT_NAME', 'Kerta Raharja'),
 
+    'logo' => env('BANK_LOGO', '/images/logo-burung.png'),
+
     'contact' => [
-        'phone' => env('BANK_PHONE', '(022) 1234567'),
-        'email' => env('BANK_EMAIL', 'info@bprkertaraharja.co.id'),
-        'address' => env('BANK_ADDRESS', 'Jl. Contoh Alamat No. 123, Kota Bandung, Jawa Barat'),
+        'phone' => env('BANK_PHONE', '(022) 589 3334'),
+        'email' => env('BANK_EMAIL', 'info@bankkertaraharja.co.id'),
+        'address' => env('BANK_ADDRESS', 'Jl. Raya Soreang No. 26, Soreang, Kabupaten Bandung 40912'),
     ],
 
     'social' => [
-        'facebook' => env('BANK_SOCIAL_FACEBOOK'),
-        'instagram' => env('BANK_SOCIAL_INSTAGRAM'),
-        'whatsapp' => env('BANK_SOCIAL_WHATSAPP'),
-        'youtube' => env('BANK_SOCIAL_YOUTUBE'),
-        'tiktok' => env('BANK_SOCIAL_TIKTOK'),
+        'facebook' => env('BANK_SOCIAL_FACEBOOK', 'https://www.facebook.com/bprkertaraharjaofficial'),
+        'instagram' => env('BANK_SOCIAL_INSTAGRAM', 'https://www.instagram.com/bprkertaraharja_official/'),
+        'whatsapp' => env('BANK_SOCIAL_WHATSAPP', 'https://api.whatsapp.com/send/?phone=6282119536338&text=%23Halo%20BPR%20KR&app_absent=0'),
+        'youtube' => env('BANK_SOCIAL_YOUTUBE', 'https://www.youtube.com/channel/UC0QiVCLB4j36XPcsSIqFGUQ'),
+        'tiktok' => env('BANK_SOCIAL_TIKTOK', 'https://www.tiktok.com/@bprkertaraharja_official'),
+        'twitter' => env('BANK_SOCIAL_TWITTER'),
     ],
 
     // Static top-level navigation. Dropdown children may point to a named

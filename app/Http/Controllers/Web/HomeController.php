@@ -12,6 +12,7 @@ use App\Services\LayananService;
 use App\Services\NewsService;
 use App\Services\ProductService;
 use App\Services\PromotionService;
+use App\Services\TrustBadgeService;
 
 class HomeController extends Controller
 {
@@ -23,6 +24,7 @@ class HomeController extends Controller
         private readonly CompanyProfileService $companyProfileService,
         private readonly LayananService $layananService,
         private readonly BoardMemberService $boardMemberService,
+        private readonly TrustBadgeService $trustBadgeService,
     ) {}
 
     public function index()
@@ -36,6 +38,7 @@ class HomeController extends Controller
         $companyProfile = $this->companyProfileService->getActive();
         $services = $this->layananService->getActive();
         $pengurus = $this->boardMemberService->getAll();
+        $trustBadges = $this->trustBadgeService->getActive();
 
         $heroInfo = $this->resolveHeroInfo(
             $this->newsService->getHeroInfo(),
@@ -51,6 +54,7 @@ class HomeController extends Controller
             'companyProfile',
             'services',
             'pengurus',
+            'trustBadges',
         ));
     }
 

@@ -17,7 +17,7 @@ class BoardMemberResource extends Resource
 {
     protected static ?string $model = BoardMember::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-user-group';
 
     protected static ?string $modelLabel = 'Pengurus';
     protected static ?string $pluralModelLabel = 'Pengurus';
@@ -28,12 +28,28 @@ class BoardMemberResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('type')
-                    ->datalist(fn () => \App\Models\BoardMember::distinct()->whereNotNull('type')->pluck('type')->toArray())
-                    ->required(),
                 Forms\Components\TextInput::make('name')
                     ->required(),
                 Forms\Components\TextInput::make('position')
+                    ->label('Jabatan')
+                    ->required()
+                    ->live(onBlur: true)
+                    ->datalist([
+                        'Komisaris Utama',
+                        'Komisaris Independen',
+                        'Direktur Utama',
+                        'Direktur Kepatuhan',
+                        'Direktur Operasional',
+                        'Direktur Bisnis',
+                        'Direktur Keuangan',
+                    ])
+                    ->helperText('Ketik atau pilih dari saran — "Komisaris ..." otomatis masuk Dewan Komisaris, "Direktur ..." otomatis masuk Dewan Direksi.')
+                    ->afterStateUpdated(function (?string $state, Forms\Set $set) {
+                        if (filled($state)) {
+                            $set('type', static::deriveType($state));
+                        }
+                    }),
+                Forms\Components\Hidden::make('type')
                     ->required(),
                 Forms\Components\FileUpload::make('image_path')
                     ->image(),
@@ -51,6 +67,9 @@ class BoardMemberResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('type')
+                    ->label('Kelompok')
+                    ->formatStateUsing(fn (string $state): string => \App\Enums\BoardMemberType::tryFrom($state)?->label() ?? $state)
+                    ->badge()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('name')
                     ->searchable(),
@@ -83,6 +102,13 @@ class BoardMemberResource extends Resource
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ]);
+    }
+
+    public static function deriveType(?string $position): string
+    {
+        return str_contains(mb_strtolower((string) $position), 'komisaris')
+            ? \App\Enums\BoardMemberType::KOMISARIS->value
+            : \App\Enums\BoardMemberType::DIREKSI->value;
     }
 
     public static function getRelations(): array

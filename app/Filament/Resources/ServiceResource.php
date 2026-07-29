@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\ServiceResource\Pages;
 use App\Filament\Resources\ServiceResource\RelationManagers;
 use App\Models\Service;
+use App\Support\IconLibrary;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -17,7 +18,7 @@ class ServiceResource extends Resource
 {
     protected static ?string $model = Service::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-squares-2x2';
 
     protected static ?string $modelLabel = 'Layanan';
     protected static ?string $pluralModelLabel = 'Layanan';
@@ -32,11 +33,13 @@ class ServiceResource extends Resource
                     ->required(),
                 Forms\Components\Textarea::make('description')
                     ->columnSpanFull(),
-                Forms\Components\FileUpload::make('icon')
-                    ->label('Icon (Gambar/SVG)')
-                    ->image()
-                    ->disk('public')
-                    ->directory('services/icons'),
+                Forms\Components\Select::make('icon')
+                    ->label('Icon')
+                    ->options(IconLibrary::options())
+                    ->searchable()
+                    ->live()
+                    ->suffixIcon(fn (?string $state): ?string => filled($state) ? 'heroicon-o-' . $state : null)
+                    ->required(),
                 Forms\Components\TextInput::make('sort_order')
                     ->required()
                     ->numeric()
@@ -52,8 +55,8 @@ class ServiceResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('title')
                     ->searchable(),
-                Tables\Columns\ImageColumn::make('icon')
-                    ->checkFileExistence(false),
+                Tables\Columns\IconColumn::make('icon')
+                    ->icon(fn (?string $state): ?string => filled($state) ? 'heroicon-o-' . $state : null),
                 Tables\Columns\TextColumn::make('sort_order')
                     ->numeric()
                     ->sortable(),

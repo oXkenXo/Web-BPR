@@ -17,7 +17,7 @@ class PublicationReportResource extends Resource
 {
     protected static ?string $model = PublicationReport::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-document-chart-bar';
 
     protected static ?string $modelLabel = 'Laporan Publikasi';
     protected static ?string $pluralModelLabel = 'Laporan Publikasi';
