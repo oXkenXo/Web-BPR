@@ -18,7 +18,7 @@
                         @foreach ($ekonomiNews as $item)
                             <a href="{{ route('news.show', $item->slug) }}" class="group flex flex-col bg-white rounded-lg overflow-hidden border border-gray-100 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
                                 <div class="w-full h-48 md:h-52 overflow-hidden bg-gray-50">
-                                    <img src="{{ asset($item->image_path ?: 'media/berita1.png') }}" alt="{{ $item->title }}" class="w-full h-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105">
+                                    <img src="{{ $item->image_url }}" alt="{{ $item->title }}" class="w-full h-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105">
                                 </div>
                                 <div class="flex flex-1 flex-col p-6">
                                     @if ($item->published_at)
@@ -50,7 +50,7 @@
                         @foreach ($publikNews as $item)
                             <a href="{{ route('news.show', $item->slug) }}" class="group flex flex-col bg-white rounded-lg overflow-hidden border border-gray-100 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
                                 <div class="w-full h-48 md:h-52 overflow-hidden bg-gray-50">
-                                    <img src="{{ asset($item->image_path ?: 'media/berita2.png') }}" alt="{{ $item->title }}" class="w-full h-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105">
+                                    <img src="{{ $item->image_url }}" alt="{{ $item->title }}" class="w-full h-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105">
                                 </div>
                                 <div class="flex flex-1 flex-col p-6">
                                     @if ($item->published_at)
@@ -82,7 +82,7 @@
                         @foreach ($promotions as $index => $promo)
                             <a href="{{ route('promotions.show', $promo->slug) }}" class="group flex flex-col bg-white rounded-lg overflow-hidden border border-gray-100 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
                                 <div class="w-full aspect-[4/3] overflow-hidden bg-gray-50 border-b border-gray-100">
-                                    <img src="{{ asset($promo->image_path ?: 'media/promo' . (($index % 2) + 1) . '.png') }}" alt="{{ $promo->title }}" class="w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-105">
+                                    <img src="{{ $promo->image_url }}" alt="{{ $promo->title }}" class="w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-105">
                                 </div>
                                 <div class="flex flex-1 flex-col p-6">
                                     <h3 class="text-lg font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-primary-600 transition-colors">{{ $promo->title }}</h3>

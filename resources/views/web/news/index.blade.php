@@ -1,5 +1,5 @@
 <x-layout.app>
-    <x-page-header title="Berita & Informasi" subtitle="Kabar terbaru seputar layanan dan kegiatan kami." />
+    <x-page-header title="Berita & Informasi" subtitle="Kabar terbaru seputar layanan dan kegiatan kami." :bg-image="asset('images/news-header.jpg')" />
 
     <section class="py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

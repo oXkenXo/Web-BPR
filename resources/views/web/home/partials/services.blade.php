@@ -1,7 +1,6 @@
 @php
     $serviceList = collect();
     $hardcodedLinks = [
-        'atm cardless' => url('/#hero'),
         'jemput dana' => route('layanan.jemput-dana'),
         'customer services' => route('layanan.customer-services'),
         'customer service' => route('layanan.customer-services'),
@@ -16,7 +15,6 @@
         });
     } else {
         $serviceList = collect([
-            (object) ['icon' => 'credit-card', 'title' => 'ATM Cardless', 'description' => 'Kami memberi solusi untuk Anda yang kesulitan dengan penyimpanan kartu ATM.', 'link' => url('/#hero')],
             (object) ['icon' => 'truck', 'title' => 'Jemput Dana', 'description' => 'Layanan jemput dana untuk Anda yang super sibuk.', 'link' => route('layanan.jemput-dana')],
             (object) ['icon' => 'chat-bubble-left-right', 'title' => 'Customer Services', 'description' => 'Memberikan layanan prima untuk debitur serta informasi dan layanan perbankan.', 'link' => route('layanan.customer-services')],
             (object) ['icon' => 'building-office-2', 'title' => 'Jaringan Cabang', 'description' => 'Kantor cabang kami tersebar di beberapa daerah Kabupaten Bandung.', 'link' => route('branches.index')],
@@ -25,16 +23,17 @@
 
 @endphp
 <!-- Services -->
-<section id="layanan" class="py-24 md:py-28 px-6 md:px-12 bg-gray-50 scroll-mt-20">
+<section id="layanan" class="py-24 md:py-28 px-6 md:px-12 bg-white scroll-mt-20">
     <div class="max-w-7xl mx-auto">
         <div class="max-w-2xl mb-14">
-            <h2 class="text-[36px] md:text-[44px] font-sans font-black text-gray-900 leading-[1.05] tracking-tight">Layanan Individu</h2>
+            <span class="inline-block font-script text-3xl md:text-4xl text-primary-600 mb-1">Kemudahan</span>
+            <h2 class="text-[36px] md:text-[44px] font-sans font-black text-gray-900 leading-[1.05] tracking-tight">Layanan <span class="text-primary-600">Individu</span></h2>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+        <div class="flex flex-wrap justify-center gap-5 lg:gap-6">
             @foreach ($serviceList as $service)
                 <a href="{{ $service->link ?? '#' }}"
-                   class="group aspect-square flex flex-col p-6 md:p-7 rounded-lg bg-white border border-primary-900/10 shadow-none hover:shadow-lg hover:border-primary-900/25 hover:-translate-y-1.5 transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                   class="group aspect-square flex flex-col p-6 md:p-7 rounded-lg bg-white border border-primary-900/10 shadow-none hover:shadow-lg hover:border-primary-900/25 hover:-translate-y-1.5 transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary w-[calc(50%-0.625rem)] lg:w-[calc(25%-1.125rem)]">
                     <div class="w-14 h-14 rounded-lg bg-gradient-to-br from-primary to-primary-700 shadow-sm shadow-primary/30 flex items-center justify-center shrink-0">
                         @if (!empty($service->icon))
                             @if(str_contains($service->icon, '/') || str_contains($service->icon, '.'))

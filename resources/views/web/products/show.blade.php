@@ -16,18 +16,18 @@
             <a href="{{ route('products.index', ['type' => $product->type->slug()]) }}" class="inline-block text-base font-semibold text-primary-600 hover:text-primary-800 transition-colors mb-8 border-b border-primary-600/60 hover:border-primary-800 pb-0.5">
                 Kembali ke {{ $isPinjaman ? 'Pinjaman' : 'Simpanan' }}
             </a>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10 items-start">
                 <!-- Foto -->
                 <div class="w-full flex">
                     <div class="relative w-full bg-white rounded-lg overflow-hidden border border-primary/10 shadow-sm group">
-                        <img src="{{ $imgSrc }}" alt="{{ $product->name }}" class="w-full aspect-[4/3] md:aspect-auto md:h-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105">
+                        <img src="{{ $imgSrc }}" alt="{{ $product->name }}" class="w-full aspect-[4/3] object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-105">
                         <div class="absolute inset-0 bg-gradient-to-t from-primary-900/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                     </div>
                 </div>
                 
                 <!-- Informasi dibuat dll -->
                 <div class="w-full flex">
-                    <div class="bg-white rounded-lg border border-primary/10 shadow-sm p-8 flex flex-col justify-center w-full">
+                    <div class="bg-white rounded-lg border border-primary/10 shadow-sm p-8 flex flex-col w-full">
                         <h1 class="text-2xl font-bold text-gray-900 mb-4">{{ $product->name }}</h1>
                         <hr class="border-gray-100 mb-6">
                         

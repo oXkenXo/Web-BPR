@@ -16,9 +16,9 @@
 <h2 class="text-[36px] md:text-[44px] font-sans font-black text-white leading-[1.05] tracking-tight">Komisaris dan Dewan Direksi</h2>
 </div>
 <!-- Pengurus -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-24 justify-center">
+<div class="flex flex-wrap justify-center gap-10 mb-24">
     @foreach ($pengurus as $person)
-    <div class="bg-white/5 backdrop-blur-md rounded-lg overflow-hidden group border border-white/10 transition-colors duration-300 hover:border-white/25">
+    <div class="w-full md:w-[calc(33.333%-1.667rem)] bg-white/5 backdrop-blur-md rounded-lg overflow-hidden group border border-white/10 transition-colors duration-300 hover:border-white/25">
         <div class="aspect-[4/5] relative overflow-hidden">
             <img class="w-full h-full object-cover object-top transition-transform duration-1000" alt="{{ $person->name }}" loading="lazy" src="{{ $person->image_url }}"/>
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
@@ -26,7 +26,6 @@
         <div class="p-8 text-center">
             <h4 class="font-sans text-lg font-bold text-white mb-2 leading-tight">{{ $person->name }}</h4>
             <p class="text-primary-fixed-dim text-xs font-bold">{{ $person->position }}</p>
-            <p class="text-primary-fixed-dim/80 text-[10px] mt-1">{{ $person->type }}</p>
         </div>
     </div>
     @endforeach

@@ -46,7 +46,7 @@
 
 <div class="lg:col-span-5 relative mt-4 lg:mt-0">
     <div class="relative z-10 rounded-lg overflow-hidden border border-white/15 max-w-sm sm:max-w-md w-full mx-auto lg:mx-0 lg:ml-auto">
-        <img class="w-full h-auto object-cover" alt="{{ $heroInfo?->title ?? 'Bank Kerta Raharja' }}" src="{{ $heroInfo?->image_url ?? asset('images/placeholder.webp') }}" fetchpriority="high"/>
+        <img class="w-full h-auto object-cover" alt="{{ $heroInfo?->title ?? 'Bank Kerta Raharja' }}" src="{{ $heroInfo?->image_url ?? asset('media/hero-default.png') }}" fetchpriority="high"/>
     </div>
 </div>
 
