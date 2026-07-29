@@ -15,6 +15,11 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class BannerResource extends Resource
 {
+    public static function canViewAny(): bool
+    {
+        return auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_Banner');
+    }
+
     protected static ?string $model = Banner::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
@@ -35,8 +40,20 @@ class BannerResource extends Resource
                     ->image()
                     ->directory('banners'),
                 Forms\Components\Select::make('position')
-                    ->options(\App\Enums\BannerPosition::class)
-                    ->required(),
+                    ->options(function () {
+                        $baseOptions = collect(\App\Enums\BannerPosition::cases())
+                            ->mapWithKeys(fn ($enum) => [$enum->value => $enum->getLabel()])
+                            ->toArray();
+                        
+                        $dynamicOptions = \App\Models\Banner::whereNotNull('service_id')
+                            ->pluck('position')
+                            ->mapWithKeys(fn ($pos) => [$pos => 'Layanan: ' . str_replace('header_layanan_', '', $pos)])
+                            ->toArray();
+                            
+                        return array_merge($baseOptions, $dynamicOptions);
+                    })
+                    ->required()
+                    ->searchable(),
                 Forms\Components\Toggle::make('is_active')
                     ->required(),
             ]);

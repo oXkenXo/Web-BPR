@@ -15,6 +15,11 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class ProductResource extends Resource
 {
+    public static function canViewAny(): bool
+    {
+        return auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_Product');
+    }
+
     protected static ?string $model = Product::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
@@ -29,25 +34,33 @@ class ProductResource extends Resource
         return $form
             ->schema([
                 Forms\Components\Select::make('type')
+                    ->label('Jenis Produk')
                     ->options([
                         'loan' => 'Pinjaman',
                         'saving' => 'Simpanan',
                     ])
                     ->required(),
                 Forms\Components\TextInput::make('name')
+                    ->label('Nama Produk')
                     ->required(),
                 Forms\Components\Hidden::make('slug'),
                 Forms\Components\Textarea::make('description')
+                    ->label('Deskripsi')
                     ->columnSpanFull(),
                 Forms\Components\Textarea::make('features')
+                    ->label('Fitur Unggulan')
                     ->columnSpanFull(),
                 Forms\Components\Textarea::make('requirements')
+                    ->label('Persyaratan')
                     ->columnSpanFull(),
                 Forms\Components\Textarea::make('terms')
+                    ->label('Syarat & Ketentuan')
                     ->columnSpanFull(),
                 Forms\Components\FileUpload::make('image_path')
+                    ->label('Gambar Produk')
                     ->image(),
                 Forms\Components\Toggle::make('is_active')
+                    ->label('Aktif')
                     ->required(),
             ]);
     }

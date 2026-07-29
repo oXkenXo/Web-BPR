@@ -19,12 +19,14 @@ class BannerObserver
 
     public function saved(Banner $banner): void
     {
-        Cache::forget('banners.' . $banner->position->value);
+        $position = $banner->position instanceof \App\Enums\BannerPosition ? $banner->position->value : $banner->position;
+        Cache::forget('banners.' . $position);
     }
 
     public function deleted(Banner $banner): void
     {
         $this->removeImage($banner);
-        Cache::forget('banners.' . $banner->position->value);
+        $position = $banner->position instanceof \App\Enums\BannerPosition ? $banner->position->value : $banner->position;
+        Cache::forget('banners.' . $position);
     }
 }

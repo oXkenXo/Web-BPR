@@ -15,6 +15,11 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class EFormResource extends Resource
 {
+    public static function canViewAny(): bool
+    {
+        return auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_EForm');
+    }
+
     protected static ?string $model = EForm::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
@@ -22,6 +27,11 @@ class EFormResource extends Resource
     protected static ?string $modelLabel = 'Pengajuan Akun';
     protected static ?string $pluralModelLabel = 'Pengajuan Akun';
     protected static ?string $navigationGroup = 'Pesan & Pengajuan';
+
+    public static function canCreate(): bool
+    {
+        return false;
+    }
 
 
     public static function infolist(\Filament\Infolists\Infolist $infolist): \Filament\Infolists\Infolist
@@ -38,8 +48,6 @@ class EFormResource extends Resource
                                 \App\Enums\EFormStatus::REJECTED => 'danger',
                             })
                             ->formatStateUsing(fn ($state) => $state?->label()),
-                        \Filament\Infolists\Components\TextEntry::make('type')->label('Jenis Pengajuan')->formatStateUsing(fn ($state) => $state?->label()),
-                        \Filament\Infolists\Components\TextEntry::make('product.name')->label('Produk'),
                         \Filament\Infolists\Components\TextEntry::make('branch.name')->label('Kantor Cabang Pilihan'),
                     ])->columns(2),
 
@@ -102,14 +110,9 @@ class EFormResource extends Resource
                                 if (!$media) return '-';
                                 $url = \Illuminate\Support\Facades\Storage::disk('public')->url($media->file_path);
                                 return new \Illuminate\Support\HtmlString('
-                                    <div x-data="{ open: false }">
-                                        <img src="'.$url.'" x-on:click="open = true" class="h-32 object-cover rounded cursor-pointer hover:opacity-80 transition"/>
-                                        <template x-teleport="body">
-                                            <div x-show="open" style="display: none" class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm" x-on:click="open = false" x-transition>
-                                                <img src="'.$url.'" class="max-h-screen max-w-screen rounded shadow-2xl" x-on:click.stop />
-                                            </div>
-                                        </template>
-                                    </div>
+                                    <a href="'.$url.'" target="_blank" class="block">
+                                        <img src="'.$url.'" class="h-32 object-cover rounded hover:opacity-80 transition border border-gray-200" title="Klik untuk memperbesar"/>
+                                    </a>
                                 ');
                             }),
                         \Filament\Infolists\Components\TextEntry::make('media_selfie')
@@ -120,14 +123,9 @@ class EFormResource extends Resource
                                 if (!$media) return '-';
                                 $url = \Illuminate\Support\Facades\Storage::disk('public')->url($media->file_path);
                                 return new \Illuminate\Support\HtmlString('
-                                    <div x-data="{ open: false }">
-                                        <img src="'.$url.'" x-on:click="open = true" class="h-32 object-cover rounded cursor-pointer hover:opacity-80 transition"/>
-                                        <template x-teleport="body">
-                                            <div x-show="open" style="display: none" class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm" x-on:click="open = false" x-transition>
-                                                <img src="'.$url.'" class="max-h-screen max-w-screen rounded shadow-2xl" x-on:click.stop />
-                                            </div>
-                                        </template>
-                                    </div>
+                                    <a href="'.$url.'" target="_blank" class="block">
+                                        <img src="'.$url.'" class="h-32 object-cover rounded hover:opacity-80 transition border border-gray-200" title="Klik untuk memperbesar"/>
+                                    </a>
                                 ');
                             }),
                         \Filament\Infolists\Components\TextEntry::make('media_supporting')
@@ -138,14 +136,9 @@ class EFormResource extends Resource
                                 if (!$media) return '-';
                                 $url = \Illuminate\Support\Facades\Storage::disk('public')->url($media->file_path);
                                 return new \Illuminate\Support\HtmlString('
-                                    <div x-data="{ open: false }">
-                                        <img src="'.$url.'" x-on:click="open = true" class="h-32 object-cover rounded cursor-pointer hover:opacity-80 transition"/>
-                                        <template x-teleport="body">
-                                            <div x-show="open" style="display: none" class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm" x-on:click="open = false" x-transition>
-                                                <img src="'.$url.'" class="max-h-screen max-w-screen rounded shadow-2xl" x-on:click.stop />
-                                            </div>
-                                        </template>
-                                    </div>
+                                    <a href="'.$url.'" target="_blank" class="block">
+                                        <img src="'.$url.'" class="h-32 object-cover rounded hover:opacity-80 transition border border-gray-200" title="Klik untuk memperbesar"/>
+                                    </a>
                                 ');
                             }),
                     ])->columns(3),
@@ -171,10 +164,7 @@ class EFormResource extends Resource
                 Tables\Columns\TextColumn::make('nik')
                     ->label('NIK')
                     ->searchable(),
-                Tables\Columns\TextColumn::make('product.name')
-                    ->label('Produk')
-                    ->sortable()
-                    ->searchable(),
+
                 Tables\Columns\TextColumn::make('phone')
                     ->label('No. HP')
                     ->searchable(),

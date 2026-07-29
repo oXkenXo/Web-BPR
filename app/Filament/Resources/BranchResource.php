@@ -15,13 +15,18 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class BranchResource extends Resource
 {
+    public static function canViewAny(): bool
+    {
+        return auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_Branch');
+    }
+
     protected static ?string $model = Branch::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
     protected static ?string $modelLabel = 'Kantor Cabang';
     protected static ?string $pluralModelLabel = 'Kantor Cabang';
-    protected static ?string $navigationGroup = 'Profil & Informasi';
+    protected static ?string $navigationGroup = 'Tentang Kami';
 
 
     public static function form(Form $form): Form

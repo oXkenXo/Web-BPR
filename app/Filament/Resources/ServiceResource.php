@@ -12,9 +12,16 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Guava\FilamentIconPicker\Forms\IconPicker;
+use Illuminate\Support\Str;
 
 class ServiceResource extends Resource
 {
+    public static function canViewAny(): bool
+    {
+        return auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_Service');
+    }
+
     protected static ?string $model = Service::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
@@ -28,21 +35,132 @@ class ServiceResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('title')
-                    ->required(),
-                Forms\Components\Textarea::make('description')
+                Forms\Components\Tabs::make('Layanan Details')
+                    ->tabs([
+                        Forms\Components\Tabs\Tab::make('Informasi Dasar')
+                            ->schema([
+                                Forms\Components\TextInput::make('title')
+                                    ->required(),
+                                Forms\Components\Textarea::make('description')
+                                    ->columnSpanFull(),
+                                Forms\Components\Radio::make('icon_type')
+                                    ->label('Tipe Ikon')
+                                    ->options([
+                                        'image' => 'Upload Gambar',
+                                        'svg' => 'Pilih Ikon SVG',
+                                    ])
+                                    ->default('image')
+                                    ->live()
+                                    ->columnSpanFull(),
+                                Forms\Components\FileUpload::make('icon')
+                                    ->label('Thumbnail (Gambar)')
+                                    ->image()
+                                    ->disk('public')
+                                    ->directory('services/icons')
+                                    ->helperText('Rekomendasi ukuran: 256x256 px')
+                                    ->visible(fn (Forms\Get $get) => $get('icon_type') === 'image'),
+                                IconPicker::make('svg_icon')
+                                    ->label('Pilih Ikon SVG')
+                                    ->columns([
+                                        'default' => 3,
+                                        'md' => 4,
+                                        'lg' => 5,
+                                    ])
+                                    ->visible(fn (Forms\Get $get) => $get('icon_type') === 'svg'),
+                                Forms\Components\TextInput::make('sort_order')
+                                    ->required()
+                                    ->numeric()
+                                    ->default(0),
+                                Forms\Components\Toggle::make('is_active')
+                                    ->label('Aktif')
+                                    ->default(true),
+                                Forms\Components\Toggle::make('show_hero_section')
+                                    ->label('Tampilkan Keunggulan Utama (Atas)')
+                                    ->default(true),
+                                Forms\Components\Toggle::make('show_why_choose')
+                                    ->label('Tampilkan Fitur & Kelebihan')
+                                    ->default(true),
+                                Forms\Components\Toggle::make('show_how_it_works')
+                                    ->label('Tampilkan Langkah-langkah')
+                                    ->default(true),
+                            ])->columns(2),
+
+                        Forms\Components\Tabs\Tab::make('Keunggulan Utama (Atas)')
+                            ->schema([
+                                Forms\Components\TextInput::make('hero_subtitle')
+                                    ->label('Subtitle Hero')
+                                    ->columnSpanFull(),
+                                Forms\Components\Repeater::make('hero_features')
+                                    ->label('Fitur Hero (Aman & Terpercaya)')
+                                    ->schema([
+                                        IconPicker::make('icon')
+                                            ->preload()
+                                            ->columns([
+                                                'default' => 3,
+                                                'md' => 4,
+                                                'lg' => 5,
+                                            ]),
+                                        Forms\Components\TextInput::make('text')->required(),
+                                    ])
+                                    ->columnSpanFull(),
+                            ]),
+
+                        Forms\Components\Tabs\Tab::make('Fitur & Kelebihan')
+                            ->schema([
+                                Forms\Components\TextInput::make('why_choose_title')
+                                    ->label('Judul Bagian')
+                                    ->default('Kenapa Memilih Layanan Ini?')
+                                    ->columnSpanFull(),
+                                Forms\Components\Repeater::make('why_choose_features')
+                                    ->label('Kartu Fitur')
+                                    ->schema([
+                                        IconPicker::make('icon')
+                                            ->columns([
+                                                'default' => 3,
+                                                'md' => 4,
+                                                'lg' => 5,
+                                            ]),
+                                        Forms\Components\TextInput::make('title')->required(),
+                                        Forms\Components\Textarea::make('description')->required(),
+                                    ])
+                                    ->columnSpanFull(),
+                            ]),
+
+                        Forms\Components\Tabs\Tab::make('Langkah-langkah (Cara Kerja)')
+                            ->schema([
+                                Forms\Components\TextInput::make('how_it_works_title')
+                                    ->label('Judul Bagian')
+                                    ->default('Cara Kerja')
+                                    ->columnSpanFull(),
+                                Forms\Components\Repeater::make('how_it_works_steps')
+                                    ->label('Langkah-Langkah')
+                                    ->schema([
+                                        IconPicker::make('icon')
+                                            ->columns([
+                                                'default' => 3,
+                                                'md' => 4,
+                                                'lg' => 5,
+                                            ]),
+                                        Forms\Components\TextInput::make('title')->required(),
+                                        Forms\Components\Textarea::make('description')->required(),
+                                    ])
+                                    ->columnSpanFull(),
+                            ]),
+
+                        Forms\Components\Tabs\Tab::make('Gambar Latar (Banner Atas)')
+                            ->schema([
+                                Forms\Components\Group::make()
+                                    ->relationship('banner')
+                                    ->schema([
+                                        Forms\Components\FileUpload::make('image_path')
+                                            ->label('Banner Image')
+                                            ->image()
+                                            ->directory('banners')
+                                            ->columnSpanFull(),
+                                    ])->columns(1)
+                            ]),
+                    ])
                     ->columnSpanFull(),
-                Forms\Components\FileUpload::make('icon')
-                    ->label('Icon (Gambar/SVG)')
-                    ->image()
-                    ->disk('public')
-                    ->directory('services/icons'),
-                Forms\Components\TextInput::make('sort_order')
-                    ->required()
-                    ->numeric()
-                    ->default(0),
-                Forms\Components\Toggle::make('is_active')
-                    ->required(),
             ]);
     }
 

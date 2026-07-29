@@ -15,13 +15,18 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class BoardMemberResource extends Resource
 {
+    public static function canViewAny(): bool
+    {
+        return auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_BoardMember');
+    }
+
     protected static ?string $model = BoardMember::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
     protected static ?string $modelLabel = 'Pengurus';
     protected static ?string $pluralModelLabel = 'Pengurus';
-    protected static ?string $navigationGroup = 'Profil & Informasi';
+    protected static ?string $navigationGroup = 'Tentang Kami';
 
 
     public static function form(Form $form): Form
