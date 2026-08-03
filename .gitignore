@@ -24,3 +24,7 @@ Homestead.yaml
 Thumbs.db
 nul
 media/menara.png
+
+# Claude Code tool artifacts (local-only, shouldn't be pushed)
+/.claude
+/graphify-out
