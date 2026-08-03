@@ -27,7 +27,7 @@
 
 @endphp
 <!-- Services -->
-<section id="layanan" class="py-24 md:py-28 px-6 md:px-12 bg-white scroll-mt-20">
+<section id="layanan" class="py-24 md:py-28 px-6 md:px-12 bg-white border-t border-gray-200/60 scroll-mt-20">
     <div class="max-w-7xl mx-auto">
         <div class="max-w-2xl mb-14">
             <span class="inline-block font-script text-3xl md:text-4xl text-primary-600 mb-1">Kemudahan</span>

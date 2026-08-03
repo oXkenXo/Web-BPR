@@ -1,7 +1,7 @@
 <x-layout.app>
     @php
         $banner = app(\App\Services\BannerService::class)->getHeaderBanner(\App\Enums\BannerPosition::HEADER_INFORMASI);
-        $bgImage = $banner && $banner->image_path ? $banner->image_url : null;
+        $bgImage = ($banner && $banner->image_path) ? $banner->image_url : asset('images/news-header.jpg');
     @endphp
     <x-page-header 
         :title="$banner?->title ?: 'Informasi'" 

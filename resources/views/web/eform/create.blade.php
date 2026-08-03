@@ -164,16 +164,25 @@
                                 </div>
                                 <div>
                                     <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Nasabah <span class="text-red-500">*</span></label>
-                                    <input type="text" name="full_name" value="{{ old('full_name') }}" required class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
+                                    <input type="text" name="full_name" value="{{ old('full_name') }}" required
+                                           pattern="[^0-9]*" title="Nama tidak boleh mengandung angka"
+                                           oninput="this.value = this.value.replace(/[0-9]/g, '')"
+                                           class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
                                 </div>
 
                                 <div>
                                     <label class="block text-sm font-semibold text-gray-700 mb-2">Tempat Lahir <span class="text-red-500">*</span></label>
-                                    <input type="text" name="tempat_lahir" value="{{ old('tempat_lahir') }}" required class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
+                                    <input type="text" name="tempat_lahir" value="{{ old('tempat_lahir') }}" required
+                                           pattern="[^0-9]*" title="Tempat lahir tidak boleh mengandung angka"
+                                           oninput="this.value = this.value.replace(/[0-9]/g, '')"
+                                           class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
                                 </div>
                                 <div>
                                     <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Ibu Kandung <span class="text-red-500">*</span></label>
-                                    <input type="text" name="nama_ibu_kandung" value="{{ old('nama_ibu_kandung') }}" required class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
+                                    <input type="text" name="nama_ibu_kandung" value="{{ old('nama_ibu_kandung') }}" required
+                                           pattern="[^0-9]*" title="Nama tidak boleh mengandung angka"
+                                           oninput="this.value = this.value.replace(/[0-9]/g, '')"
+                                           class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
                                 </div>
 
                                 <x-eform-select name="jenis_kelamin" label="Jenis Kelamin"

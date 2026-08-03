@@ -2,7 +2,7 @@
 
     @php
         $banner = app(\App\Services\BannerService::class)->getHeaderBanner(\App\Enums\BannerPosition::HEADER_LAYANAN_JEMPUT);
-        $bgImage = $banner && $banner->image_path ? $banner->image_url : null;
+        $bgImage = ($banner && $banner->image_path) ? $banner->image_url : asset('media/pemkab-bandung.jpg');
     @endphp
     <!-- Hero -->
     <section class="premium-gradient pt-32 md:pt-40 pb-20 md:pb-28 px-6 md:px-12 relative overflow-hidden">

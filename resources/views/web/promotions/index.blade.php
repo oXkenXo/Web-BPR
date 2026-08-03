@@ -1,7 +1,7 @@
 <x-layout.app>
     @php
         $banner = app(\App\Services\BannerService::class)->getHeaderBanner(\App\Enums\BannerPosition::HEADER_PROMO);
-        $bgImage = $banner && $banner->image_path ? $banner->image_url : null;
+        $bgImage = ($banner && $banner->image_path) ? $banner->image_url : asset('images/promo-header.jpg');
     @endphp
     <x-page-header 
         :title="$banner?->title ?: 'Promo & Penawaran'" 

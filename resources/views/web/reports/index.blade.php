@@ -1,7 +1,7 @@
 <x-layout.app>
     @php
         $banner = app(\App\Services\BannerService::class)->getHeaderBanner(\App\Enums\BannerPosition::HEADER_LAPORAN);
-        $bgImage = $banner && $banner->image_path ? $banner->image_url : null;
+        $bgImage = ($banner && $banner->image_path) ? $banner->image_url : asset('images/reports-header.jpg');
     @endphp
     <!-- Hero -->
     <section class="premium-gradient pt-32 md:pt-40 pb-20 md:pb-28 px-6 md:px-12 relative overflow-hidden">

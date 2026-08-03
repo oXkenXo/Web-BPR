@@ -1,5 +1,5 @@
 <!-- About Section -->
-<section id="tentang-kami" class="py-24 md:py-28 px-6 md:px-12 bg-white scroll-mt-32">
+<section id="tentang-kami" class="py-24 md:py-28 px-6 md:px-12 bg-gray-50 border-t border-gray-200/60 scroll-mt-32">
 <div class="max-w-7xl mx-auto">
 <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
 <div class="relative group">

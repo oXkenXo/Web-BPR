@@ -11,6 +11,7 @@ use App\Traits\HasSeo;
 use App\Traits\HasStatus;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
 
@@ -20,6 +21,7 @@ class Product extends Model
     use HasImage, HasSeo, HasSlug, HasStatus;
 
     protected $fillable = [
+        'user_id',
         'type',
         'name',
         'slug',
@@ -30,6 +32,11 @@ class Product extends Model
         'image_path',
         'is_active',
     ];
+
+    public function author(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 
     protected function casts(): array
     {

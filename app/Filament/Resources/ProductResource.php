@@ -62,6 +62,11 @@ class ProductResource extends Resource
                 Forms\Components\Toggle::make('is_active')
                     ->label('Aktif')
                     ->required(),
+                Forms\Components\Select::make('user_id')
+                    ->relationship('author', 'name')
+                    ->default(auth()->id())
+                    ->label('Dibuat oleh')
+                    ->required(),
             ]);
     }
 
@@ -82,6 +87,9 @@ class ProductResource extends Resource
                     ->checkFileExistence(false),
                 Tables\Columns\IconColumn::make('is_active')
                     ->boolean(),
+                Tables\Columns\TextColumn::make('author.name')
+                    ->label('Dibuat oleh')
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

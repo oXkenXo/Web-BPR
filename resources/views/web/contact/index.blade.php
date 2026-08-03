@@ -15,6 +15,8 @@
                     <div>
                         <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nama</label>
                         <input type="text" name="name" id="name" value="{{ old('name') }}" required
+                               pattern="[^0-9]*" title="Nama tidak boleh mengandung angka"
+                               oninput="this.value = this.value.replace(/[0-9]/g, '')"
                                class="w-full rounded-lg border-gray-300 focus:ring-primary-500 focus:border-primary-500">
                         @error('name') <p class="text-red-600 text-sm mt-1">{{ $message }}</p> @enderror
                     </div>

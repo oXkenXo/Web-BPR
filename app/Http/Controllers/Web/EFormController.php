@@ -53,9 +53,9 @@ class EFormController extends Controller
             'jenis_identitas' => ['required', new Enum(JenisIdentitas::class)],
             'nik' => ['required', 'string', 'max:16'],
             'tanggal_lahir' => ['required', 'date'],
-            'full_name' => ['required', 'string', 'max:255'],
-            'tempat_lahir' => ['required', 'string', 'max:255'],
-            'nama_ibu_kandung' => ['required', 'string', 'max:255'],
+            'full_name' => ['required', 'string', 'max:255', 'regex:/^[\pL\s.,\'-]+$/u'],
+            'tempat_lahir' => ['required', 'string', 'max:255', 'regex:/^[\pL\s.,\'-]+$/u'],
+            'nama_ibu_kandung' => ['required', 'string', 'max:255', 'regex:/^[\pL\s.,\'-]+$/u'],
             'jenis_kelamin' => ['required', new Enum(JenisKelamin::class)],
             'pendidikan_terakhir' => ['required', new Enum(PendidikanTerakhir::class)],
             'agama' => ['required', new Enum(Agama::class)],
@@ -91,6 +91,10 @@ class EFormController extends Controller
             'ktp_file' => ['required', 'file', 'mimes:jpg,jpeg,png', 'max:2048'],
             'selfie_file' => ['required', 'file', 'mimes:jpg,jpeg,png', 'max:2048'],
             'supporting_file' => ['nullable', 'file', 'max:8192'],
+        ], [
+            'full_name.regex' => 'Nama Lengkap tidak boleh mengandung angka.',
+            'tempat_lahir.regex' => 'Tempat Lahir tidak boleh mengandung angka.',
+            'nama_ibu_kandung.regex' => 'Nama Ibu Kandung tidak boleh mengandung angka.',
         ]);
 
         $validated['terms_accepted'] = true;

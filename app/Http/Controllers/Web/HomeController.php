@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Web;
 use App\Http\Controllers\Controller;
 use App\Models\News;
 use App\Models\Promotion;
+use App\Support\FormatHelper;
 use App\Services\BannerService;
 use App\Services\BoardMemberService;
 use App\Services\CompanyProfileService;
@@ -78,7 +79,7 @@ class HomeController extends Controller
         if ($source instanceof News) {
             return (object) [
                 'title' => $source->title,
-                'description' => $source->excerpt,
+                'description' => FormatHelper::excerpt($source->excerpt ?: $source->content, 150),
                 'image_url' => $source->image_url,
                 'features' => [],
                 'button_1_label' => 'Baca Selengkapnya',
@@ -90,7 +91,7 @@ class HomeController extends Controller
 
         return (object) [
             'title' => $source->title,
-            'description' => $source->description,
+            'description' => FormatHelper::excerpt($source->description, 150),
             'image_url' => $source->image_url,
             'features' => $source->features ?? [],
             'button_1_label' => $source->button_1_label,

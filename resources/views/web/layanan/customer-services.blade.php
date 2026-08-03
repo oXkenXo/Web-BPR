@@ -2,7 +2,7 @@
 
     @php
         $banner = app(\App\Services\BannerService::class)->getHeaderBanner(\App\Enums\BannerPosition::HEADER_LAYANAN_CS);
-        $bgImage = $banner && $banner->image_path ? $banner->image_url : null;
+        $bgImage = ($banner && $banner->image_path) ? $banner->image_url : asset('media/gapura-soreang.jpg');
         
         // Mengambil data dari CMS (Settings)
         $phone = \App\Models\Setting::where('key', 'phone')->value('value') ?? '(022) 589 3334';
