@@ -168,14 +168,6 @@ class EFormResource extends Resource
                 Tables\Columns\TextColumn::make('phone')
                     ->label('No. HP')
                     ->searchable(),
-                Tables\Columns\TextColumn::make('created_at')
-                    ->label('Tanggal Pengajuan')
-                    ->dateTime('d M Y, H:i')
-                    ->sortable(),
-                Tables\Columns\TextColumn::make('branch.name')
-                    ->label('Cabang')
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 //

@@ -27,6 +27,9 @@ class SettingLabels
             'company_social_twitter' => 'X (Twitter)',
             'bds_pay_playstore_url' => 'Link Google Play BDS Pay',
             'bpr_kr_playstore_url' => 'Link Google Play BPR KR Digital',
+            'footer_map_iframe' => 'Google Maps (Link Embed)',
+            'footer_regulatory_text' => 'Teks Regulasi (Footer)',
+            'footer_copyright_text' => 'Teks Hak Cipta (Footer)',
         ];
     }
 

@@ -12,7 +12,7 @@ class BranchService
     public function getAll()
     {
         return Cache::remember('branches.all', 3600, function () {
-            return Branch::orderBy('type')->orderBy('name')->get();
+            return Branch::orderBy('sort_order')->get();
         });
     }
 }

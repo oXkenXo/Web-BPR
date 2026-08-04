@@ -49,13 +49,12 @@ class BoardMemberResource extends Resource
                     }),
                 Forms\Components\Hidden::make('type')
                     ->required(),
-                Forms\Components\FileUpload::make('image_path')
+                Forms\Components\FileUpload::make('image_path')->helperText('Rekomendasi ukuran: 800x1000px (Potret).')
                     ->image(),
                 Forms\Components\Hidden::make('sort_order')
                     ->required()
-                    ->numeric()
                     ->default(0),
-                Forms\Components\Toggle::make('is_active')
+                Forms\Components\Toggle::make('is_active')->default(true)
                     ->required(),
             ]);
     }
@@ -75,19 +74,8 @@ class BoardMemberResource extends Resource
                     ->searchable(),
                 Tables\Columns\ImageColumn::make('image_path')
                     ->checkFileExistence(false),
-                Tables\Columns\TextColumn::make('sort_order')
-                    ->numeric()
-                    ->sortable(),
                 Tables\Columns\IconColumn::make('is_active')
                     ->boolean(),
-                Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 //

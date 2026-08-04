@@ -41,7 +41,7 @@ class PromotionResource extends Resource
                     ->unique(\App\Models\Promotion::class, 'slug', ignoreRecord: true),
                 Forms\Components\RichEditor::make('description')
                     ->columnSpanFull(),
-                Forms\Components\FileUpload::make('additional_images')
+                Forms\Components\FileUpload::make('additional_images')->helperText('Rekomendasi ukuran: 800x600px (Lanskap).')
                     ->label('Gambar (Upload hingga 4 gambar)')
                     ->image()
                     ->multiple()
@@ -50,7 +50,7 @@ class PromotionResource extends Resource
                     ->directory('promotions/images'),
                 Forms\Components\DatePicker::make('start_date'),
                 Forms\Components\DatePicker::make('end_date'),
-                Forms\Components\Toggle::make('is_active')
+                Forms\Components\Toggle::make('is_active')->default(true)
                     ->required(),
                 Forms\Components\Toggle::make('show_on_home')
                     ->label('Tampilkan di Beranda (Banner Utama)'),
@@ -78,14 +78,6 @@ class PromotionResource extends Resource
                 Tables\Columns\IconColumn::make('show_on_home')
                     ->boolean()
                     ->label('Beranda'),
-                Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 //

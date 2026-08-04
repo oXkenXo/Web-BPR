@@ -44,7 +44,7 @@ class NewsResource extends Resource
                 Forms\Components\RichEditor::make('content')
                     ->required()
                     ->columnSpanFull(),
-                Forms\Components\FileUpload::make('additional_images')
+                Forms\Components\FileUpload::make('additional_images')->helperText('Rekomendasi ukuran: 800x600px (Lanskap).')
                     ->label('Gambar (Upload hingga 4 gambar)')
                     ->image()
                     ->multiple()
@@ -52,7 +52,7 @@ class NewsResource extends Resource
                     ->disk('public')
                     ->directory('news/images'),
                 Forms\Components\DateTimePicker::make('published_at'),
-                Forms\Components\Toggle::make('is_active')
+                Forms\Components\Toggle::make('is_active')->default(true)
                     ->required()
                     ->label('Status Aktif'),
                 Forms\Components\Toggle::make('show_on_home')
@@ -89,14 +89,6 @@ class NewsResource extends Resource
                 Tables\Columns\TextColumn::make('author.name')
                     ->label('Penulis')
                     ->sortable(),
-                Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('category.name')
                     ->numeric()
                     ->sortable(),

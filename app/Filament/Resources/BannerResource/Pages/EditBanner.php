@@ -18,7 +18,7 @@ class EditBanner extends EditRecord
                 ->color('info')
                 ->icon('heroicon-o-photo')
                 ->action(function () {
-                    $position = $this->record->position?->value;
+                    $position = $this->record->position instanceof \BackedEnum ? $this->record->position->value : $this->record->position;
                     $defaults = [
                         'header_pengurus' => ['type' => 'local', 'path' => public_path('media/siluet.webp'), 'filename' => 'siluet.webp'],
                         'header_layanan_cs' => ['type' => 'local', 'path' => public_path('media/gapura-soreang.webp'), 'filename' => 'gapura-soreang.webp'],

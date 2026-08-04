@@ -34,6 +34,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->font('Inter')
             ->sidebarCollapsibleOnDesktop()
+            ->unsavedChangesAlerts()
             ->darkMode(false)
             ->brandName('')
             ->renderHook(
@@ -42,7 +43,7 @@ class AdminPanelProvider extends PanelProvider
                     <style>
                         .fi-topbar nav { background-color: #003d3d !important; border-bottom: none !important; }
                         .fi-topbar nav * { color: #ffffff !important; }
-                        .fi-dropdown-panel * { color: #111827 !important; }
+                        .fi-topbar nav .fi-dropdown-panel * { color: #111827 !important; }
                     </style>
                 ')
             )

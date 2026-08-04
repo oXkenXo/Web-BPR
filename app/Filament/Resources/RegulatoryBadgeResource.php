@@ -24,8 +24,9 @@ class RegulatoryBadgeResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\FileUpload::make('image_path')
+                Forms\Components\FileUpload::make('image_path')->helperText('Rekomendasi ukuran: Bebas, gunakan PNG transparan.')
                     ->label('Logo')
+                    ->helperText('Rekomendasi ukuran: 200 x 80 px (atau proporsional), format PNG transparan.')
                     ->image()
                     ->disk('public')
                     ->directory('regulatory-badges')
@@ -36,13 +37,14 @@ class RegulatoryBadgeResource extends Resource
                 Forms\Components\TextInput::make('link_url')
                     ->label('Link (opsional)')
                     ->url()
+                    ->maxLength(255)
                     ->nullable(),
                 Forms\Components\TextInput::make('sort_order')
                     ->label('Urutan')
                     ->required()
                     ->numeric()
-                    ->default(0),
-                Forms\Components\Toggle::make('is_active')
+                    ->default(fn () => (\App\Models\RegulatoryBadge::max('sort_order') ?? -1) + 1),
+                Forms\Components\Toggle::make('is_active')->default(true)
                     ->label('Aktif')
                     ->helperText('Badge baru tidak langsung tampil di footer sampai kamu aktifkan sendiri.')
                     ->default(false)
@@ -53,6 +55,8 @@ class RegulatoryBadgeResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->reorderable('sort_order')
+            ->defaultSort('sort_order')
             ->columns([
                 Tables\Columns\ImageColumn::make('image_path')
                     ->label('Logo')

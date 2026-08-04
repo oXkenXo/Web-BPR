@@ -20,9 +20,9 @@
 <h2 class="text-[36px] md:text-[44px] font-sans font-black text-white leading-[1.05] tracking-tight">Komisaris dan Dewan Direksi</h2>
 </div>
 @if ($komisaris->isNotEmpty())
-<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+<div class="flex flex-wrap justify-center gap-8 mb-8">
     @foreach ($komisaris as $person)
-    <div class="bg-white/5 backdrop-blur-md rounded-lg overflow-hidden group border border-white/10 transition-all duration-300 hover:border-white/25 hover:-translate-y-1">
+    <div class="w-full sm:w-[calc(50%-1rem)] md:w-[calc(33.333%-1.333rem)] bg-white/5 backdrop-blur-md rounded-lg overflow-hidden group border border-white/10 transition-all duration-300 hover:border-white/25 hover:-translate-y-1">
         <div class="aspect-[4/5] relative overflow-hidden">
             <img class="w-full h-full object-cover object-top transition-transform duration-1000" alt="{{ $person->name }}" loading="lazy" src="{{ $person->image_url }}"/>
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
@@ -36,9 +36,9 @@
 </div>
 @endif
 @if ($direksi->isNotEmpty())
-<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="flex flex-wrap justify-center gap-8">
     @foreach ($direksi as $person)
-    <div class="bg-white/5 backdrop-blur-md rounded-lg overflow-hidden group border border-white/10 transition-all duration-300 hover:border-white/25 hover:-translate-y-1">
+    <div class="w-full sm:w-[calc(50%-1rem)] md:w-[calc(33.333%-1.333rem)] bg-white/5 backdrop-blur-md rounded-lg overflow-hidden group border border-white/10 transition-all duration-300 hover:border-white/25 hover:-translate-y-1">
         <div class="aspect-[4/5] relative overflow-hidden">
             <img class="w-full h-full object-cover object-top transition-transform duration-1000" alt="{{ $person->name }}" loading="lazy" src="{{ $person->image_url }}"/>
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>

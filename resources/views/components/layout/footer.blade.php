@@ -165,18 +165,20 @@
                     <span class="tracking-wide">Layanan Kami</span>
                 </h4>
                 <ul class="space-y-3 font-medium" style="font-size: 14.5px;">
-                    <li><a href="/produk/pinjaman" class="hover:text-white flex items-center gap-3 transition-all group text-white/70"><span class="text-white/70 group-hover:text-white transition-colors">›</span> Pinjaman</a></li>
-                    <li><a href="/produk/simpanan" class="hover:text-white flex items-center gap-3 transition-all group text-white/70"><span class="text-white/70 group-hover:text-white transition-colors">›</span> Simpanan</a></li>
-                    <li><a href="{{ route('promotions.index') }}" class="hover:text-white flex items-center gap-3 transition-all group text-white/70"><span class="text-white/70 group-hover:text-white transition-colors">›</span> Produk Promosi</a></li>
-                    <li><a href="#" class="hover:text-white flex items-center gap-3 transition-all group text-white/70"><span class="text-white/70 group-hover:text-white transition-colors">›</span> Lowongan Pekerjaan</a></li>
-                    <li><a href="{{ route('branches.index') }}" class="hover:text-white flex items-center gap-3 transition-all group text-white/70"><span class="text-white/70 group-hover:text-white transition-colors">›</span> Jaringan Kantor</a></li>
+                    @foreach ($footerLinks ?? [] as $link)
+                        <li>
+                            <a href="{{ $link->url }}" class="hover:text-white flex items-center gap-3 transition-all group text-white/70">
+                                <span class="text-white/70 group-hover:text-white transition-colors">›</span> {{ $link->label }}
+                            </a>
+                        </li>
+                    @endforeach
                 </ul>
             </div>
 
             <!-- KOLOM 3: Map -->
             <div style="flex: 1 1 30%; min-width: 280px; display: flex; flex-direction: column; gap: 1rem; padding-top: 0.5rem;">
                 <div style="height: 250px; margin-top: 10px;" class="w-full rounded-lg overflow-hidden border border-white/10 shadow-2xl relative bg-white/5 flex items-center justify-center">
-                    <iframe src="https://www.google.com/maps/d/embed?mid=1xiwFvcIDDhLehZjlW-Q7A9RxQK4xEXWY&ehbc=2E312F&ll=-6.9527824833008,107.63944105&z=10" width="100%" height="100%" class="absolute inset-0 border-0" allowfullscreen="" loading="lazy"></iframe>
+                    <iframe src="{!! $company['footer_map_iframe'] !!}" width="100%" height="100%" class="absolute inset-0 border-0" allowfullscreen="" loading="lazy"></iframe>
                     <span class="text-white/30 text-xs absolute z-[-1]">Memuat Peta...</span>
                 </div>
             </div>
@@ -188,7 +190,7 @@
         <div class="bg-white/5 rounded-lg p-6 border border-white/10 shadow-inner w-full" style="margin-bottom: 3rem;">
             <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; justify-content: space-between;">
                 <p class="leading-relaxed text-justify text-white/70" style="font-size: 13.5px; flex: 1 1 60%; min-width: 280px; margin: 0;">
-                    Bank Kerta Raharja Perseroda berizin dan diawasi oleh <strong class="text-white font-medium">Otoritas Jasa Keuangan (OJK)</strong> dan <strong class="text-white font-medium">Bank Indonesia (BI)</strong> serta merupakan peserta penjaminan <strong class="text-white font-medium">LPS</strong>. <a href="https://apps.lps.go.id/BankPesertaLPSRate" target="_blank" class="text-[#00a2ed] font-semibold hover:underline">Klik disini untuk detail</a>.
+                    {!! $company['footer_regulatory_text'] !!}
                 </p>
                 <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
                     @foreach ($regulatoryBadges ?? [] as $badge)
@@ -210,7 +212,7 @@
              BARIS BAWAH: HAK CIPTA
              ========================================== -->
         <div class="flex flex-col md:flex-row justify-between items-center gap-4 pt-8 border-t border-white/10 font-medium text-white/40" style="font-size: 13.5px;">
-            <p>&copy; {{ date('Y') }} PT BPR Kerta Raharja (Perseroda).</p>
+            <p>&copy; {{ date('Y') }} {{ $company['footer_copyright_text'] }}</p>
             <p class="flex items-center gap-2">
                 <span>Seluruh Hak Cipta Dilindungi.</span>
                 <span class="w-1.5 h-1.5 rounded-full bg-[#00a2ed]"></span>

@@ -34,10 +34,10 @@
             <h2 class="text-[36px] md:text-[44px] font-sans font-black text-gray-900 leading-[1.05] tracking-tight">Layanan <span class="text-primary-600">Individu</span></h2>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="flex flex-wrap justify-center gap-6">
             @foreach ($serviceList as $service)
                 <a href="{{ $service->link ?? '#' }}"
-                   class="group relative flex flex-col gap-5 min-h-[260px] p-6 md:p-7 rounded-lg bg-[radial-gradient(120%_100%_at_0%_0%,#f4f8f7_0%,#fff_55%)] border border-outline-variant hover:border-[#8fc2bd] hover:shadow-[0_20px_40px_rgba(0,61,61,0.16)] hover:-translate-y-1.5 transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                   class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] max-w-[380px] group relative flex flex-col gap-5 min-h-[260px] p-6 md:p-7 rounded-lg bg-[radial-gradient(120%_100%_at_0%_0%,#f4f8f7_0%,#fff_55%)] border border-outline-variant hover:border-[#8fc2bd] hover:shadow-[0_20px_40px_rgba(0,61,61,0.16)] hover:-translate-y-1.5 transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                     <div class="w-[60px] h-[60px] rounded bg-gradient-to-br from-primary to-secondary shadow-[0_10px_22px_rgba(0,61,61,0.28),0_0_0_6px_#eef6f5] flex items-center justify-center shrink-0">
                         @if (!empty($service->icon_type) && $service->icon_type === 'svg' && !empty($service->svg_icon))
                             <x-dynamic-component :component="$service->svg_icon" class="w-7 h-7 text-white" stroke-width="1.5" />

@@ -137,7 +137,6 @@
                             <a href="{{ route('news.category', $cat->slug) }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded transition-colors {{ request()->is('informasi/kategori/' . $cat->slug) ? 'bg-primary/[0.08] text-primary font-bold' : '' }}">{{ $cat->name }}</a>
                         @endforeach
                         <a href="{{ route('promotions.index') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded transition-colors {{ request()->routeIs('promotions.*') ? 'bg-primary/[0.08] text-primary font-bold' : '' }}">Promo</a>
-                        <a href="{{ route('informasi.index') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded transition-colors border-t border-outline-variant mt-1 pt-2 {{ request()->routeIs('informasi.index') ? 'bg-primary/[0.08] text-primary font-bold' : '' }}">Pusat Informasi</a>
                     </div>
                 </li>
             </ul>
@@ -174,7 +173,6 @@
                 <a href="{{ route('news.category', $cat->slug) }}" class="px-4 py-2.5 text-sm font-medium rounded transition-colors {{ request()->is('informasi/kategori/' . $cat->slug) ? 'bg-primary/[0.08] text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">{{ $cat->name }}</a>
             @endforeach
             <a href="{{ route('promotions.index') }}" class="px-4 py-2.5 text-sm font-medium rounded transition-colors {{ request()->routeIs('promotions.*') ? 'bg-primary/[0.08] text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Promo</a>
-            <a href="{{ route('informasi.index') }}" class="px-4 py-2.5 text-sm font-medium rounded transition-colors {{ request()->routeIs('informasi.index') ? 'bg-primary/[0.08] text-primary font-bold' : 'text-gray-700 hover:text-primary hover:bg-gray-50' }}">Pusat Informasi</a>
             <a href="{{ route('eform.create') }}" class="mt-3 bg-primary text-white px-6 md:px-7 py-3 rounded font-sans text-sm font-bold shadow-md hover:bg-on-secondary-container transition-all duration-300 text-center">Buka Rekening</a>
         </nav>
     </div>

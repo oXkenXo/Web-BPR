@@ -42,8 +42,8 @@ class TrustBadgeResource extends Resource
                     ->label('Urutan')
                     ->required()
                     ->numeric()
-                    ->default(0),
-                Forms\Components\Toggle::make('is_active')
+                    ->default(fn () => (\App\Models\TrustBadge::max('sort_order') ?? -1) + 1),
+                Forms\Components\Toggle::make('is_active')->default(true)
                     ->label('Aktif')
                     ->default(true)
                     ->required(),
@@ -53,6 +53,8 @@ class TrustBadgeResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->reorderable('sort_order')
+            ->defaultSort('sort_order')
             ->columns([
                 Tables\Columns\IconColumn::make('icon')
                     ->icon(fn (?string $state): ?string => filled($state) ? 'heroicon-o-' . $state : null),
@@ -69,14 +71,6 @@ class TrustBadgeResource extends Resource
                 Tables\Columns\IconColumn::make('is_active')
                     ->label('Aktif')
                     ->boolean(),
-                Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->defaultSort('sort_order')
             ->filters([

@@ -46,6 +46,9 @@ class ViewServiceProvider extends ServiceProvider
                     'navigation' => config('bank.navigation'),
                     'bds_pay_playstore_url' => $settings->get('bds_pay_playstore_url', config('bank.apps.bds_pay_playstore_url')),
                     'bpr_kr_playstore_url' => $settings->get('bpr_kr_playstore_url', config('bank.apps.bpr_kr_playstore_url')),
+                    'footer_map_iframe' => $settings->get('footer_map_iframe', config('bank.footer.map_iframe')),
+                    'footer_regulatory_text' => $settings->get('footer_regulatory_text', config('bank.footer.regulatory_text')),
+                    'footer_copyright_text' => $settings->get('footer_copyright_text', config('bank.footer.copyright_text')),
                 ]);
             }
         );
@@ -55,6 +58,7 @@ class ViewServiceProvider extends ServiceProvider
             function ($view) use ($branches) {
                 $view->with('headBranch', $branches->getAll()->first());
                 $view->with('regulatoryBadges', app(\App\Services\RegulatoryBadgeService::class)->getActive());
+                $view->with('footerLinks', \App\Models\FooterLink::where('is_active', true)->orderBy('sort_order')->get());
             }
         );
     }

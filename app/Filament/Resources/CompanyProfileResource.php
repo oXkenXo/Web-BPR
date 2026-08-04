@@ -43,7 +43,7 @@ class CompanyProfileResource extends Resource
                     ->url()
                     ->label('URL Video YouTube')
                     ->placeholder('https://www.youtube.com/embed/...'),
-                Forms\Components\Toggle::make('is_active')
+                Forms\Components\Toggle::make('is_active')->default(true)
                     ->required(),
             ]);
     }
@@ -57,14 +57,6 @@ class CompanyProfileResource extends Resource
 
                 Tables\Columns\IconColumn::make('is_active')
                     ->boolean(),
-                Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 //

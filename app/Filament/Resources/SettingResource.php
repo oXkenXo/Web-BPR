@@ -39,10 +39,11 @@ class SettingResource extends Resource
                     ->options(SettingLabels::options())
                     ->searchable()
                     ->required()
+                    ->unique(ignoreRecord: true)
                     ->live()
                     ->disabledOn('edit')
                     ->helperText('Menentukan bagian mana di header/footer yang dipakai nilai ini.'),
-                Forms\Components\FileUpload::make('logo_upload')
+                Forms\Components\FileUpload::make('logo_upload')->helperText('Rekomendasi ukuran: Bebas, gunakan PNG transparan.')
                     ->label('Logo')
                     ->image()
                     ->disk('public')
@@ -51,7 +52,20 @@ class SettingResource extends Resource
                 Forms\Components\Textarea::make('value')
                     ->label('Value')
                     ->columnSpanFull()
-                    ->visible(fn (Forms\Get $get): bool => $get('key') !== 'company_logo'),
+                    ->visible(fn (Forms\Get $get): bool => $get('key') !== 'company_logo')
+                    ->rules([
+                        fn (Forms\Get $get): \Closure => function (string $attribute, $value, \Closure $fail) use ($get) {
+                            $urlKeys = [
+                                'company_social_facebook', 'company_social_instagram',
+                                'company_social_whatsapp', 'company_social_youtube',
+                                'company_social_tiktok', 'company_social_twitter',
+                                'bds_pay_playstore_url', 'bpr_kr_playstore_url',
+                            ];
+                            if (in_array($get('key'), $urlKeys) && ! filter_var($value, FILTER_VALIDATE_URL)) {
+                                $fail('Nilai untuk pengaturan ini harus berupa URL/Link yang valid (harus mengandung http:// atau https://).');
+                            }
+                        },
+                    ]),
             ]);
     }
 
@@ -74,14 +88,6 @@ class SettingResource extends Resource
                         return $record->key === 'company_logo' ? basename($state) : $state;
                     })
                     ->limit(50),
-                Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 //

@@ -40,6 +40,12 @@ return [
         'bpr_kr_playstore_url' => env('BANK_BPR_KR_PLAYSTORE_URL', 'https://play.google.com/store/apps/details?id=com.app.bprkertaraharjamobile&pcampaignid=web_share'),
     ],
 
+    'footer' => [
+        'map_iframe' => env('BANK_FOOTER_MAP_IFRAME', 'https://www.google.com/maps/d/embed?mid=1xiwFvcIDDhLehZjlW-Q7A9RxQK4xEXWY&ehbc=2E312F&ll=-6.9527824833008,107.63944105&z=10'),
+        'regulatory_text' => env('BANK_FOOTER_REGULATORY_TEXT', 'Bank Kerta Raharja Perseroda berizin dan diawasi oleh <strong class="text-white font-medium">Otoritas Jasa Keuangan (OJK)</strong> dan <strong class="text-white font-medium">Bank Indonesia (BI)</strong> serta merupakan peserta penjaminan <strong class="text-white font-medium">LPS</strong>. <a href="https://apps.lps.go.id/BankPesertaLPSRate" target="_blank" class="text-[#00a2ed] font-semibold hover:underline">Klik disini untuk detail</a>.'),
+        'copyright_text' => env('BANK_FOOTER_COPYRIGHT_TEXT', 'PT BPR Kerta Raharja (Perseroda).'),
+    ],
+
     // Static top-level navigation. Dropdown children may point to a named
     // route ('route') or a plain url ('url') for pages that don't have a
     // controller yet.

@@ -56,10 +56,10 @@ class ProductResource extends Resource
                 Forms\Components\RichEditor::make('terms')
                     ->label('Syarat & Ketentuan')
                     ->columnSpanFull(),
-                Forms\Components\FileUpload::make('image_path')
+                Forms\Components\FileUpload::make('image_path')->helperText('Rekomendasi ukuran: 800x600px (Lanskap).')
                     ->label('Gambar Produk')
                     ->image(),
-                Forms\Components\Toggle::make('is_active')
+                Forms\Components\Toggle::make('is_active')->default(true)
                     ->label('Aktif')
                     ->required(),
                 Forms\Components\Select::make('user_id')
@@ -90,14 +90,6 @@ class ProductResource extends Resource
                 Tables\Columns\TextColumn::make('author.name')
                     ->label('Dibuat oleh')
                     ->sortable(),
-                Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 //

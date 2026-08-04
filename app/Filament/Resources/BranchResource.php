@@ -37,6 +37,11 @@ class BranchResource extends Resource
                     ->required(),
                 Forms\Components\TextInput::make('type')
                     ->required(),
+                Forms\Components\TextInput::make('sort_order')
+                    ->label('Urutan')
+                    ->numeric()
+                    ->default(fn () => (Branch::max('sort_order') ?? -1) + 1)
+                    ->required(),
                 Forms\Components\Textarea::make('address')
                     ->columnSpanFull(),
                 Forms\Components\TextInput::make('phone')
@@ -45,7 +50,7 @@ class BranchResource extends Resource
                     ->email(),
                 Forms\Components\Textarea::make('map_url')
                     ->columnSpanFull(),
-                Forms\Components\FileUpload::make('image_url')
+                Forms\Components\FileUpload::make('image_url')->helperText('Rekomendasi ukuran: 800x600px (Lanskap).')
                     ->label('Foto Cabang')
                     ->image()
                     ->directory('branches')
@@ -56,7 +61,12 @@ class BranchResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->reorderable('sort_order')
+            ->defaultSort('sort_order')
             ->columns([
+                Tables\Columns\TextColumn::make('sort_order')
+                    ->label('Urutan')
+                    ->sortable(),
                 Tables\Columns\ImageColumn::make('image_url')
                     ->label('Foto')
                     ->circular()
@@ -69,14 +79,6 @@ class BranchResource extends Resource
                     ->searchable(),
                 Tables\Columns\TextColumn::make('email')
                     ->searchable(),
-                Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 //
