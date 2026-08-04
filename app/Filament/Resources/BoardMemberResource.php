@@ -39,26 +39,19 @@ class BoardMemberResource extends Resource
                     ->label('Jabatan')
                     ->required()
                     ->live(onBlur: true)
-                    ->datalist([
-                        'Komisaris Utama',
-                        'Komisaris Independen',
-                        'Direktur Utama',
-                        'Direktur Kepatuhan',
-                        'Direktur Operasional',
-                        'Direktur Bisnis',
-                        'Direktur Keuangan',
-                    ])
-                    ->helperText('Ketik atau pilih dari saran — "Komisaris ..." otomatis masuk Dewan Komisaris, "Direktur ..." otomatis masuk Dewan Direksi.')
+                    ->datalist(static::positionOrder())
+                    ->helperText('Ketik atau pilih dari saran — "Komisaris ..." otomatis masuk Dewan Komisaris, "Direktur ..." otomatis masuk Dewan Direksi. Urutan tampil di halaman depan mengikuti urutan jabatan di atas secara otomatis.')
                     ->afterStateUpdated(function (?string $state, Forms\Set $set) {
                         if (filled($state)) {
                             $set('type', static::deriveType($state));
+                            $set('sort_order', static::deriveSortOrder($state));
                         }
                     }),
                 Forms\Components\Hidden::make('type')
                     ->required(),
                 Forms\Components\FileUpload::make('image_path')
                     ->image(),
-                Forms\Components\TextInput::make('sort_order')
+                Forms\Components\Hidden::make('sort_order')
                     ->required()
                     ->numeric()
                     ->default(0),
@@ -114,6 +107,28 @@ class BoardMemberResource extends Resource
         return str_contains(mb_strtolower((string) $position), 'komisaris')
             ? \App\Enums\BoardMemberType::KOMISARIS->value
             : \App\Enums\BoardMemberType::DIREKSI->value;
+    }
+
+    /**
+     * Single source of truth for both the "Jabatan" datalist suggestions and
+     * the display order derived from them — earlier in this list sorts first.
+     */
+    public static function positionOrder(): array
+    {
+        return [
+            'Komisaris Utama',
+            'Komisaris Independen',
+            'Direktur Utama',
+            'Direktur Kepatuhan',
+            'Direktur Operasional',
+        ];
+    }
+
+    public static function deriveSortOrder(?string $position): int
+    {
+        $index = array_search($position, static::positionOrder(), true);
+
+        return $index === false ? count(static::positionOrder()) : $index;
     }
 
     public static function getRelations(): array

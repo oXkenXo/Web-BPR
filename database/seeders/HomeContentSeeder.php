@@ -103,9 +103,9 @@ class HomeContentSeeder extends Seeder
             );
         }
 
-        $heroSource = $tmp.DIRECTORY_SEPARATOR.'banners'.DIRECTORY_SEPARATOR.'hero-bds-pay.png';
+        $heroSource = $tmp.DIRECTORY_SEPARATOR.'banners'.DIRECTORY_SEPARATOR.'hero-bds-pay.webp';
         if (File::exists($heroSource)) {
-            $heroPath = 'banners/hero-bds-pay.png';
+            $heroPath = 'banners/hero-bds-pay.webp';
             Storage::disk('public')->put($heroPath, File::get($heroSource));
 
             Banner::updateOrCreate(

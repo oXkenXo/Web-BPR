@@ -16,6 +16,10 @@ class EditBoardMember extends EditRecord
             $data['type'] = BoardMemberResource::deriveType($data['position'] ?? null);
         }
 
+        if (blank($data['sort_order'] ?? null)) {
+            $data['sort_order'] = BoardMemberResource::deriveSortOrder($data['position'] ?? null);
+        }
+
         return $data;
     }
 

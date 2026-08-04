@@ -44,6 +44,8 @@ class ViewServiceProvider extends ServiceProvider
                         'twitter' => $settings->get('company_social_twitter', config('bank.social.twitter')),
                     ],
                     'navigation' => config('bank.navigation'),
+                    'bds_pay_playstore_url' => $settings->get('bds_pay_playstore_url', config('bank.apps.bds_pay_playstore_url')),
+                    'bpr_kr_playstore_url' => $settings->get('bpr_kr_playstore_url', config('bank.apps.bpr_kr_playstore_url')),
                 ]);
             }
         );
@@ -65,14 +67,14 @@ class ViewServiceProvider extends ServiceProvider
 
     /**
      * The Setting value is either a literal public/ path (the default,
-     * e.g. "/images/logo-burung.png") or a path relative to the 'public'
+     * e.g. "/images/logo-burung.webp") or a path relative to the 'public'
      * disk from a Filament FileUpload (e.g. "company/xxxx.png"). Only the
      * latter needs resolving through Storage.
      */
     private function resolveLogoUrl(?string $value): string
     {
         if (empty($value)) {
-            return asset('images/logo-burung.png');
+            return asset('images/logo-burung.webp');
         }
 
         if (str_starts_with($value, 'http') || str_starts_with($value, '/')) {

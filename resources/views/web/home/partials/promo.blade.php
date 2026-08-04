@@ -6,14 +6,14 @@
         <!-- Section Header -->
         <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between mb-14">
             <div>
-                <span class="inline-block font-script text-3xl md:text-4xl text-primary-600 mb-1">Promo</span>
+                <span class="inline-block font-script text-4xl md:text-5xl text-primary-600 mb-1">Promo</span>
                 <h2 class="text-[36px] md:text-[44px] font-sans font-black text-primary-900 m-0 max-w-xl leading-[1.05] tracking-tight">Penawaran &amp; <span class="text-primary-600">Hadiah Terbaru</span></h2>
                 <p class="text-gray-600 font-sans text-sm md:text-base mt-3 max-w-xl">
                     Nikmati kemudahan, keuntungan menarik, dan promo eksklusif khusus nasabah Bank Kerta Raharja.
                 </p>
             </div>
             <a href="{{ route('promotions.index') }}"
-               class="inline-flex items-center justify-center whitespace-nowrap bg-white border border-primary-900/15 text-primary-700 hover:bg-white hover:border-primary-900/30 px-6 py-2.5 rounded-xl font-bold text-sm transition-colors shrink-0 shadow-sm">
+               class="inline-flex items-center justify-center whitespace-nowrap bg-white border border-outline text-primary-700 hover:border-primary/30 px-6 py-2.5 rounded font-bold text-sm transition-colors shrink-0">
                 Lihat semua promo
             </a>
         </div>
@@ -22,7 +22,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             @foreach ($promotions as $index => $promo)
             @php $shareUrl = route('promotions.show', $promo->slug); @endphp
-            <div class="group relative flex flex-col sm:flex-row bg-white rounded-lg overflow-hidden shadow-sm border border-gray-100 transition-all duration-500 hover:shadow-lg hover:-translate-y-1">
+            <div class="group relative flex flex-col sm:flex-row bg-white rounded-lg overflow-hidden border border-outline-variant transition-all duration-500 hover:shadow-[0_20px_40px_rgba(0,61,61,0.14)] hover:-translate-y-1">
 
                 <a href="{{ $shareUrl }}" class="absolute inset-0 z-0 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600" aria-label="{{ $promo->title }}"></a>
 

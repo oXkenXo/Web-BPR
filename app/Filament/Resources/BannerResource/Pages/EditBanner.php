@@ -20,9 +20,9 @@ class EditBanner extends EditRecord
                 ->action(function () {
                     $position = $this->record->position?->value;
                     $defaults = [
-                        'header_pengurus' => ['type' => 'local', 'path' => public_path('media/siluet.jpg'), 'filename' => 'siluet.jpg'],
-                        'header_layanan_cs' => ['type' => 'local', 'path' => public_path('media/gapura-soreang.jpg'), 'filename' => 'gapura-soreang.jpg'],
-                        'header_layanan_jemput' => ['type' => 'local', 'path' => public_path('media/pemkab-bandung.jpg'), 'filename' => 'pemkab-bandung.jpg'],
+                        'header_pengurus' => ['type' => 'local', 'path' => public_path('media/siluet.webp'), 'filename' => 'siluet.webp'],
+                        'header_layanan_cs' => ['type' => 'local', 'path' => public_path('media/gapura-soreang.webp'), 'filename' => 'gapura-soreang.webp'],
+                        'header_layanan_jemput' => ['type' => 'local', 'path' => public_path('media/pemkab-bandung.webp'), 'filename' => 'pemkab-bandung.webp'],
                         'header_pinjaman' => ['type' => 'url', 'url' => 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1920&q=80', 'filename' => 'pinjaman-bg.jpg'],
                         'header_simpanan' => ['type' => 'url', 'url' => 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1920&q=80', 'filename' => 'simpanan-bg.jpg'],
                         'header_laporan' => ['type' => 'url', 'url' => 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=2070&q=80', 'filename' => 'laporan-bg.jpg'],

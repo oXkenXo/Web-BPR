@@ -20,7 +20,7 @@
             <!-- Sisi Kiri: Visual/Gedung (Extreme Premium Design) -->
             <div class="hidden lg:flex lg:w-[60%] relative overflow-hidden bg-slate-900">
                 <!-- Image Container (Top 75% only) -->
-                <div class="absolute top-0 left-0 right-0 h-[75%] bg-cover bg-center" style="background-image: url('{{ asset('images/login-bg.png') }}');"></div>
+                <div class="absolute top-0 left-0 right-0 h-[75%] bg-cover bg-center" style="background-image: url('{{ asset('images/login-bg.webp') }}');"></div>
                 
                 <!-- Dual-layer Overlay for high contrast & mood (Covering full screen, fading up) -->
                 <div class="absolute inset-0 bg-emerald-900/20 mix-blend-multiply"></div>
@@ -44,7 +44,7 @@
                 <div class="w-full max-w-sm relative z-10">
                     <!-- Logo without white box, blending perfectly using mix-blend-multiply -->
                     <div class="mb-12 flex justify-center lg:justify-start">
-                        <img src="{{ asset('images/logo-burung.png') }}" alt="BPR Kerta Raharja" class="w-24 h-auto object-contain mix-blend-multiply drop-shadow-sm" />
+                        <img src="{{ asset('images/logo-burung.webp') }}" alt="BPR Kerta Raharja" class="w-24 h-auto object-contain mix-blend-multiply drop-shadow-sm" />
                     </div>
 
                     <div class="mb-10 text-center lg:text-left">

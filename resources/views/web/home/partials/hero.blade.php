@@ -1,5 +1,6 @@
-<section class="premium-gradient pt-32 md:pt-40 lg:pt-44 pb-20 md:pb-28 relative overflow-hidden">
+<section class="premium-gradient pt-28 md:pt-32 lg:pt-36 pb-20 md:pb-28 relative overflow-hidden">
 <div class="absolute top-0 right-0 w-[700px] h-[700px] bg-primary/25 blur-[130px] rounded-full -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+<div class="absolute bottom-0 left-0 w-[520px] h-[520px] bg-secondary/20 blur-[120px] rounded-full translate-y-1/3 -translate-x-1/4 pointer-events-none"></div>
 
 <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
 <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -17,7 +18,7 @@
     </div>
 
     @if(!empty($heroInfo?->features) && count($heroInfo->features) > 0)
-    <dl class="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-6 max-w-xl border-t border-white/15 pt-7">
+    <dl class="grid grid-cols-2 gap-x-8 gap-y-6 max-w-md border-t border-white/15 pt-7">
         @foreach($heroInfo->features as $item)
         <div class="flex items-start gap-2.5">
             <svg class="w-4 h-4 mt-0.5 text-primary-fixed-dim flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
@@ -30,13 +31,13 @@
     @if(!empty($heroInfo?->button_1_label) || !empty($heroInfo?->button_2_label))
     <div class="flex flex-col sm:flex-row gap-4 pt-2">
         @if(!empty($heroInfo?->button_1_label))
-            <a href="{{ $heroInfo->button_1_url ?? '#' }}" class="bg-primary text-white border border-white/15 px-9 py-4 rounded-xl font-bold text-sm shadow-lg hover:bg-on-secondary-container hover:border-transparent transition-colors flex items-center justify-center gap-3 w-fit focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            <a href="{{ $heroInfo->button_1_url ?? '#' }}" class="bg-primary text-white border border-white/15 px-9 py-4 rounded font-bold text-sm shadow-lg hover:bg-on-secondary-container hover:border-transparent transition-colors flex items-center justify-center gap-3 w-fit focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                 {{ $heroInfo->button_1_label }}
             </a>
         @endif
 
         @if(!empty($heroInfo?->button_2_label))
-            <a href="{{ $heroInfo->button_2_url ?? '#' }}" class="border border-white/15 text-white px-9 py-4 rounded-xl font-bold text-sm hover:bg-white/10 transition-colors flex items-center justify-center gap-3 w-fit focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            <a href="{{ $heroInfo->button_2_url ?? '#' }}" class="border border-white/15 text-white px-9 py-4 rounded font-bold text-sm hover:bg-white/10 transition-colors flex items-center justify-center gap-3 w-fit focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                 {{ $heroInfo->button_2_label }}
             </a>
         @endif
@@ -45,8 +46,8 @@
 </div>
 
 <div class="lg:col-span-5 relative mt-4 lg:mt-0">
-    <div class="relative z-10 rounded-lg overflow-hidden border border-white/15 max-w-sm sm:max-w-md w-full mx-auto lg:mx-0 lg:ml-auto">
-        <img class="w-full h-auto object-cover" alt="{{ $heroInfo?->title ?? 'Bank Kerta Raharja' }}" src="{{ $heroInfo?->image_url ?? asset('media/hero-default.png') }}" fetchpriority="high"/>
+    <div class="relative z-10 rounded-lg overflow-hidden border border-white/15 shadow-[0_24px_70px_rgba(0,0,0,0.4)] transition-transform duration-500 hover:-translate-y-1">
+        <img class="w-full aspect-[4/5] object-cover" alt="{{ $heroInfo?->title ?? 'Bank Kerta Raharja' }}" src="{{ $heroInfo?->image_url ?? asset('media/hero-default.webp') }}" fetchpriority="high"/>
     </div>
 </div>
 

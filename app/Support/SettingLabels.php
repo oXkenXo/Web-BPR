@@ -25,6 +25,8 @@ class SettingLabels
             'company_social_youtube' => 'YouTube',
             'company_social_tiktok' => 'TikTok',
             'company_social_twitter' => 'X (Twitter)',
+            'bds_pay_playstore_url' => 'Link Google Play BDS Pay',
+            'bpr_kr_playstore_url' => 'Link Google Play BPR KR Digital',
         ];
     }
 

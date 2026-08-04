@@ -1,10 +1,10 @@
 <!-- About Section -->
-<section id="tentang-kami" class="py-24 md:py-28 px-6 md:px-12 bg-gray-50 border-t border-gray-200/60 scroll-mt-32">
+<section id="tentang-kami" class="py-24 md:py-28 px-6 md:px-12 bg-surface-variant border-t border-outline-variant/60 scroll-mt-32">
 <div class="max-w-7xl mx-auto">
 <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
 <div class="relative group">
 <!-- Main Video Container -->
-<div class="aspect-video rounded-lg overflow-hidden border border-primary-900/10 shadow-[0_20px_50px_rgb(0,0,0,0.08)] relative z-10 transition-transform duration-700 group-hover:-translate-y-2 bg-gray-100 flex items-center justify-center">
+<div class="aspect-video rounded-lg overflow-hidden border border-outline shadow-[0_20px_50px_rgb(0,0,0,0.08)] relative z-10 transition-transform duration-700 group-hover:-translate-y-2 bg-gray-100 flex items-center justify-center">
 @if(!empty($companyProfile?->video_url))
 <iframe class="w-full h-full" src="{{ $companyProfile->embed_video_url }}" title="Company Profile - BPR Kerta Raharja" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
 @else
@@ -16,7 +16,7 @@
 </div>
 <div class="space-y-10">
 <div class="space-y-6">
-<span class="inline-block font-script text-3xl md:text-4xl text-primary-600 mb-1">Profil Perusahaan</span>
+<span class="inline-block font-script text-4xl md:text-5xl text-primary-600 mb-1">Profil Perusahaan</span>
 <h2 class="text-[36px] md:text-[44px] font-sans font-black text-on-background leading-[1.05] tracking-tight">{{ $companyProfile?->title ?? 'Tentang BPR Kerta Raharja' }}</h2>
 <div class="font-sans text-lg text-on-surface-variant leading-relaxed space-y-5">
                             @if ($companyProfile)

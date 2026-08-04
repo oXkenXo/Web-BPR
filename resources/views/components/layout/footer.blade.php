@@ -1,10 +1,87 @@
-<footer class="bg-on-background relative pt-20 pb-10 border-t border-white/5 overflow-hidden">
+<footer class="bg-on-background relative pt-20 pb-10 border-t border-white/5 overflow-x-hidden">
     <!-- Dekorasi Cahaya Tipis -->
     <div class="absolute top-0 right-1/4 w-96 h-96 bg-primary/10 blur-[100px] rounded-full pointer-events-none"></div>
     <div class="absolute bottom-0 left-10 w-80 h-80 bg-[#00a2ed]/5 blur-[100px] rounded-full pointer-events-none"></div>
 
-    <div class="max-w-[1200px] mx-auto px-6 md:px-12 relative z-10">
-        
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+
+        <!-- Aplikasi Kami -->
+        @php
+            $ourApps = collect([
+                ['label' => 'BDS Pay', 'url' => $company['bds_pay_playstore_url'] ?? null],
+                ['label' => 'BPR KR Digital', 'url' => $company['bpr_kr_playstore_url'] ?? null],
+            ])->filter(fn ($app) => filled($app['url']));
+        @endphp
+        <div class="mb-20 mt-20">
+            <div class="relative">
+                <!-- Main Banner Container with custom dark teal background -->
+                <div class="bg-[#063a38] rounded-lg pr-6 pl-6 py-5 md:py-6 flex relative border border-white/20 overflow-visible min-h-[150px] shadow-2xl">
+
+                    <!-- Decorative Elements -->
+                    <div class="absolute -top-10 -right-10 w-64 h-64 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute inset-0 rounded-lg pointer-events-none opacity-[0.04]" style="background-image: radial-gradient(currentColor 1px, transparent 1px); background-size: 16px 16px; color: #fff;"></div>
+
+                    <!-- Phone mockups (Left, sticking out at the TOP) -->
+                    <!-- h-[110%] of the card keeps it always poking above the top by design. Only shown from lg up — below that there isn't room for both a full-size phone and readable text. -->
+                    <div class="hidden lg:block absolute left-4 bottom-0 h-[110%] z-20 pointer-events-none">
+                        <img src="{{ asset('images/mockup HP.png') }}"
+                             class="h-full w-auto object-contain object-bottom drop-shadow-2xl"
+                             alt="Tampilan aplikasi">
+                    </div>
+
+                    <!-- Right Content (Clean Text + Buttons) -->
+                    <div class="w-full relative z-10 flex flex-col justify-center pl-0 lg:pl-[48%] xl:pl-[25%] space-y-4 md:space-y-6">
+                        
+                        <!-- Block 1: BPR KR Digital -->
+                        <div class="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
+                            <div class="flex-1 pr-0 xl:pr-4">
+                                <h4 class="text-white text-base md:text-lg font-semibold mb-1.5">BPR KR Digital</h4>
+                                <p class="text-white/90 text-[11px] md:text-xs leading-relaxed mb-0">
+                                    Layanan perbankan dalam genggaman. Kelola rekening Anda dengan lebih praktis melalui satu aplikasi. Nikmati kemudahan <strong class="text-white font-semibold">Cek Saldo, Mutasi Rekening, dan Akses 24 Jam</strong> kapan saja.
+                                </p>
+                            </div>
+                            <div class="shrink-0">
+                                <a href="{{ $company['bpr_kr_playstore_url'] ?? '#' }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 bg-transparent border border-white/50 hover:bg-white/10 rounded-lg px-3 py-2 transition-all">
+                                    <svg class="h-5 w-auto text-white fill-current" viewBox="0 0 512 512">
+                                        <path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/>
+                                    </svg>
+                                    <div class="flex flex-col items-start text-white">
+                                        <span class="text-[8px] uppercase font-bold tracking-widest leading-none mb-0.5">Download di</span>
+                                        <span class="text-xs font-semibold leading-none tracking-wide">Google Play</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Separator line (subtle) -->
+                        <div class="w-full h-px bg-white/10"></div>
+
+                        <!-- Block 2: BDS Pay -->
+                        <div class="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
+                            <div class="flex-1 pr-0 xl:pr-4">
+                                <h4 class="text-white text-base md:text-lg font-semibold mb-1.5">BDS Pay</h4>
+                                <p class="text-white/90 text-[11px] md:text-xs leading-relaxed mb-0">
+                                    Solusi pembayaran praktis dalam satu aplikasi. <strong class="text-white font-semibold">Transfer member gratis, pembayaran dengan QRIS, serta pembelian pulsa & paket data</strong>. #CepatAmanDanPraktis
+                                </p>
+                            </div>
+                            <div class="shrink-0">
+                                <a href="{{ $company['bds_pay_playstore_url'] ?? '#' }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 bg-transparent border border-white/50 hover:bg-white/10 rounded-lg px-3 py-2 transition-all">
+                                    <svg class="h-5 w-auto text-white fill-current" viewBox="0 0 512 512">
+                                        <path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/>
+                                    </svg>
+                                    <div class="flex flex-col items-start text-white">
+                                        <span class="text-[8px] uppercase font-bold tracking-widest leading-none mb-0.5">Download di</span>
+                                        <span class="text-xs font-semibold leading-none tracking-wide">Google Play</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- MAIN FLEX CONTAINER (Menggunakan inline style agar kebal terhadap isu Tailwind yang tidak dicompile) -->
         <div style="display: flex; flex-wrap: wrap; gap: 3rem; margin-bottom: 3rem;">
             
@@ -98,7 +175,7 @@
 
             <!-- KOLOM 3: Map -->
             <div style="flex: 1 1 30%; min-width: 280px; display: flex; flex-direction: column; gap: 1rem; padding-top: 0.5rem;">
-                <div style="height: 250px; margin-top: 10px;" class="w-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl relative bg-white/5 flex items-center justify-center">
+                <div style="height: 250px; margin-top: 10px;" class="w-full rounded-lg overflow-hidden border border-white/10 shadow-2xl relative bg-white/5 flex items-center justify-center">
                     <iframe src="https://www.google.com/maps/d/embed?mid=1xiwFvcIDDhLehZjlW-Q7A9RxQK4xEXWY&ehbc=2E312F&ll=-6.9527824833008,107.63944105&z=10" width="100%" height="100%" class="absolute inset-0 border-0" allowfullscreen="" loading="lazy"></iframe>
                     <span class="text-white/30 text-xs absolute z-[-1]">Memuat Peta...</span>
                 </div>
@@ -108,7 +185,7 @@
         <!-- ==========================================
              BARIS REGULASI (Tengah/Bawah)
              ========================================== -->
-        <div class="bg-white/5 rounded-2xl p-6 border border-white/10 shadow-inner w-full" style="margin-bottom: 3rem;">
+        <div class="bg-white/5 rounded-lg p-6 border border-white/10 shadow-inner w-full" style="margin-bottom: 3rem;">
             <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; justify-content: space-between;">
                 <p class="leading-relaxed text-justify text-white/70" style="font-size: 13.5px; flex: 1 1 60%; min-width: 280px; margin: 0;">
                     Bank Kerta Raharja Perseroda berizin dan diawasi oleh <strong class="text-white font-medium">Otoritas Jasa Keuangan (OJK)</strong> dan <strong class="text-white font-medium">Bank Indonesia (BI)</strong> serta merupakan peserta penjaminan <strong class="text-white font-medium">LPS</strong>. <a href="https://apps.lps.go.id/BankPesertaLPSRate" target="_blank" class="text-[#00a2ed] font-semibold hover:underline">Klik disini untuk detail</a>.

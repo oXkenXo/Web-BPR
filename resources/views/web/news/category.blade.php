@@ -6,7 +6,7 @@
             default => null,
         };
         $banner = $position ? app(\App\Services\BannerService::class)->getHeaderBanner($position) : null;
-        $bgImage = ($banner && $banner->image_path) ? $banner->image_url : asset('images/news-header.jpg');
+        $bgImage = ($banner && $banner->image_path) ? $banner->image_url : asset('images/news-header.webp');
     @endphp
     <x-page-header
         :title="$banner?->title ?: $category->name"

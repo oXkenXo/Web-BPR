@@ -18,7 +18,7 @@ return [
     'legal_name' => env('BANK_LEGAL_NAME', 'PT. BPR Kerta Raharja (Perseroda)'),
     'short_name' => env('BANK_SHORT_NAME', 'Kerta Raharja'),
 
-    'logo' => env('BANK_LOGO', '/images/logo-burung.png'),
+    'logo' => env('BANK_LOGO', '/images/logo-burung.webp'),
 
     'contact' => [
         'phone' => env('BANK_PHONE', '(022) 589 3334'),
@@ -33,6 +33,11 @@ return [
         'youtube' => env('BANK_SOCIAL_YOUTUBE', 'https://www.youtube.com/channel/UC0QiVCLB4j36XPcsSIqFGUQ'),
         'tiktok' => env('BANK_SOCIAL_TIKTOK', 'https://www.tiktok.com/@bprkertaraharja_official'),
         'twitter' => env('BANK_SOCIAL_TWITTER'),
+    ],
+
+    'apps' => [
+        'bds_pay_playstore_url' => env('BANK_BDS_PAY_PLAYSTORE_URL', 'https://play.google.com/store/apps/details?id=com.bm.sc.bdspay'),
+        'bpr_kr_playstore_url' => env('BANK_BPR_KR_PLAYSTORE_URL', 'https://play.google.com/store/apps/details?id=com.app.bprkertaraharjamobile&pcampaignid=web_share'),
     ],
 
     // Static top-level navigation. Dropdown children may point to a named

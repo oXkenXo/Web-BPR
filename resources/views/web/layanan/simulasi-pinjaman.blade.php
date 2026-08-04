@@ -4,7 +4,7 @@
     <section class="premium-gradient pt-32 md:pt-40 pb-20 md:pb-28 px-6 md:px-12 relative overflow-hidden">
         <!-- Background Image with Overlay (Menara) -->
         <div class="absolute inset-0 z-0">
-            <img src="{{ asset('media/menara.jpg') }}" alt="Menara BPR Kerta Raharja" class="w-full h-full object-cover opacity-35" loading="lazy">
+            <img src="{{ asset('media/menara.webp') }}" alt="Menara BPR Kerta Raharja" class="w-full h-full object-cover opacity-35" loading="lazy">
             <div class="absolute inset-0 bg-primary-950/80 mix-blend-multiply"></div>
             <div class="absolute inset-0 bg-gradient-to-r from-primary-950/95 via-primary-900/70 to-primary-950/40"></div>
         </div>

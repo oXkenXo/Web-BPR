@@ -13,7 +13,7 @@
         @foreach ($badges as $badge)
             <div class="flex items-center gap-3">
                 <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-                    <x-dynamic-component :component="'heroicon-o-'.$badge->icon" class="w-6 h-6 text-secondary-fixed" stroke-width="2" />
+                    <x-dynamic-component :component="'heroicon-o-'.$badge->icon" class="w-6 h-6 text-secondary-fixed-dim" stroke-width="2" />
                 </div>
                 <div>
                     <p class="text-white font-bold font-sans text-sm md:text-base">{{ $badge->title }}</p>

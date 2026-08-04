@@ -22,7 +22,7 @@ class CreatePromotion extends CreateRecord
                         'title' => 'Nikmati kemudahan pembukaan rekening Bank Kerta Raharja melalui aplikasi BDS Pay',
                         'slug' => 'nikmati-kemudahan-bds-pay',
                         'description' => 'Proses cepat, praktis, dan aman — buka rekening kapan saja, cukup lewat smartphone kamu.',
-                        'image_path' => 'media/iklan.jpg',
+                        'image_path' => 'media/iklan.webp',
                         'is_active' => true,
                         'show_on_home' => true,
                         'features' => [
