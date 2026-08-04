@@ -37,7 +37,7 @@
                             <div class="flex-1 pr-0 xl:pr-4">
                                 <h4 class="text-white text-base md:text-lg font-semibold mb-1.5">BPR KR Digital</h4>
                                 <p class="text-white/90 text-[11px] md:text-xs leading-relaxed mb-0">
-                                    Layanan perbankan dalam genggaman. Kelola rekening Anda dengan lebih praktis melalui satu aplikasi. Nikmati kemudahan <strong class="text-white font-semibold">Cek Saldo, Mutasi Rekening, dan Akses 24 Jam</strong> kapan saja.
+                                    {!! $company['bpr_kr_playstore_desc'] ?? 'Layanan perbankan dalam genggaman. Kelola rekening Anda dengan lebih praktis melalui satu aplikasi. Nikmati kemudahan <strong class="text-white font-semibold">Cek Saldo, Mutasi Rekening, dan Akses 24 Jam</strong> kapan saja.' !!}
                                 </p>
                             </div>
                             <div class="shrink-0">
@@ -61,7 +61,7 @@
                             <div class="flex-1 pr-0 xl:pr-4">
                                 <h4 class="text-white text-base md:text-lg font-semibold mb-1.5">BDS Pay</h4>
                                 <p class="text-white/90 text-[11px] md:text-xs leading-relaxed mb-0">
-                                    Solusi pembayaran praktis dalam satu aplikasi. <strong class="text-white font-semibold">Transfer member gratis, pembayaran dengan QRIS, serta pembelian pulsa & paket data</strong>. #CepatAmanDanPraktis
+                                    {!! $company['bds_pay_playstore_desc'] ?? 'Solusi pembayaran praktis dalam satu aplikasi. <strong class="text-white font-semibold">Transfer member gratis, pembayaran dengan QRIS, serta pembelian pulsa & paket data.</strong> #CepatAmanDanPraktis' !!}
                                 </p>
                             </div>
                             <div class="shrink-0">
