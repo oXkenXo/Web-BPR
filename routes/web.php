@@ -18,14 +18,14 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/produk/{type}', [ProductController::class, 'index'])->name('products.index');
 Route::get('/produk/{type}/{slug}', [ProductController::class, 'show'])->name('products.show');
 
-Route::get('/promo', [PromotionController::class, 'index'])->name('promotions.index');
-Route::get('/promo/{slug}', [PromotionController::class, 'show'])->name('promotions.show');
+Route::get('/promosi', [PromotionController::class, 'index'])->name('promotions.index');
+Route::get('/promosi/{slug}', [PromotionController::class, 'show'])->name('promotions.show');
 
 Route::get('/berita', [NewsController::class, 'index'])->name('news.index');
 Route::get('/berita/{slug}', [NewsController::class, 'show'])->name('news.show');
 Route::get('/informasi/kategori/{slug}', [NewsController::class, 'category'])->name('news.category');
 
-Route::get('/kantor-cabang', [BranchController::class, 'index'])->name('branches.index');
+Route::get('/jaringan-kantor', [BranchController::class, 'index'])->name('branches.index');
 
 Route::get('/laporan-publikasi', [ReportController::class, 'index'])->name('reports.index');
 
