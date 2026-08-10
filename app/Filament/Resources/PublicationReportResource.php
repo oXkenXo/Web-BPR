@@ -17,7 +17,7 @@ class PublicationReportResource extends Resource
 {
     public static function canViewAny(): bool
     {
-        return auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_PublicationReport');
+        return auth()->check() && (auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_PublicationReport'));
     }
 
     protected static ?string $model = PublicationReport::class;

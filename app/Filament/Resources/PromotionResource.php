@@ -17,7 +17,7 @@ class PromotionResource extends Resource
 {
     public static function canViewAny(): bool
     {
-        return auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_Promotion');
+        return auth()->check() && (auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_Promotion'));
     }
 
     protected static ?string $model = Promotion::class;

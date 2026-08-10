@@ -19,7 +19,7 @@ class ServiceResource extends Resource
 {
     public static function canViewAny(): bool
     {
-        return auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_Service');
+        return auth()->check() && (auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_Service'));
     }
 
     protected static ?string $model = Service::class;

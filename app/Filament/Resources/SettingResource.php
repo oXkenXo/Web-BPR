@@ -18,7 +18,7 @@ class SettingResource extends Resource
 {
     public static function canViewAny(): bool
     {
-        return auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_Setting');
+        return auth()->check() && (auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_Setting'));
     }
 
     protected static ?string $model = Setting::class;

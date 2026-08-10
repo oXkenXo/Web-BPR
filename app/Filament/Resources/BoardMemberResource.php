@@ -17,7 +17,7 @@ class BoardMemberResource extends Resource
 {
     public static function canViewAny(): bool
     {
-        return auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_BoardMember');
+        return auth()->check() && (auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_BoardMember'));
     }
 
     protected static ?string $model = BoardMember::class;

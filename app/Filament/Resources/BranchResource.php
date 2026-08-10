@@ -17,7 +17,7 @@ class BranchResource extends Resource
 {
     public static function canViewAny(): bool
     {
-        return auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_Branch');
+        return auth()->check() && (auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_Branch'));
     }
 
     protected static ?string $model = Branch::class;

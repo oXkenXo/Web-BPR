@@ -17,7 +17,7 @@ class BannerResource extends Resource
 {
     public static function canViewAny(): bool
     {
-        return auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_Banner');
+        return auth()->check() && (auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_Banner'));
     }
 
     protected static ?string $model = Banner::class;
