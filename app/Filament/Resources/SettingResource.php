@@ -18,7 +18,7 @@ class SettingResource extends Resource
 {
     public static function canViewAny(): bool
     {
-        return auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_Setting');
+        return auth()->check() && (auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_Setting'));
     }
 
     protected static ?string $model = Setting::class;
@@ -46,6 +46,7 @@ class SettingResource extends Resource
                 Forms\Components\FileUpload::make('logo_upload')->helperText('Rekomendasi ukuran: Bebas, gunakan PNG transparan.')
                     ->label('Logo')
                     ->image()
+                    ->maxSize(5120)
                     ->disk('public')
                     ->directory('company')
                     ->visible(fn (Forms\Get $get): bool => $get('key') === 'company_logo'),

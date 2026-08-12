@@ -50,7 +50,10 @@ class BannerHeaderSeeder extends Seeder
                 ['position' => $header['position']],
                 [
                     'title' => $header['title'],
-                    'image_path' => 'banners/placeholder_header.jpg',
+                    // No real placeholder file has ever been uploaded here —
+                    // leave it null so consuming views fall back to the
+                    // bundled .webp placeholder instead of a broken S3 URL.
+                    'image_path' => null,
                     'is_active' => true,
                     'sort_order' => $index,
                 ]

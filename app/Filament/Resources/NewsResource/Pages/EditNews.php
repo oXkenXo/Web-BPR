@@ -3,8 +3,11 @@
 namespace App\Filament\Resources\NewsResource\Pages;
 
 use App\Filament\Resources\NewsResource;
+use App\Support\WebpImageEncoder;
 use Filament\Actions;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
+use Illuminate\Support\Facades\Storage;
 
 class EditNews extends EditRecord
 {
@@ -36,5 +39,38 @@ class EditNews extends EditRecord
                 ->icon('heroicon-o-arrow-left'),
             Actions\DeleteAction::make(),
         ];
+    }
+
+    /**
+     * Server-side crop, always sourced from `original_image_path` (never from
+     * whatever is currently displayed) so re-cropping never degrades or
+     * drifts. Only the first/primary gallery image (additional_images[0]) is
+     * covered — image_path is then re-derived automatically by News's
+     * boot()::saving() hook. See resources/views/filament/forms/recrop-button.blade.php.
+     */
+    public function recropImage(int $x, int $y, int $width, int $height): void
+    {
+        $record = $this->record;
+
+        if (! $record->original_image_path || ! Storage::disk('public')->exists($record->original_image_path)) {
+            Notification::make()->title('Foto asli tidak ditemukan')->danger()->send();
+
+            return;
+        }
+
+        $newPath = WebpImageEncoder::cropAndStore($record->original_image_path, $x, $y, $width, $height, 'news/images');
+
+        $images = array_values($record->additional_images ?? []);
+        $oldFirst = $images[0] ?? null;
+        $images[0] = $newPath;
+
+        if ($oldFirst && $oldFirst !== $record->original_image_path) {
+            Storage::disk('public')->delete($oldFirst);
+        }
+
+        $record->update(['additional_images' => $images]);
+        $this->form->fill(array_merge($this->data, ['additional_images' => $images, 'image_path' => $newPath]));
+
+        Notification::make()->title('Foto berhasil di-crop ulang')->success()->send();
     }
 }

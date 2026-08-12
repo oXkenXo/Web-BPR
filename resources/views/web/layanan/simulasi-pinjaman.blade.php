@@ -13,8 +13,8 @@
         <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/20 blur-[100px] rounded-full translate-y-1/3 -translate-x-1/4 pointer-events-none z-0"></div>
 
         <div class="max-w-7xl mx-auto relative z-10">
-            <a href="{{ route('layanan.customer-services') }}" class="inline-block text-base font-semibold text-primary-100 hover:text-white transition-colors mb-10 border-b border-primary-100/60 hover:border-white pb-0.5">
-                Kembali ke Customer Services
+            <a href="{{ route('home') }}" class="inline-block text-base font-semibold text-primary-100 hover:text-white transition-colors mb-10 border-b border-primary-100/60 hover:border-white pb-0.5">
+                Kembali ke Beranda
             </a>
 
             <div class="max-w-2xl">

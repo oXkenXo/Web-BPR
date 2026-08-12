@@ -12,10 +12,10 @@ use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
-    Route::get('register', [RegisteredUserController::class, 'create'])
-        ->name('register');
-
-    Route::post('register', [RegisteredUserController::class, 'store']);
+    // Registrasi publik dimatikan — situs ini admin-only (akun staf dibuat
+    // manual lewat seeder/tinker, bukan self-registration). Rute + controller
+    // dibiarkan ada (RegisteredUserController) kalau suatu saat memang perlu
+    // diaktifkan lagi, tapi tidak didaftarkan sebagai rute aktif.
 
     Route::get('login', [AuthenticatedSessionController::class, 'create'])
         ->name('login');

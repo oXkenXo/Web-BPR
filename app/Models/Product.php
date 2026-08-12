@@ -30,7 +30,10 @@ class Product extends Model
         'requirements',
         'terms',
         'image_path',
+        'original_image_path',
+        'thumbnail_path',
         'is_active',
+        'allows_minor',
     ];
 
     public function author(): BelongsTo
@@ -43,6 +46,7 @@ class Product extends Model
         return [
             'type' => ProductType::class,
             'is_active' => 'boolean',
+            'allows_minor' => 'boolean',
         ];
     }
 

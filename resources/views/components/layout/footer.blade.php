@@ -213,10 +213,7 @@
              ========================================== -->
         <div class="flex flex-col md:flex-row justify-between items-center gap-4 pt-8 border-t border-white/10 font-medium text-white/40" style="font-size: 13.5px;">
             <p>&copy; {{ date('Y') }} {{ $company['footer_copyright_text'] }}</p>
-            <p class="flex items-center gap-2">
-                <span>Seluruh Hak Cipta Dilindungi.</span>
-                <span class="w-1.5 h-1.5 rounded-full bg-[#00a2ed]"></span>
-            </p>
+            <p>Seluruh Hak Cipta Dilindungi.</p>
         </div>
     </div>
 </footer>

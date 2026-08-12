@@ -43,7 +43,7 @@
                             <x-dynamic-component :component="$service->svg_icon" class="w-7 h-7 text-white" stroke-width="1.5" />
                         @elseif (!empty($service->icon))
                             @if(str_contains($service->icon, '/') || str_contains($service->icon, '.'))
-                                <img src="{{ asset('storage/' . $service->icon) }}" class="w-8 h-8 object-contain" alt="{{ $service->title }}" />
+                                <img src="{{ \App\Support\ImageUrlResolver::resolve($service->icon) }}" class="w-8 h-8 object-contain" alt="{{ $service->title }}" />
                             @else
                                 <x-dynamic-component :component="str_starts_with($service->icon, 'heroicon-') ? $service->icon : 'heroicon-o-'.$service->icon" class="w-7 h-7 text-white" stroke-width="1.5" />
                             @endif

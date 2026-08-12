@@ -22,7 +22,7 @@ class BranchSeeder extends Seeder
                 'phone' => '(022) 5891234',
                 'email' => 'pusat@bankkertaraharja.co.id',
                 'map_url' => 'https://maps.google.com/?q=Soreang',
-                'image_url' => 'branches/01.jpg',
+                'image_url' => 'branches/01.webp',
             ],
             [
                 'name' => 'Kantor Pusat Non Operasional (KPNO)',
@@ -31,7 +31,7 @@ class BranchSeeder extends Seeder
                 'phone' => '(022) 5891234',
                 'email' => 'kpno@bankkertaraharja.co.id',
                 'map_url' => 'https://maps.google.com/?q=Soreang',
-                'image_url' => 'branches/02.jpg',
+                'image_url' => 'branches/02.webp',
             ],
             [
                 'name' => 'Kantor Cabang Banjaran',
@@ -40,7 +40,7 @@ class BranchSeeder extends Seeder
                 'phone' => '(022) 5941234',
                 'email' => 'banjaran@bankkertaraharja.co.id',
                 'map_url' => 'https://maps.google.com/?q=Banjaran',
-                'image_url' => 'branches/03.jpg',
+                'image_url' => 'branches/03.webp',
             ],
             [
                 'name' => 'Kantor Cabang Ciwidey',
@@ -57,7 +57,7 @@ class BranchSeeder extends Seeder
                 'phone' => '(022) 5941235',
                 'email' => 'pameungpeuk@bankkertaraharja.co.id',
                 'map_url' => 'https://maps.google.com/?q=Pameungpeuk',
-                'image_url' => 'branches/05.jpg',
+                'image_url' => 'branches/05.webp',
             ],
             [
                 'name' => 'Kantor Cabang Pangalengan',
@@ -106,7 +106,7 @@ class BranchSeeder extends Seeder
                 'phone' => '(022) 7801234',
                 'email' => 'cicadas@bankkertaraharja.co.id',
                 'map_url' => 'https://maps.google.com/?q=Cicadas',
-                'image_url' => 'branches/11.jpg',
+                'image_url' => 'branches/11.webp',
             ],
             [
                 'name' => 'Kantor Cabang Padalarang',
@@ -131,7 +131,7 @@ class BranchSeeder extends Seeder
                 'phone' => '(022) 6941234',
                 'email' => 'sindangkerta@bankkertaraharja.co.id',
                 'map_url' => 'https://maps.google.com/?q=Sindangkerta',
-                'image_url' => 'branches/14.jpg',
+                'image_url' => 'branches/14.webp',
             ],
             [
                 'name' => 'Kantor Cabang Cikalongwetan',
@@ -140,7 +140,7 @@ class BranchSeeder extends Seeder
                 'phone' => '(022) 6971234',
                 'email' => 'cikalongwetan@bankkertaraharja.co.id',
                 'map_url' => 'https://maps.google.com/?q=Cikalongwetan',
-                'image_url' => 'branches/15.jpg',
+                'image_url' => 'branches/15.webp',
             ],
             [
                 'name' => 'Kantor Cabang Cipeundey',
@@ -149,7 +149,7 @@ class BranchSeeder extends Seeder
                 'phone' => '(022) 6981234',
                 'email' => 'cipeundey@bankkertaraharja.co.id',
                 'map_url' => 'https://maps.google.com/?q=Cipeundey',
-                'image_url' => 'branches/16.jpg',
+                'image_url' => 'branches/16.webp',
             ],
         ];
 

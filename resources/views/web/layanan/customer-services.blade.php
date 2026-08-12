@@ -4,18 +4,13 @@
         $banner = app(\App\Services\BannerService::class)->getHeaderBanner(\App\Enums\BannerPosition::HEADER_LAYANAN_CS);
         $bgImage = ($banner && $banner->image_path) ? $banner->image_url : asset('media/gapura-soreang.webp');
         
-        // Mengambil data dari CMS (Settings)
-        $phone = \App\Models\Setting::where('key', 'phone')->value('value') ?? '(022) 589 3334';
-        $whatsapp = \App\Models\Setting::where('key', 'whatsapp')->value('value') ?? '082119536338';
-        
-        // Membersihkan format untuk tautan (href)
-        $phoneHref = preg_replace('/[^0-9+]/', '', $phone);
-        $waHref = preg_replace('/[^0-9+]/', '', $whatsapp);
-        
-        // Memastikan WA berawalan 62 untuk API
-        if (str_starts_with($waHref, '0')) {
-            $waHref = '62' . substr($waHref, 1);
-        }
+        // Mengambil data dari CMS (Settings) — key yang benar adalah 'company_phone'
+        // dan 'company_social_whatsapp' (dipakai juga oleh header/footer), bukan
+        // 'phone'/'whatsapp' yang tidak pernah diisi lewat CMS mana pun.
+        $settings = app(\App\Services\SettingService::class);
+        $phone = $settings->get('company_phone', config('bank.contact.phone'));
+        $phoneHref = \App\Support\PhoneFormatter::format($phone);
+        $whatsappUrl = $settings->get('company_social_whatsapp', config('bank.social.whatsapp'));
     @endphp
     <!-- Hero -->
     <section class="premium-gradient pt-32 md:pt-40 pb-20 md:pb-28 px-6 md:px-12 relative overflow-hidden">
@@ -32,6 +27,10 @@
         <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/20 blur-[100px] rounded-full translate-y-1/3 -translate-x-1/4 pointer-events-none z-0"></div>
 
         <div class="max-w-7xl mx-auto relative z-10">
+            <a href="{{ route('home') }}#layanan" class="inline-block text-base font-semibold text-primary-100 hover:text-white transition-colors mb-10 border-b border-primary-100/60 hover:border-white pb-0.5">
+                Kembali ke Beranda
+            </a>
+
             <div class="max-w-2xl">
                 <h1 class="font-sans text-4xl md:text-5xl font-extrabold text-white leading-[1.1] mb-5">Customer Services</h1>
                 <p class="text-white/75 leading-relaxed max-w-xl text-lg">
@@ -51,8 +50,8 @@
             
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-10">
                 <!-- Hallo BKR -->
-                <a href="tel:{{ $phoneHref }}" class="bg-white p-10 md:p-12 rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_50px_rgb(0,0,0,0.08)] transition-all duration-500 hover:-translate-y-1 block border border-gray-100/50 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                    <div class="w-16 h-16 rounded-[1rem] bg-gray-50 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
+                <a href="tel:{{ $phoneHref }}" class="bg-white p-10 md:p-12 rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_50px_rgb(0,0,0,0.08)] transition-all duration-500 hover:-translate-y-1 block border border-gray-100/50 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                    <div class="w-16 h-16 rounded-lg bg-gray-50 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
                         <x-heroicon-o-phone class="w-7 h-7 text-primary" stroke-width="1.75" />
                     </div>
                     <h3 class="font-sans text-[1.35rem] font-bold mb-3 text-gray-900 tracking-tight">Hallo BKR</h3>
@@ -62,8 +61,8 @@
                 </a>
 
                 <!-- WhatsApp BKR -->
-                <a href="https://api.whatsapp.com/send/?phone={{ $waHref }}&text=%23Halo%20BPR%20KR&app_absent=0" target="_blank" class="bg-white p-10 md:p-12 rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_50px_rgb(0,0,0,0.08)] transition-all duration-500 hover:-translate-y-1 block border border-gray-100/50 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                    <div class="w-16 h-16 rounded-[1rem] bg-gray-50 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
+                <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" class="bg-white p-10 md:p-12 rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_50px_rgb(0,0,0,0.08)] transition-all duration-500 hover:-translate-y-1 block border border-gray-100/50 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                    <div class="w-16 h-16 rounded-lg bg-gray-50 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
                         <x-heroicon-o-chat-bubble-left-right class="w-7 h-7 text-primary" stroke-width="1.75" />
                     </div>
                     <h3 class="font-sans text-[1.35rem] font-bold mb-3 text-gray-900 tracking-tight">WhatsApp BKR</h3>

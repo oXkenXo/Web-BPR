@@ -17,7 +17,7 @@ class CompanyProfileResource extends Resource
 {
     public static function canViewAny(): bool
     {
-        return auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_CompanyProfile');
+        return auth()->check() && (auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_CompanyProfile'));
     }
 
     protected static ?string $model = CompanyProfile::class;

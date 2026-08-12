@@ -14,11 +14,16 @@ class PromoSeeder extends Seeder
     {
         \App\Models\Promotion::truncate();
 
+        // 'image_path' is derived from additional_images[0] by Promotion's own
+        // boot()::saving() hook, so it must be seeded via additional_images.
+        // A leading-slash path is resolved directly by HasImage as a webroot
+        // asset (see app/Traits/HasImage.php) — no need to upload this
+        // bundled seed image to the 'public' disk (S3/Supabase) at all.
         \App\Models\Promotion::create([
             'title' => 'Nikmati kemudahan pembukaan rekening Bank Kerta Raharja melalui aplikasi BDS Pay',
             'slug' => 'nikmati-kemudahan-bds-pay',
             'description' => 'Proses cepat, praktis, dan aman — buka rekening kapan saja, cukup lewat smartphone kamu.',
-            'image_path' => 'media/iklan.webp',
+            'additional_images' => ['/media/iklan.webp'],
             'is_active' => true,
             'show_on_home' => true,
             'features' => [
@@ -28,7 +33,7 @@ class PromoSeeder extends Seeder
                 ['feature' => 'Perbankan digital'],
             ],
             'button_1_label' => 'Pembukaan Rekening',
-            'button_1_url' => '/eform',
+            'button_1_url' => '/buka-rekening',
             'button_2_label' => 'Pelajari BDS Pay',
             'button_2_url' => '#about',
         ]);

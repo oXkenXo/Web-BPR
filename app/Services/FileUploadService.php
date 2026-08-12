@@ -9,15 +9,20 @@ use Illuminate\Support\Facades\Storage;
 
 class FileUploadService
 {
-    public function upload(UploadedFile $file, string $directory = 'images'): string
+    /**
+     * @param  string  $disk  'public' (default, web-accessible via /storage/...)
+     *                        or 'local' buat file yang TIDAK boleh diakses publik
+     *                        (mis. lampiran KTP/selfie e-form).
+     */
+    public function upload(UploadedFile $file, string $directory = 'images', string $disk = 'public'): string
     {
-        return $file->store($directory, 'public');
+        return $file->store($directory, $disk);
     }
 
-    public function delete(?string $path): void
+    public function delete(?string $path, string $disk = 'public'): void
     {
-        if ($path && Storage::disk('public')->exists($path)) {
-            Storage::disk('public')->delete($path);
+        if ($path && Storage::disk($disk)->exists($path)) {
+            Storage::disk($disk)->delete($path);
         }
     }
 }

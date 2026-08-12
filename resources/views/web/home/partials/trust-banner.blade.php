@@ -1,12 +1,7 @@
 @php
-    $badges = ($trustBadges ?? collect())->isNotEmpty()
-        ? $trustBadges
-        : collect([
-            (object) ['icon' => 'shield-check', 'title' => 'Aman & Terpercaya', 'description' => 'Diawasi Penuh oleh OJK & LPS'],
-            (object) ['icon' => 'building-office-2', 'title' => 'Milik Pemerintah', 'description' => 'BUMD Kabupaten Bandung'],
-            (object) ['icon' => 'clock', 'title' => '50+ Tahun Melayani', 'description' => 'Membangun Ekonomi Daerah'],
-        ]);
+    $badges = $trustBadges ?? collect();
 @endphp
+@if ($badges->isNotEmpty())
 <!-- Trust Banner -->
 <div class="bg-primary border-y border-white/10 py-6 px-6 md:px-12 z-20 relative">
     <div class="max-w-7xl mx-auto flex flex-wrap justify-center md:justify-between items-center gap-6">
@@ -27,3 +22,4 @@
         @endforeach
     </div>
 </div>
+@endif

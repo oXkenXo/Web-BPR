@@ -11,5 +11,5 @@ return [
         'Situs web resmi PT. BPR Kerta Raharja (Perseroda) - solusi perbankan aman, modern, dan terpercaya.'
     ),
 
-    'default_image' => env('SEO_DEFAULT_IMAGE', '/images/og-default.jpg'),
+    'default_image' => env('SEO_DEFAULT_IMAGE', '/images/news-header.webp'),
 ];

@@ -32,7 +32,7 @@ class MediaRelationManager extends RelationManager
             ->actions([
                 Tables\Actions\Action::make('view')
                     ->label('Lihat File')
-                    ->url(fn ($record) => Storage::disk('public')->url($record->file_path))
+                    ->url(fn ($record) => route('admin.eform-media.show', $record))
                     ->openUrlInNewTab(),
             ])
             ->bulkActions([

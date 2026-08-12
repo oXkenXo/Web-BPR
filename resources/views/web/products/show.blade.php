@@ -1,3 +1,7 @@
+@section('title', $product->seo_title)
+@section('meta_description', $product->seo_description)
+@section('meta_image', $product->image_url)
+
 <x-layout.app>
     @php
         // Cek kategori produk berdasarkan enum
@@ -17,7 +21,7 @@
         :breadcrumb="$breadcrumb" />
 
     <section class="py-14 bg-background-alt">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <a href="{{ route('products.index', ['type' => $product->type->slug()]) }}" class="inline-block text-sm font-semibold text-secondary hover:text-primary transition-colors mb-8 border-b border-secondary/60 hover:border-primary pb-0.5">
                 Kembali ke {{ $isPinjaman ? 'Pinjaman' : 'Simpanan' }}
             </a>
@@ -25,7 +29,8 @@
             <div class="grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] gap-6 items-start mb-6">
                 <!-- Foto -->
                 <div class="relative rounded-lg overflow-hidden border border-outline-variant shadow-[0_20px_50px_rgba(0,0,0,0.06)] aspect-[4/3] bg-gray-100 group">
-                    <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="w-full h-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105">
+                    <x-smart-image :path="$product->image_path" :src="$product->image_url" alt="{{ $product->name }}" ratio="4/3"
+                        img-class="transition-transform duration-700 ease-out-expo group-hover:scale-105" />
                     <span class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3.5 py-1.5 rounded">{{ $isPinjaman ? 'Pinjaman' : 'Simpanan' }}</span>
                 </div>
 

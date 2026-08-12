@@ -6,9 +6,17 @@
             ? 'Kembangkan bisnismu dengan pengajuan Pinjaman Multiguna dengan SUKU BUNGA bersaing, dan untuk kamu yang berpenghasilan tetap segera wujudkan mimpimu untuk mendapatkan kendaraan/rumah impianmu dengan Pinjaman Kredit Silantap. Ayo!!! tunggu apa lagi segera hubungi Customer Services Kami klik link WhatsApp Customer Care atau pada telp : (022) 589 3334.'
             : 'Dapatkan hadiah langsung tanpa diundi melalui Produk TABUNGAN atau DEPOSITO, semua simpanan anda dijamin oleh LPS (Lembaga Penjaminan Simpanan) dan SUKU BUNGA kami sangat bersaing. Ayo!!! tunggu apa lagi segera hubungi Customer Services Kami klik link WhatsApp Customer Care atau pada telp : (022) 589 3334.';
         
+        $settings = app(\App\Services\SettingService::class);
+        $whatsappUrl = $settings->get('company_social_whatsapp', config('bank.social.whatsapp'));
+        $phoneDisplay = $settings->get('company_phone', config('bank.contact.phone'));
+        $phoneTel = \App\Support\PhoneFormatter::format($phoneDisplay);
+
         $subtitle = str_replace(
-            ['WhatsApp Customer Care', '(022) 589 3334'], 
-            ['<a href="https://wa.me/628123456789" class="text-white font-bold underline hover:text-primary-200 transition">WhatsApp Customer Care</a>', '<a href="tel:0225893334" class="text-white font-bold underline hover:text-primary-200 transition">(022) 589 3334</a>'], 
+            ['WhatsApp Customer Care', '(022) 589 3334'],
+            [
+                '<a href="'.e($whatsappUrl).'" target="_blank" rel="noopener" class="text-white font-bold underline hover:text-primary-200 transition">WhatsApp Customer Care</a>',
+                '<a href="tel:'.e($phoneTel).'" class="text-white font-bold underline hover:text-primary-200 transition">'.e($phoneDisplay).'</a>',
+            ],
             $subtitleText
         );
         
@@ -34,13 +42,8 @@
             
                             <!-- Image Banner -->
                             <div class="relative overflow-hidden aspect-[4/3] bg-gray-100 flex justify-center items-center">
-                                @php
-                                    $imgSrc = $product->image_url;
-                                @endphp
-                                <img class="w-full h-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
-                                     alt="{{ $product->name }}"
-                                     loading="lazy"
-                                     src="{{ $imgSrc }}"/>
+                                <x-smart-image :path="$product->thumbnail_path ?: $product->image_path" :src="$product->thumbnail_url" alt="{{ $product->name }}" ratio="4/3"
+                                    img-class="transition-transform duration-700 ease-out-expo group-hover:scale-105" />
                                 <!-- Subtle Gradient Overlay on Hover -->
                                 <div class="absolute inset-0 bg-gradient-to-t from-primary-900/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                             </div>

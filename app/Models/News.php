@@ -26,6 +26,8 @@ class News extends Model
         'excerpt',
         'content',
         'image_path',
+        'original_image_path',
+        'thumbnail_path',
         'additional_images',
         'published_at',
         'is_active',
@@ -65,11 +67,13 @@ class News extends Model
         parent::boot();
 
         static::saving(function ($model) {
+            // Galeri (additional_images) menang kalau diisi, tapi kolom
+            // kosong TIDAK boleh nge-null-in image_path yang sudah ada
+            // (mis. diisi manual/lewat import) — cuma sinkronkan waktu
+            // galerinya beneran punya isi.
             if (is_array($model->additional_images) && count($model->additional_images) > 0) {
                 $images = array_values($model->additional_images);
                 $model->image_path = $images[0];
-            } else {
-                $model->image_path = null;
             }
         });
     }

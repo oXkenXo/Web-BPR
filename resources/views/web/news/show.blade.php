@@ -1,18 +1,22 @@
+@section('title', $news->seo_title)
+@section('meta_description', $news->seo_description)
+@section('meta_image', $news->image_url)
+
 <x-layout.app>
     @php
         $breadcrumb = [
-            ['label' => 'Informasi', 'url' => route('informasi.index')],
-            $news->category
-                ? ['label' => $news->category->name, 'url' => route('news.category', $news->category->slug)]
-                : ['label' => 'Berita', 'url' => route('news.index')],
-            $news->title,
+            ['label' => 'Berita', 'url' => route('news.index')],
         ];
+        if ($news->category) {
+            $breadcrumb[] = ['label' => $news->category->name, 'url' => route('news.index', ['kategori' => $news->category->slug])];
+        }
+        $breadcrumb[] = $news->title;
     @endphp
 
     <x-page-header :title="$news->title" :subtitle="$news->published_at?->translatedFormat('d F Y')" :breadcrumb="$breadcrumb" />
 
     <section class="py-14 bg-background-alt">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <a href="{{ route('news.index') }}" class="inline-block text-sm font-semibold text-secondary hover:text-primary transition-colors mb-8 border-b border-secondary/60 hover:border-primary pb-0.5">
                 Kembali ke Berita
             </a>
@@ -21,10 +25,10 @@
                 $images = [];
                 if (!empty($news->additional_images) && is_array($news->additional_images)) {
                     foreach ($news->additional_images as $additionalImage) {
-                        $images[] = Storage::disk('public')->url($additionalImage);
+                        $images[] = ['path' => $additionalImage, 'url' => \App\Support\ImageUrlResolver::resolve($additionalImage)];
                     }
                 } elseif ($news->image_path) {
-                    $images[] = $news->image_url;
+                    $images[] = ['path' => $news->image_path, 'url' => $news->image_url];
                 }
                 $shareUrl = urlencode(url()->current());
                 $shareText = urlencode($news->title);
@@ -32,16 +36,16 @@
 
             <div class="grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] gap-6 items-start mb-6">
                 <!-- Foto -->
-                <div class="relative rounded-lg overflow-hidden border border-outline-variant shadow-[0_20px_50px_rgba(0,0,0,0.06)] bg-gray-100">
+                <div id="detail-photo-box" class="relative rounded-lg overflow-hidden border border-outline-variant shadow-[0_20px_50px_rgba(0,0,0,0.06)] aspect-[4/3] bg-gray-100">
                     @if ($news->category)
                         <span class="absolute top-4 left-4 z-10 bg-primary text-white text-xs font-bold px-3.5 py-1.5 rounded">{{ $news->category->name }}</span>
                     @endif
                     @if(count($images) > 1)
-                        <div class="swiper news-swiper rounded-lg overflow-hidden relative">
+                        <div class="swiper news-swiper rounded-lg overflow-hidden relative h-full">
                             <div class="swiper-wrapper">
                                 @foreach($images as $img)
-                                    <div class="swiper-slide">
-                                        <img src="{{ $img }}" alt="{{ $news->title }}" class="w-full object-cover object-top aspect-[4/3]">
+                                    <div class="swiper-slide relative h-full overflow-hidden">
+                                        <x-smart-image :path="$img['path']" :src="$img['url']" alt="{{ $news->title }}" ratio="4/3" img-class="object-top" />
                                     </div>
                                 @endforeach
                             </div>
@@ -69,12 +73,12 @@
                             </script>
                         @endpush
                     @else
-                        <img src="{{ $news->image_url }}" alt="{{ $news->title }}" class="w-full aspect-[4/3] object-cover object-top">
+                        <x-smart-image :path="$news->image_path" :src="$news->image_url" alt="{{ $news->title }}" ratio="4/3" img-class="object-top" />
                     @endif
                 </div>
 
                 <!-- Informasi & Bagikan -->
-                <div class="flex flex-col gap-4">
+                <div id="detail-info-column" class="flex flex-col gap-6">
                     <div class="bg-white border border-outline-variant rounded-lg p-7">
                         <h2 class="text-lg font-bold text-gray-900 mb-4">Informasi Berita</h2>
                         <dl class="flex flex-col gap-3 m-0">
@@ -103,7 +107,7 @@
                         </dl>
                     </div>
 
-                    <div class="bg-white border border-outline-variant rounded-lg px-7 py-5">
+                    <div class="bg-white border border-outline-variant rounded-lg px-7 py-5 mt-auto">
                         <p class="text-[13px] font-bold text-gray-900 mb-3">Bagikan</p>
                         <div class="flex items-center gap-2.5">
                             <a href="https://www.facebook.com/sharer/sharer.php?u={{ $shareUrl }}" target="_blank" rel="noopener"
@@ -145,4 +149,37 @@
             </div>
         </div>
     </section>
+
+    @push('scripts')
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                var photo = document.getElementById('detail-photo-box');
+                var info = document.getElementById('detail-info-column');
+                if (!photo || !info) return;
+
+                function syncHeight() {
+                    // Reset first so we measure each side's natural height, not a stale forced one.
+                    photo.style.height = '';
+                    info.style.minHeight = '';
+
+                    // Below md, the grid stacks to 1 column — let both flow naturally.
+                    if (window.innerWidth < 768) return;
+
+                    // Whichever side is naturally taller (photo's aspect-ratio box, or the
+                    // info+bagikan cards) wins — the other side is grown to match, so the
+                    // bottom edges align without ever shrinking/squishing content. Capped so
+                    // a big mismatch (e.g. a very tall photo box) doesn't force a giant gap.
+                    var maxStretch = 140;
+                    var shorter = Math.min(photo.offsetHeight, info.offsetHeight);
+                    var taller = Math.max(photo.offsetHeight, info.offsetHeight);
+                    var target = Math.min(taller, shorter + maxStretch);
+                    photo.style.height = target + 'px';
+                    info.style.minHeight = target + 'px';
+                }
+
+                syncHeight();
+                window.addEventListener('resize', syncHeight);
+            });
+        </script>
+    @endpush
 </x-layout.app>

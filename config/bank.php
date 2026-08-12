@@ -35,6 +35,12 @@ return [
         'twitter' => env('BANK_SOCIAL_TWITTER'),
     ],
 
+    'notifications' => [
+        // Comma-separated list of staff/admin addresses that receive the
+        // PDF summary of every new e-form (buka rekening) submission.
+        'eform_email' => env('EFORM_NOTIFICATION_EMAIL', 'klyve.admin@gmail.com'),
+    ],
+
     'apps' => [
         'bds_pay_playstore_url' => env('BANK_BDS_PAY_PLAYSTORE_URL', 'https://play.google.com/store/apps/details?id=com.bm.sc.bdspay'),
         'bpr_kr_playstore_url' => env('BANK_BPR_KR_PLAYSTORE_URL', 'https://play.google.com/store/apps/details?id=com.app.bprkertaraharjamobile&pcampaignid=web_share'),
@@ -68,6 +74,12 @@ return [
             ],
         ],
         ['label' => 'Layanan', 'route' => 'layanan.index'],
-        ['label' => 'Informasi', 'route' => 'informasi.index'],
+        [
+            'label' => 'Informasi',
+            'children' => [
+                ['label' => 'Berita', 'route' => 'news.index'],
+                ['label' => 'Promo', 'route' => 'promotions.index'],
+            ],
+        ],
     ],
 ];

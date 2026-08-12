@@ -9,11 +9,18 @@ class PublicationReportSeeder extends Seeder
 {
     public function run(): void
     {
+        // Catatan: seeder ini SENGAJA tidak mengisi pdf_path. Sebelumnya
+        // seeder ini menaruh path palsu ('reports/q1-2024.pdf' dkk) yang
+        // filenya nggak pernah benar-benar ada — hasilnya link download di
+        // halaman /laporan-publikasi 404 buat setiap baris seed-an. PDF
+        // asli cuma bisa ada lewat upload manual di Filament
+        // (PublicationReportResource, folder reports/pdfs/), jadi pdf_path
+        // dibiarkan null di sini sampai memang di-upload.
         $reports = [
-            ['title' => 'Laporan Keuangan Q1 2024', 'year' => 2024, 'period' => 'Q1', 'pdf_path' => 'reports/q1-2024.pdf', 'published_at' => now()],
-            ['title' => 'Laporan Keuangan Q2 2024', 'year' => 2024, 'period' => 'Q2', 'pdf_path' => 'reports/q2-2024.pdf', 'published_at' => now()],
-            ['title' => 'Laporan Keuangan Tahunan 2023', 'year' => 2023, 'period' => 'Tahunan', 'pdf_path' => 'reports/tahunan-2023.pdf', 'published_at' => now()->subYear()],
-            ['title' => 'Laporan Keuangan Tahunan 2022', 'year' => 2022, 'period' => 'Tahunan', 'pdf_path' => 'reports/tahunan-2022.pdf', 'published_at' => now()->subYears(2)],
+            ['title' => 'Laporan Keuangan Q1 2024', 'year' => 2024, 'period' => 'Q1', 'published_at' => now()],
+            ['title' => 'Laporan Keuangan Q2 2024', 'year' => 2024, 'period' => 'Q2', 'published_at' => now()],
+            ['title' => 'Laporan Keuangan Tahunan 2023', 'year' => 2023, 'period' => 'Tahunan', 'published_at' => now()->subYear()],
+            ['title' => 'Laporan Keuangan Tahunan 2022', 'year' => 2022, 'period' => 'Tahunan', 'published_at' => now()->subYears(2)],
         ];
 
         foreach ($reports as $report) {

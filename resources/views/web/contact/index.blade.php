@@ -1,4 +1,7 @@
 <x-layout.app>
+    @php
+        $contactSettings = app(\App\Services\SettingService::class);
+    @endphp
     <x-page-header title="Hubungi Kami" subtitle="Ada pertanyaan? Kirim pesan Anda, kami akan segera merespons." />
 
     <section class="py-16">
@@ -55,15 +58,15 @@
             <div class="text-sm text-gray-600 space-y-4">
                 <div>
                     <p class="font-semibold text-gray-900 mb-1">Alamat</p>
-                    <p>{{ config('bank.contact.address') }}</p>
+                    <p>{{ $contactSettings->get('company_address', config('bank.contact.address')) }}</p>
                 </div>
                 <div>
                     <p class="font-semibold text-gray-900 mb-1">Telepon</p>
-                    <p>{{ config('bank.contact.phone') }}</p>
+                    <p>{{ $contactSettings->get('company_phone', config('bank.contact.phone')) }}</p>
                 </div>
                 <div>
                     <p class="font-semibold text-gray-900 mb-1">Email</p>
-                    <p>{{ config('bank.contact.email') }}</p>
+                    <p>{{ $contactSettings->get('company_email', config('bank.contact.email')) }}</p>
                 </div>
             </div>
         </div>

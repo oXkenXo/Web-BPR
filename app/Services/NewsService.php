@@ -10,35 +10,46 @@ use Illuminate\Support\Facades\Cache;
 
 class NewsService
 {
-    /**
-     * Upper bound of the cached pool. getLatest() slices this in memory so
-     * every caller shares one cache entry ("news.latest") instead of a
-     * separate key per $limit — that's what lets NewsObserver invalidate the
-     * cache with a single Cache::forget() call on save/delete.
-     */
-    private const LATEST_POOL_SIZE = 12;
-
-    public function getLatest(int $limit = 3)
-    {
-        return $this->latestPool()->take($limit);
-    }
-
-    public function getPaginated(int $perPage = 9): LengthAwarePaginator
+    public function getPaginated(int $perPage = 9, ?string $categorySlug = null, ?string $search = null, ?int $year = null): LengthAwarePaginator
     {
         return News::active()
-            ->with('author')
+            ->when($categorySlug, fn ($query) => $query->whereHas(
+                'category',
+                fn ($categoryQuery) => $categoryQuery->where('slug', $categorySlug)
+            ))
+            ->when($search, fn ($query) => $query->where(
+                fn ($searchQuery) => $searchQuery
+                    ->where('title', 'like', "%{$search}%")
+                    ->orWhere('excerpt', 'like', "%{$search}%")
+                    ->orWhere('content', 'like', "%{$search}%")
+            ))
+            ->when($year, fn ($query) => $query->whereYear('published_at', $year))
             ->latest('published_at')
-            ->paginate($perPage);
+            ->paginate($perPage)
+            ->withQueryString();
     }
 
-    private function latestPool()
+    /**
+     * Tahun-tahun yang punya berita terbit, buat dropdown filter "Tahun" di
+     * halaman index. Di-cache karena cuma berubah kalau ada berita baru dari
+     * tahun yang belum pernah ada — di-invalidate bareng 'news.latest' lewat
+     * NewsObserver.
+     */
+    public function getAvailableYears(): \Illuminate\Support\Collection
     {
-        return Cache::remember('news.latest', 3600, function () {
+        return Cache::remember('news.available_years', 3600, function () {
+            // EXTRACT(YEAR FROM ...) works on both MySQL and Postgres; the
+            // ::int cast doesn't (Postgres-only), so the int cast happens in
+            // PHP instead — DB drivers don't agree on what type this comes
+            // back as.
             return News::active()
-                ->with('author')
-                ->latest('published_at')
-                ->take(self::LATEST_POOL_SIZE)
-                ->get();
+                ->whereNotNull('published_at')
+                ->selectRaw('EXTRACT(YEAR FROM published_at) as year')
+                ->distinct()
+                ->pluck('year')
+                ->map(fn ($year) => (int) $year)
+                ->sortDesc()
+                ->values();
         });
     }
 
@@ -46,7 +57,7 @@ class NewsService
     {
         return Cache::remember('news.featured_home', 3600, function () use ($limit) {
             return News::active()
-                ->whereRaw('show_on_home IS TRUE')
+                ->where('show_on_home', true)
                 ->with('author')
                 ->latest('published_at')
                 ->take($limit)
@@ -59,7 +70,7 @@ class NewsService
         return Cache::remember('news.hero_info', 3600, function () {
             // We look for 'show_on_home' = true and ideally from 'Informasi Publik' category.
             // For flexibility, if 'Informasi Publik' doesn't exist, we fallback to just show_on_home = true.
-            $query = News::active()->whereRaw('show_on_home IS TRUE');
+            $query = News::active()->where('show_on_home', true);
             
             $infoPublik = $query->clone()->whereHas('category', function ($q) {
                 $q->where('name', 'Informasi Publik');

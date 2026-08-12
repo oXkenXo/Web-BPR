@@ -59,15 +59,11 @@ class Service extends Model
             }
         });
 
-        static::created(function ($model) {
-            $model->banner()->create([
-                'title' => 'Banner ' . $model->title,
-                'subtitle' => 'Layanan ' . $model->title,
-                'position' => 'header_layanan_' . $model->slug,
-                'is_active' => true,
-                'image_path' => '', // Empty for now, will be uploaded in CMS
-            ]);
-        });
+        // Note: a Service used to auto-create a Banner here on creation, with
+        // a dynamically-templated position ('header_layanan_'.$slug) that
+        // never matched any BannerPosition enum case and was never queried
+        // by anything — it only produced orphaned rows. Removed. Attach a
+        // real header banner manually via the Banner resource if needed.
     }
 
     public function banner()

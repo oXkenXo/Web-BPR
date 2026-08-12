@@ -8,17 +8,13 @@
         $activeMenu = 'simulasi';
     } elseif (request()->routeIs('layanan.*')) {
         $activeMenu = 'layanan';
-    } elseif (request()->routeIs('informasi.*') || request()->routeIs('promotions.*') || request()->routeIs('news.*') || request()->is('informasi*')) {
+    } elseif (request()->routeIs('news.*') || request()->routeIs('promotions.*') || request()->routeIs('informasi.*') || request()->is('informasi*')) {
         $activeMenu = 'informasi';
     } elseif (request()->routeIs('home')) {
         $activeMenu = 'home';
     } else {
         $activeMenu = '';
     }
-
-    $navCategories = \Illuminate\Support\Facades\Cache::rememberForever('categories.all', function () {
-        return \App\Models\Category::orderBy('name')->get();
-    });
 @endphp
 
 <header class="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-xl shadow-[0_1px_0_#e1e8e7,0_8px_24px_-4px_rgba(0,0,0,0.05)]" id="main-header"
@@ -112,16 +108,15 @@
                     </a>
                 </li>
 
-                <!-- Informasi -->
+                <!-- Informasi (Dropdown) -->
                 <li class="relative" @mouseenter="hovered = 'informasi'" @mouseleave="hovered = null">
-                    <a href="{{ route('informasi.index') }}"
-                       class="flex items-center justify-center gap-1.5 rounded px-5 py-2.5 text-sm font-semibold transition-all duration-200"
-                       :class="(activeMenu === 'informasi' && !hovered) || hovered === 'informasi' ? 'text-primary bg-primary/[0.08]' : 'text-gray-700 hover:text-primary hover:bg-[#f4f7f6]'">
+                    <button class="flex items-center justify-center gap-1.5 rounded px-5 py-2.5 text-sm font-semibold transition-all duration-200"
+                            :class="(activeMenu === 'informasi' && !hovered) || hovered === 'informasi' ? 'text-primary bg-primary/[0.08]' : 'text-gray-700 hover:text-primary hover:bg-[#f4f7f6]'">
                         Informasi
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 transition-transform duration-300" :class="{ 'rotate-180': hovered === 'informasi' }" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                         </svg>
-                    </a>
+                    </button>
 
                     <!-- Dropdown Menu -->
                     <div x-show="hovered === 'informasi'"
@@ -133,9 +128,7 @@
                          x-transition:leave-start="opacity-100 translate-y-0 scale-100"
                          x-transition:leave-end="opacity-0 translate-y-2 scale-95"
                          class="absolute left-0 top-full mt-3 w-64 rounded-lg bg-white border border-outline-variant shadow-xl p-2 flex flex-col gap-0.5 z-50">
-                        @foreach($navCategories as $cat)
-                            <a href="{{ route('news.category', $cat->slug) }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded transition-colors {{ request()->is('informasi/kategori/' . $cat->slug) ? 'bg-primary/[0.08] text-primary font-bold' : '' }}">{{ $cat->name }}</a>
-                        @endforeach
+                        <a href="{{ route('news.index') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded transition-colors {{ request()->routeIs('news.*') ? 'bg-primary/[0.08] text-primary font-bold' : '' }}">Berita</a>
                         <a href="{{ route('promotions.index') }}" class="w-full p-3 text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary rounded transition-colors {{ request()->routeIs('promotions.*') ? 'bg-primary/[0.08] text-primary font-bold' : '' }}">Promo</a>
                     </div>
                 </li>
@@ -169,9 +162,7 @@
             <a href="{{ url('/#layanan') }}" class="px-4 py-2.5 text-sm font-medium rounded transition-colors mt-2 {{ request()->routeIs('layanan.*') && !request()->routeIs('layanan.simulasi-pinjaman') ? 'bg-primary/[0.08] text-primary font-bold' : 'text-gray-700 hover:text-primary hover:bg-gray-50' }}">Layanan</a>
             <a href="{{ route('layanan.simulasi-pinjaman') }}" class="px-4 py-2.5 text-sm font-medium rounded transition-colors mt-2 {{ request()->routeIs('layanan.simulasi-pinjaman') ? 'bg-primary/[0.08] text-primary font-bold' : 'text-gray-700 hover:text-primary hover:bg-gray-50' }}">Simulasi Pinjaman</a>
             <span class="px-4 pt-3 pb-1 text-xs font-bold text-gray-400">Informasi</span>
-            @foreach($navCategories as $cat)
-                <a href="{{ route('news.category', $cat->slug) }}" class="px-4 py-2.5 text-sm font-medium rounded transition-colors {{ request()->is('informasi/kategori/' . $cat->slug) ? 'bg-primary/[0.08] text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">{{ $cat->name }}</a>
-            @endforeach
+            <a href="{{ route('news.index') }}" class="px-4 py-2.5 text-sm font-medium rounded transition-colors {{ request()->routeIs('news.*') ? 'bg-primary/[0.08] text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Berita</a>
             <a href="{{ route('promotions.index') }}" class="px-4 py-2.5 text-sm font-medium rounded transition-colors {{ request()->routeIs('promotions.*') ? 'bg-primary/[0.08] text-primary font-bold' : 'text-gray-600 hover:text-primary hover:bg-gray-50' }}">Promo</a>
             <a href="{{ route('eform.create') }}" class="mt-3 bg-primary text-white px-6 md:px-7 py-3 rounded font-sans text-sm font-bold shadow-md hover:bg-on-secondary-container transition-all duration-300 text-center">Buka Rekening</a>
         </nav>

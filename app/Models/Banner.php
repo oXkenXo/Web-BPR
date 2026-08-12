@@ -20,6 +20,7 @@ class Banner extends Model
         'title',
         'subtitle',
         'image_path',
+        'original_image_path',
         'link_url',
         'position',
         'sort_order',

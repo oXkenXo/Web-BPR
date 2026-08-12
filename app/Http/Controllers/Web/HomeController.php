@@ -11,7 +11,6 @@ use App\Services\BoardMemberService;
 use App\Services\CompanyProfileService;
 use App\Services\LayananService;
 use App\Services\NewsService;
-use App\Services\ProductService;
 use App\Services\PromotionService;
 use App\Services\TrustBadgeService;
 
@@ -20,7 +19,6 @@ class HomeController extends Controller
     public function __construct(
         private readonly BannerService $bannerService,
         private readonly NewsService $newsService,
-        private readonly ProductService $productService,
         private readonly PromotionService $promotionService,
         private readonly CompanyProfileService $companyProfileService,
         private readonly LayananService $layananService,
@@ -31,10 +29,6 @@ class HomeController extends Controller
     public function index()
     {
         $banners = $this->bannerService->getHeroBanners();
-        $latestNews = $this->newsService->getFeaturedForHome(3);
-        $featuredProducts = $this->productService->getLoans()
-            ->merge($this->productService->getSavings())
-            ->take(3);
         $promotions = $this->promotionService->getActivePromotions()->take(4);
         $companyProfile = $this->companyProfileService->getActive();
         $services = $this->layananService->getActive();
@@ -49,8 +43,6 @@ class HomeController extends Controller
         return view('web.home.index', compact(
             'banners',
             'heroInfo',
-            'latestNews',
-            'featuredProducts',
             'promotions',
             'companyProfile',
             'services',
@@ -79,8 +71,9 @@ class HomeController extends Controller
         if ($source instanceof News) {
             return (object) [
                 'title' => $source->title,
-                'description' => FormatHelper::excerpt($source->excerpt ?: $source->content, 150),
+                'description' => FormatHelper::excerpt($source->excerpt ?: $source->content, 400),
                 'image_url' => $source->image_url,
+                'image_path' => $source->image_path,
                 'features' => [],
                 'button_1_label' => 'Baca Selengkapnya',
                 'button_1_url' => route('news.show', $source->slug),
@@ -91,8 +84,9 @@ class HomeController extends Controller
 
         return (object) [
             'title' => $source->title,
-            'description' => FormatHelper::excerpt($source->description, 150),
+            'description' => FormatHelper::excerpt($source->description, 400),
             'image_url' => $source->image_url,
+            'image_path' => $source->image_path,
             'features' => $source->features ?? [],
             'button_1_label' => $source->button_1_label,
             'button_1_url' => $source->button_1_url,

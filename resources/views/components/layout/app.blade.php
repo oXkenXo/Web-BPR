@@ -6,7 +6,25 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#004d4d">
 
-    <title>{{ config('app.name', 'BPR Kerta Raharja') }}</title>
+    @php
+        $seoTitle = trim($__env->yieldContent('title')) ?: config('seo.default_title');
+        $seoDescription = trim($__env->yieldContent('meta_description')) ?: config('seo.default_description');
+        $seoImageRaw = trim($__env->yieldContent('meta_image')) ?: config('seo.default_image');
+        $seoImage = str_starts_with($seoImageRaw, 'http') ? $seoImageRaw : asset(ltrim($seoImageRaw, '/'));
+    @endphp
+
+    <title>{{ $seoTitle }}</title>
+    <meta name="description" content="{{ $seoDescription }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ config('seo.site_name') }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDescription }}">
+    <meta property="og:image" content="{{ $seoImage }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ $seoDescription }}">
+    <meta name="twitter:image" content="{{ $seoImage }}">
     <link rel="icon" type="image/png" href="{{ asset('images/KertaRaharja-cropped.png') }}">
 
     <!-- Preconnect to Google Fonts for faster load -->

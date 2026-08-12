@@ -45,7 +45,12 @@ return [
             'port' => env('MAIL_PORT', 2525),
             'username' => env('MAIL_USERNAME'),
             'password' => env('MAIL_PASSWORD'),
-            'timeout' => null,
+            // Bounded on purpose (was null/unlimited): a slow or unreachable
+            // SMTP host would otherwise hang the request until PHP's own
+            // max_execution_time kills it as an uncatchable fatal error —
+            // this way a connection problem surfaces as a normal, catchable
+            // TransportException within a few seconds instead.
+            'timeout' => (int) env('MAIL_TIMEOUT', 10),
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
         ],
 

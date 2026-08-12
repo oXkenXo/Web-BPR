@@ -1,4 +1,4 @@
-@props(['name', 'label', 'options', 'placeholder' => null])
+@props(['name', 'label', 'options', 'placeholder' => null, 'dispatches' => null, 'requiredToggleGroup' => null])
 
 <div id="{{ $name }}_picker" class="relative" x-data="{
         open: false,
@@ -11,10 +11,14 @@
         select(opt) {
             this.value = opt.value;
             this.open = false;
+            @if ($dispatches) $dispatch('{{ $dispatches }}', { value: opt.value }); @endif
         },
-    }">
-    <label class="block text-sm font-semibold text-gray-700 mb-2">{{ $label }} <span class="text-red-500">*</span></label>
-    <input type="hidden" name="{{ $name }}" :value="value" required data-highlight="{{ $name }}_picker">
+    }"
+    @if ($dispatches) x-init="value && $dispatch('{{ $dispatches }}', { value: value })" @endif>
+    <label class="block text-sm font-semibold text-gray-700 mb-2">{{ $label }} <span class="text-red-500 {{ $requiredToggleGroup ? 'job-required-marker' : '' }}">*</span></label>
+    <input type="hidden" name="{{ $name }}" :value="value" required
+           @if ($requiredToggleGroup) data-required-toggle="{{ $requiredToggleGroup }}" @endif
+           data-highlight="{{ $name }}_picker">
     <button type="button" @click="open = !open" @click.outside="open = false"
             class="w-full flex items-center justify-between rounded-xl border border-gray-300 bg-gray-50 py-3 px-4 text-sm text-left focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
         <span x-text="label || '{{ $placeholder ?? '-- Pilih '.$label.' --' }}'" :class="value ? 'text-gray-900' : 'text-gray-400'"></span>

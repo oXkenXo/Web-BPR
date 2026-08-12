@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Spatie\Permission\Models\Role;
 
 class RegisteredUserController extends Controller
 {
@@ -42,12 +43,16 @@ class RegisteredUserController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        $user->assignRole('nasabah');
+        // assignRole('nasabah') would throw RoleDoesNotExist if the row isn't
+        // seeded yet (e.g. a fresh DB migrated without RoleAndAdminSeeder
+        // having run) — firstOrCreate keeps this endpoint from 500ing on a
+        // missing, non-secret taxonomy row instead of failing registration.
+        $user->assignRole(Role::firstOrCreate(['name' => 'nasabah', 'guard_name' => 'web']));
 
         event(new Registered($user));
 
         Auth::login($user);
 
-        return redirect(route('dashboard', absolute: false));
+        return redirect(route('home', absolute: false));
     }
 }

@@ -28,6 +28,7 @@ class RegulatoryBadgeResource extends Resource
                     ->label('Logo')
                     ->helperText('Rekomendasi ukuran: 200 x 80 px (atau proporsional), format PNG transparan.')
                     ->image()
+                    ->maxSize(5120)
                     ->disk('public')
                     ->directory('regulatory-badges')
                     ->required(),

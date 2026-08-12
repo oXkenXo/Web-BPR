@@ -17,7 +17,7 @@ class EFormResource extends Resource
 {
     public static function canViewAny(): bool
     {
-        return auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_EForm');
+        return auth()->check() && (auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_EForm'));
     }
 
     protected static ?string $model = EForm::class;
@@ -49,6 +49,33 @@ class EFormResource extends Resource
                             })
                             ->formatStateUsing(fn ($state) => $state?->label()),
                         \Filament\Infolists\Components\TextEntry::make('branch.name')->label('Kantor Cabang Pilihan'),
+                    ])->columns(2),
+
+                \Filament\Infolists\Components\Section::make('Hasil Keputusan & Notifikasi')
+                    ->description('Status keputusan dan status pengiriman email notifikasi.')
+                    ->schema([
+                        \Filament\Infolists\Components\TextEntry::make('rejection_reason')
+                            ->label('Alasan Ditolak')
+                            ->placeholder('—')
+                            ->visible(fn (\App\Models\EForm $record) => $record->status === \App\Enums\EFormStatus::REJECTED),
+                        \Filament\Infolists\Components\TextEntry::make('staff_notified_at')
+                            ->label('Notifikasi Staf (PDF)')
+                            ->dateTime('d M Y H:i')
+                            ->placeholder('Belum terkirim'),
+                        \Filament\Infolists\Components\TextEntry::make('staff_notification_error')
+                            ->label('Kegagalan Notifikasi Staf')
+                            ->placeholder('Tidak ada')
+                            ->color('danger')
+                            ->visible(fn (\App\Models\EForm $record) => (bool) $record->staff_notification_error),
+                        \Filament\Infolists\Components\TextEntry::make('customer_notified_at')
+                            ->label('Notifikasi Hasil ke Nasabah')
+                            ->dateTime('d M Y H:i')
+                            ->placeholder('Belum terkirim'),
+                        \Filament\Infolists\Components\TextEntry::make('customer_notification_error')
+                            ->label('Kegagalan Notifikasi Nasabah')
+                            ->placeholder('Tidak ada')
+                            ->color('danger')
+                            ->visible(fn (\App\Models\EForm $record) => (bool) $record->customer_notification_error),
                     ])->columns(2),
 
                 \Filament\Infolists\Components\Section::make('Identitas Pribadi')
@@ -108,7 +135,7 @@ class EFormResource extends Resource
                             ->state(function (\App\Models\EForm $record) {
                                 $media = $record->media()->where('type', 'ktp')->first();
                                 if (!$media) return '-';
-                                $url = \Illuminate\Support\Facades\Storage::disk('public')->url($media->file_path);
+                                $url = route('admin.eform-media.show', $media);
                                 return new \Illuminate\Support\HtmlString('
                                     <a href="'.$url.'" target="_blank" class="block">
                                         <img src="'.$url.'" class="h-32 object-cover rounded hover:opacity-80 transition border border-gray-200" title="Klik untuk memperbesar"/>
@@ -121,7 +148,7 @@ class EFormResource extends Resource
                             ->state(function (\App\Models\EForm $record) {
                                 $media = $record->media()->where('type', 'selfie')->first();
                                 if (!$media) return '-';
-                                $url = \Illuminate\Support\Facades\Storage::disk('public')->url($media->file_path);
+                                $url = route('admin.eform-media.show', $media);
                                 return new \Illuminate\Support\HtmlString('
                                     <a href="'.$url.'" target="_blank" class="block">
                                         <img src="'.$url.'" class="h-32 object-cover rounded hover:opacity-80 transition border border-gray-200" title="Klik untuk memperbesar"/>
@@ -134,10 +161,23 @@ class EFormResource extends Resource
                             ->state(function (\App\Models\EForm $record) {
                                 $media = $record->media()->where('type', 'supporting_document')->first();
                                 if (!$media) return '-';
-                                $url = \Illuminate\Support\Facades\Storage::disk('public')->url($media->file_path);
+                                $url = route('admin.eform-media.show', $media);
+
+                                // Unlike KTP/selfie (always images), this field also
+                                // accepts PDFs — rendering those in an <img> tag just
+                                // shows a broken-image icon, so link to it instead.
+                                if (str_starts_with((string) $media->mime_type, 'image/')) {
+                                    return new \Illuminate\Support\HtmlString('
+                                        <a href="'.$url.'" target="_blank" class="block">
+                                            <img src="'.$url.'" class="h-32 object-cover rounded hover:opacity-80 transition border border-gray-200" title="Klik untuk memperbesar"/>
+                                        </a>
+                                    ');
+                                }
+
                                 return new \Illuminate\Support\HtmlString('
-                                    <a href="'.$url.'" target="_blank" class="block">
-                                        <img src="'.$url.'" class="h-32 object-cover rounded hover:opacity-80 transition border border-gray-200" title="Klik untuk memperbesar"/>
+                                    <a href="'.$url.'" target="_blank" class="inline-flex items-center gap-2 text-primary-600 hover:underline">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" /></svg>
+                                        '.e($media->original_name ?: 'Lihat Dokumen').'
                                     </a>
                                 ');
                             }),
@@ -168,6 +208,39 @@ class EFormResource extends Resource
                 Tables\Columns\TextColumn::make('phone')
                     ->label('No. HP')
                     ->searchable(),
+                Tables\Columns\TextColumn::make('staff_notification_error')
+                    ->label('Notif Staf')
+                    ->badge()
+                    ->state(fn (\App\Models\EForm $record) => match (true) {
+                        (bool) $record->staff_notification_error => 'Gagal',
+                        (bool) $record->staff_notified_at => 'OK',
+                        default => 'Mengirim...',
+                    })
+                    ->color(fn (\App\Models\EForm $record) => match (true) {
+                        (bool) $record->staff_notification_error => 'danger',
+                        (bool) $record->staff_notified_at => 'success',
+                        default => 'gray',
+                    })
+                    ->tooltip(fn (\App\Models\EForm $record) => $record->staff_notification_error)
+                    ->toggleable(),
+                Tables\Columns\TextColumn::make('customer_notification_error')
+                    ->label('Notif Nasabah')
+                    ->badge()
+                    ->state(fn (\App\Models\EForm $record) => match (true) {
+                        ! $record->email => 'Tanpa email',
+                        $record->status === \App\Enums\EFormStatus::PENDING => 'Belum',
+                        (bool) $record->customer_notification_error => 'Gagal',
+                        (bool) $record->customer_notified_at => 'OK',
+                        default => 'Gagal',
+                    })
+                    ->color(fn (\App\Models\EForm $record) => match (true) {
+                        ! $record->email => 'gray',
+                        $record->status === \App\Enums\EFormStatus::PENDING => 'gray',
+                        (bool) $record->customer_notified_at => 'success',
+                        default => 'danger',
+                    })
+                    ->tooltip(fn (\App\Models\EForm $record) => $record->customer_notification_error)
+                    ->toggleable(),
             ])
             ->filters([
                 //
@@ -181,17 +254,34 @@ class EFormResource extends Resource
                             ->icon('heroicon-o-check-circle')
                             ->requiresConfirmation()
                             ->modalHeading('Terima Pengajuan')
-                            ->modalDescription('Apakah Anda yakin ingin menerima pengajuan ini? Status akan diubah menjadi Disetujui.')
-                            ->action(fn (\App\Models\EForm $record) => $record->update(['status' => \App\Enums\EFormStatus::APPROVED]))
+                            ->modalDescription('Apakah Anda yakin ingin menerima pengajuan ini? Status akan diubah menjadi Disetujui dan email hasil dikirim ke nasabah.')
+                            ->action(function (\App\Models\EForm $record) {
+                                $record->update(['status' => \App\Enums\EFormStatus::APPROVED]);
+                                $record->refresh();
+                                self::notifyDecisionResult($record);
+                            })
                             ->visible(fn (\App\Models\EForm $record) => $record->status === \App\Enums\EFormStatus::PENDING),
                         Tables\Actions\Action::make('reject_modal')
                             ->label('Tolak')
                             ->color('danger')
                             ->icon('heroicon-o-x-circle')
-                            ->requiresConfirmation()
                             ->modalHeading('Tolak Pengajuan')
-                            ->modalDescription('Apakah Anda yakin ingin menolak pengajuan ini? Status akan diubah menjadi Ditolak.')
-                            ->action(fn (\App\Models\EForm $record) => $record->update(['status' => \App\Enums\EFormStatus::REJECTED]))
+                            ->modalDescription('Isi alasan penolakan — wajib diisi dan akan dikirim ke email nasabah.')
+                            ->form([
+                                Forms\Components\Textarea::make('rejection_reason')
+                                    ->label('Alasan Ditolak')
+                                    ->required()
+                                    ->rows(3)
+                                    ->placeholder('Wajib diisi. Alasan ini akan dikirim ke email nasabah.'),
+                            ])
+                            ->action(function (\App\Models\EForm $record, array $data) {
+                                $record->update([
+                                    'status' => \App\Enums\EFormStatus::REJECTED,
+                                    'rejection_reason' => $data['rejection_reason'],
+                                ]);
+                                $record->refresh();
+                                self::notifyDecisionResult($record);
+                            })
                             ->visible(fn (\App\Models\EForm $record) => $record->status === \App\Enums\EFormStatus::PENDING),
                     ]),
                 Tables\Actions\Action::make('approve')
@@ -200,17 +290,34 @@ class EFormResource extends Resource
                     ->icon('heroicon-o-check-circle')
                     ->requiresConfirmation()
                     ->modalHeading('Terima Pengajuan')
-                    ->modalDescription('Apakah Anda yakin ingin menerima pengajuan ini? Status akan diubah menjadi Disetujui.')
-                    ->action(fn (\App\Models\EForm $record) => $record->update(['status' => \App\Enums\EFormStatus::APPROVED]))
+                    ->modalDescription('Apakah Anda yakin ingin menerima pengajuan ini? Status akan diubah menjadi Disetujui dan email hasil dikirim ke nasabah.')
+                    ->action(function (\App\Models\EForm $record) {
+                        $record->update(['status' => \App\Enums\EFormStatus::APPROVED]);
+                        $record->refresh();
+                        self::notifyDecisionResult($record);
+                    })
                     ->visible(fn (\App\Models\EForm $record) => $record->status === \App\Enums\EFormStatus::PENDING),
                 Tables\Actions\Action::make('reject')
                     ->label('Tolak')
                     ->color('danger')
                     ->icon('heroicon-o-x-circle')
-                    ->requiresConfirmation()
                     ->modalHeading('Tolak Pengajuan')
-                    ->modalDescription('Apakah Anda yakin ingin menolak pengajuan ini? Status akan diubah menjadi Ditolak.')
-                    ->action(fn (\App\Models\EForm $record) => $record->update(['status' => \App\Enums\EFormStatus::REJECTED]))
+                    ->modalDescription('Isi alasan penolakan — wajib diisi dan akan dikirim ke email nasabah.')
+                    ->form([
+                        Forms\Components\Textarea::make('rejection_reason')
+                            ->label('Alasan Ditolak')
+                            ->required()
+                            ->rows(3)
+                            ->placeholder('Wajib diisi. Alasan ini akan dikirim ke email nasabah.'),
+                    ])
+                    ->action(function (\App\Models\EForm $record, array $data) {
+                        $record->update([
+                            'status' => \App\Enums\EFormStatus::REJECTED,
+                            'rejection_reason' => $data['rejection_reason'],
+                        ]);
+                        $record->refresh();
+                        self::notifyDecisionResult($record);
+                    })
                     ->visible(fn (\App\Models\EForm $record) => $record->status === \App\Enums\EFormStatus::PENDING),
             ])
             ->bulkActions([
@@ -225,6 +332,38 @@ class EFormResource extends Resource
         return [
             //
         ];
+    }
+
+    /**
+     * Surfaces the email-send outcome to the admin right after they decide an
+     * application: if EFormObserver failed to email the customer, show exactly
+     * why instead of the failure being silent.
+     */
+    public static function notifyDecisionResult(\App\Models\EForm $record): void
+    {
+        if (! $record->email) {
+            \Filament\Notifications\Notification::make()
+                ->title('Status diperbarui — nasabah tidak mencantumkan email')
+                ->warning()
+                ->send();
+
+            return;
+        }
+
+        if ($record->customer_notification_error) {
+            \Filament\Notifications\Notification::make()
+                ->title('Status diperbarui, tetapi email hasil GAGAL terkirim ke nasabah')
+                ->body($record->customer_notification_error)
+                ->danger()
+                ->send();
+
+            return;
+        }
+
+        \Filament\Notifications\Notification::make()
+            ->title('Status diperbarui dan email hasil terkirim ke nasabah')
+            ->success()
+            ->send();
     }
 
     public static function getPages(): array

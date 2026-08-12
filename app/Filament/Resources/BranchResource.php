@@ -17,7 +17,7 @@ class BranchResource extends Resource
 {
     public static function canViewAny(): bool
     {
-        return auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_Branch');
+        return auth()->check() && (auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_Branch'));
     }
 
     protected static ?string $model = Branch::class;
@@ -53,6 +53,7 @@ class BranchResource extends Resource
                 Forms\Components\FileUpload::make('image_url')->helperText('Rekomendasi ukuran: 800x600px (Lanskap).')
                     ->label('Foto Cabang')
                     ->image()
+                    ->maxSize(5120)
                     ->directory('branches')
                     ->columnSpanFull(),
             ]);

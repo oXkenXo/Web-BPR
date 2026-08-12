@@ -5,19 +5,22 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\BannerResource\Pages;
 use App\Filament\Resources\BannerResource\RelationManagers;
 use App\Models\Banner;
+use App\Support\WebpImageEncoder;
 use Filament\Forms;
+use Filament\Forms\Components\BaseFileUpload;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class BannerResource extends Resource
 {
     public static function canViewAny(): bool
     {
-        return auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_Banner');
+        return auth()->check() && (auth()->user()->hasRole('admin') || auth()->user()->hasPermissionTo('access_Banner'));
     }
 
     protected static ?string $model = Banner::class;
@@ -64,11 +67,36 @@ class BannerResource extends Resource
                 Forms\Components\Section::make('Media & Status')
                     ->description('Unggah gambar dan atur status visibilitas.')
                     ->schema([
-                        Forms\Components\FileUpload::make('image_path')->helperText('Rekomendasi: 1920x600px (Lanskap Lebar) untuk Header, atau disesuaikan.')
+                        Forms\Components\FileUpload::make('image_path')
                             ->label('Gambar Banner')
                             ->image()
+                            ->maxSize(5120)
                             ->directory('banners')
+                            ->id('banner-image-upload')
+                            ->extraAttributes(['class' => 'relative'])
+                            ->saveUploadedFileUsing(function (BaseFileUpload $component, TemporaryUploadedFile $file): ?string {
+                                $filename = pathinfo($component->getUploadedFileNameForStorage($file), PATHINFO_FILENAME).'.webp';
+                                $path = trim($component->getDirectory().'/'.$filename, '/');
+                                $component->getDisk()->put($path, WebpImageEncoder::encodeFromPath($file->getRealPath()));
+
+                                return $path;
+                            })
+                            ->afterStateUpdated(function ($state, Forms\Set $set) {
+                                // See PromotionResource's identical guard for why this
+                                // only accepts an already-resolved string path.
+                                if (is_string($state)) {
+                                    $set('original_image_path', $state);
+                                }
+                            })
+                            ->helperText('Rekomendasi: 1920x600px (Lanskap Lebar, rasio 16:5). Upload dulu lalu simpan, baru gunakan ikon pensil di pojok foto untuk memotong ulang.')
                             ->columnSpanFull(),
+                        Forms\Components\Hidden::make('original_image_path'),
+                        Forms\Components\ViewField::make('recrop_action')
+                            ->view('filament.forms.recrop-button', ['aspectRatio' => 16 / 5, 'aspectRatioLabel' => '16:5', 'targetId' => 'banner-image-upload'])
+                            ->label(false)
+                            ->extraFieldWrapperAttributes(['class' => 'hidden'])
+                            ->visible(fn (?Banner $record) => filled($record?->original_image_path))
+                            ->dehydrated(false),
                         Forms\Components\Toggle::make('is_active')->default(true)
                             ->label('Aktifkan Banner?')
                             ->required()

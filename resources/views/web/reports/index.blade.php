@@ -8,7 +8,7 @@
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             @if($bgImage)
-                <img src="{{ $bgImage }}" alt="Laporan Publikasi" class="w-full h-full object-cover opacity-35" loading="lazy">
+                <img src="{{ $bgImage }}" alt="Laporan Keuangan" class="w-full h-full object-cover opacity-35" loading="lazy">
             @endif
             <div class="absolute inset-0 bg-primary-950/80 mix-blend-multiply"></div>
             <div class="absolute inset-0 bg-gradient-to-r from-primary-950/95 via-primary-900/70 to-primary-950/40"></div>
@@ -19,7 +19,7 @@
 
         <div class="max-w-[1200px] mx-auto relative z-10">
             <div class="max-w-2xl">
-                <h1 class="font-sans text-4xl md:text-5xl font-extrabold text-white leading-[1.1] mb-5">Laporan Publikasi</h1>
+                <h1 class="font-sans text-4xl md:text-5xl font-extrabold text-white leading-[1.1] mb-5">Laporan Keuangan</h1>
                 <p class="text-white/75 leading-relaxed max-w-xl">
                     Laporan keuangan resmi PT. BPR Kerta Raharja (Perseroda), diaudit dan dipublikasikan sesuai ketentuan OJK.
                 </p>
@@ -33,7 +33,7 @@
             @if ($reportsByYear->isEmpty())
                 <div class="flex flex-col items-center justify-center py-20 bg-white rounded-lg border border-gray-100">
                     <svg class="w-14 h-14 text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
-                    <p class="text-center text-gray-500 font-medium">Belum ada laporan publikasi tersedia.</p>
+                    <p class="text-center text-gray-500 font-medium">Belum ada laporan keuangan tersedia.</p>
                 </div>
             @else
                 <div
@@ -66,7 +66,7 @@
                     <!-- Headline -->
                     <div class="mb-10 md:mb-12 max-w-[640px]">
                         <h2 class="font-sans text-3xl md:text-[40px] font-extrabold tracking-tight text-primary-900 leading-[1.1]">
-                            Semua Laporan Publikasi
+                            Semua Laporan Keuangan
                         </h2>
                         <p class="mt-3 text-gray-600 text-sm md:text-base leading-relaxed">
                             Cari dan unduh laporan keuangan triwulanan kami berdasarkan tahun atau kata kunci.
@@ -90,7 +90,7 @@
                                 type="button"
                                 @click="year = 'all'"
                                 :class="year === 'all' ? 'bg-primary text-white border-primary' : 'bg-white text-gray-600 border-gray-200 hover:border-primary-300 hover:bg-primary-50'"
-                                class="px-4 py-2 rounded-full text-xs font-bold border transition-colors"
+                                class="px-4 py-2 rounded-md text-xs font-bold border transition-colors"
                             >
                                 Semua Tahun
                             </button>
@@ -99,7 +99,7 @@
                                     type="button"
                                     @click="year = '{{ $y }}'"
                                     :class="year === '{{ $y }}' ? 'bg-primary text-white border-primary' : 'bg-white text-gray-600 border-gray-200 hover:border-primary-300 hover:bg-primary-50'"
-                                    class="px-4 py-2 rounded-full text-xs font-bold border transition-colors"
+                                    class="px-4 py-2 rounded-md text-xs font-bold border transition-colors"
                                 >
                                     {{ $y }}
                                 </button>
@@ -142,7 +142,7 @@
                                                     </div>
                                                 </td>
                                                 <td class="px-6 py-4">
-                                                    <span class="inline-flex items-center rounded-full bg-gray-100 border border-gray-200 text-gray-600 text-xs font-bold px-2.5 py-1">
+                                                    <span class="inline-flex items-center rounded-md bg-gray-100 border border-gray-200 text-gray-600 text-xs font-bold px-2.5 py-1">
                                                         {{ $year }}
                                                     </span>
                                                 </td>

@@ -22,25 +22,8 @@
 
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-            @if (session('success'))
-                <div class="mb-8 p-4 bg-green-50 border border-green-200 text-green-800 rounded-xl flex items-center gap-3">
-                    <x-heroicon-s-check-circle class="w-6 h-6 text-green-500" />
-                    <span>{{ session('success') }}</span>
-                </div>
-            @endif
-
             @if ($errors->any())
-                <div class="mb-8 p-6 bg-red-50 border border-red-200 text-red-800 rounded-xl">
-                    <div class="flex items-center gap-2 mb-3">
-                        <x-heroicon-s-exclamation-triangle class="w-6 h-6 text-red-500" />
-                        <span class="font-bold">Mohon periksa kembali inputan Anda:</span>
-                    </div>
-                    <ul class="list-disc pl-6 space-y-1 text-sm">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
+                <x-result-modal type="error" title="Mohon Periksa Kembali Inputan Anda" :errors="$errors->all()" />
             @endif
 
             @if ($products->isEmpty())
@@ -94,7 +77,7 @@
                                     </label>
                                     <input type="file" id="selfie_file" name="selfie_file" accept="image/jpeg,image/png" required data-highlight="selfie_picker" class="hidden" onchange="previewPhoto(this)">
                                     <span class="text-xs font-bold text-gray-500 text-center">Foto <span class="text-red-500">(wajib diisi)</span></span>
-                                    <span class="text-[11px] text-gray-400 text-center">JPG/PNG, maks 2MB</span>
+                                    <span class="text-[11px] text-gray-400 text-center">JPG/PNG, maks 5MB</span>
                                     <span id="selfie_file_error" class="text-[11px] text-red-500 text-center"></span>
                                 </div>
 
@@ -159,8 +142,15 @@
                                 </div>
 
                                 <div>
+                                    @php
+                                        $eformMinAge = $selectedProduct?->allows_minor ? 6 : 17;
+                                    @endphp
                                     <label class="block text-sm font-semibold text-gray-700 mb-2">Tanggal Lahir <span class="text-red-500">*</span></label>
-                                    <input type="date" name="tanggal_lahir" value="{{ old('tanggal_lahir') }}" required class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
+                                    <input type="date" name="tanggal_lahir" value="{{ old('tanggal_lahir') }}" required
+                                           max="{{ now()->subYears($eformMinAge)->toDateString() }}"
+                                           onchange="handleBirthDateChange(this)"
+                                           class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
+                                    <p class="mt-1.5 text-xs text-gray-400">Usia pemohon minimal {{ $eformMinAge }} tahun.</p>
                                 </div>
                                 <div>
                                     <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Nasabah <span class="text-red-500">*</span></label>
@@ -204,7 +194,7 @@
                                         </div>
                                         <div class="min-w-0">
                                             <span id="ktp_file_name" class="block text-sm font-semibold text-gray-700 truncate">Klik untuk unggah foto KTP</span>
-                                            <span class="block text-[11px] text-gray-400">Format JPG atau PNG, ukuran maksimal 2MB.</span>
+                                            <span class="block text-[11px] text-gray-400">Format JPG atau PNG, ukuran maksimal 5MB.</span>
                                         </div>
                                     </label>
                                     <input type="file" id="ktp_file" name="ktp_file" accept="image/jpeg,image/png" required data-highlight="ktp_picker" class="hidden" onchange="validateKtpFile(this)">
@@ -233,11 +223,13 @@
                             </div>
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6" x-data="regionPicker()">
-                                    <input type="hidden" name="provinsi" :value="provinceName" value="{{ old('provinsi') }}" required data-highlight="provinsi_picker">
-                                    <input type="hidden" name="kota" :value="regencyName" value="{{ old('kota') }}" required data-highlight="kota_picker">
-                                    <input type="hidden" name="kecamatan" :value="districtName" value="{{ old('kecamatan') }}" required data-highlight="kecamatan_picker">
-                                    <input type="hidden" name="kelurahan" :value="villageName" value="{{ old('kelurahan') }}" required data-highlight="kelurahan_picker">
+                                <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6" x-data="regionPicker(@js(old('provinsi', '')), @js(old('kota', '')), @js(old('kecamatan', '')), @js(old('kelurahan', '')))">
+                                    <input type="hidden" name="provinsi" :value="provinceName" required data-highlight="provinsi_picker">
+                                    <input type="hidden" name="kota" :value="regencyName" required data-highlight="kota_picker">
+                                    <input type="hidden" name="kecamatan" :value="districtName" required data-highlight="kecamatan_picker">
+                                    <input type="hidden" name="kelurahan" :value="villageName" required data-highlight="kelurahan_picker">
+
+                                    <p x-show="regionError" x-cloak x-text="regionError" class="md:col-span-2 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
 
                                     <div id="provinsi_picker" class="relative">
                                         <label class="block text-sm font-semibold text-gray-700 mb-2">Provinsi <span class="text-red-500">*</span></label>
@@ -334,7 +326,10 @@
 
                                 <div>
                                     <label class="block text-sm font-semibold text-gray-700 mb-2">Kode Pos <span class="text-red-500">*</span></label>
-                                    <input type="text" name="kode_pos" value="{{ old('kode_pos') }}" required class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
+                                    <input type="text" name="kode_pos" value="{{ old('kode_pos') }}" required
+                                           inputmode="numeric" maxlength="10" pattern="[0-9]*" title="Kode pos hanya boleh berisi angka"
+                                           oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                           class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
                                 </div>
                                 <x-eform-select name="status_tempat_tinggal" label="Status Tempat Tinggal"
                                     :options="collect(\App\Enums\StatusTempatTinggal::cases())->map(fn ($c) => ['value' => $c->value, 'label' => $c->label()])->values()->all()" />
@@ -348,7 +343,10 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
                                     <label class="block text-sm font-semibold text-gray-700 mb-2">Telpon Seluler <span class="text-red-500">*</span></label>
-                                    <input type="text" name="phone" value="{{ old('phone') }}" required class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
+                                    <input type="text" name="phone" value="{{ old('phone') }}" required
+                                           inputmode="numeric" maxlength="20" pattern="[0-9]*" title="Nomor telepon hanya boleh berisi angka"
+                                           oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                           class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
                                 </div>
                                 <div>
                                     <label class="block text-sm font-semibold text-gray-700 mb-2">Email <span class="text-red-500">*</span></label>
@@ -369,6 +367,12 @@
                         <!-- STEP 3: DATA PEKERJAAN & SUBMIT -->
                         <div id="step-3-content" class="step-content hidden step-hidden space-y-6">
 
+                            <p id="minor_employment_notice" class="hidden text-xs text-gray-500 italic bg-gray-50 border border-gray-200 rounded-xl px-4 py-3">
+                                Data pekerjaan &amp; perusahaan di bawah ini dinonaktifkan otomatis karena pemohon belum memasuki usia kerja (di bawah 17 tahun).
+                            </p>
+
+                            <div id="employment-fields" class="space-y-6 transition-opacity duration-200">
+
                             <div class="flex items-center gap-2.5">
                                 <x-heroicon-o-briefcase class="w-5 h-5 text-primary" />
                                 <h3 class="font-bold text-gray-900">Informasi Pekerjaan</h3>
@@ -376,24 +380,33 @@
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div class="md:col-span-2">
-                                    <x-eform-select name="occupation" label="Pekerjaan Sekarang" placeholder="-- Pilih Pekerjaan --"
+                                    <x-eform-select name="occupation" label="Pekerjaan Sekarang" placeholder="-- Pilih Pekerjaan --" dispatches="occupation-changed"
                                         :options="collect(\App\Enums\PekerjaanSekarang::cases())->map(fn ($c) => ['value' => $c->value, 'label' => $c->label()])->values()->all()" />
+                                    <p id="pelajar_job_notice" class="hidden mt-2 text-xs text-gray-500 italic">
+                                        Data pekerjaan &amp; perusahaan di bawah ini boleh dikosongkan untuk Mahasiswa/Pelajar (mis. pembukaan Simpanan Pelajar).
+                                    </p>
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Bidang Pekerjaan <span class="text-red-500">*</span></label>
-                                    <input type="text" name="bidang_pekerjaan" value="{{ old('bidang_pekerjaan') }}" required class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Bidang Pekerjaan <span class="text-red-500 job-required-marker">*</span></label>
+                                    <input type="text" name="bidang_pekerjaan" value="{{ old('bidang_pekerjaan') }}" required data-required-toggle="job"
+                                           pattern="[^0-9]*" title="Bidang pekerjaan tidak boleh mengandung angka"
+                                           oninput="this.value = this.value.replace(/[0-9]/g, '')"
+                                           class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
                                 </div>
 
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Jabatan <span class="text-red-500">*</span></label>
-                                    <input type="text" name="jabatan" value="{{ old('jabatan') }}" required class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Jabatan <span class="text-red-500 job-required-marker">*</span></label>
+                                    <input type="text" name="jabatan" value="{{ old('jabatan') }}" required data-required-toggle="job"
+                                           pattern="[^0-9]*" title="Jabatan tidak boleh mengandung angka"
+                                           oninput="this.value = this.value.replace(/[0-9]/g, '')"
+                                           class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
                                 </div>
-                                <x-eform-select name="penghasilan_per_bulan" label="Penghasilan per Bulan" placeholder="-- Pilih Penghasilan --"
+                                <x-eform-select name="penghasilan_per_bulan" label="Penghasilan per Bulan" placeholder="-- Pilih Penghasilan --" requiredToggleGroup="job"
                                     :options="collect(\App\Enums\PenghasilanRange::cases())->map(fn ($c) => ['value' => $c->value, 'label' => $c->label()])->values()->all()" />
 
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Tahun Mulai Bekerja <span class="text-red-500">*</span></label>
-                                    <input type="number" name="tahun_mulai_kerja" value="{{ old('tahun_mulai_kerja') }}" min="1950" max="{{ now()->year }}" required class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Tahun Mulai Bekerja <span class="text-red-500 job-required-marker">*</span></label>
+                                    <input type="number" name="tahun_mulai_kerja" value="{{ old('tahun_mulai_kerja') }}" min="1950" max="{{ now()->year }}" required data-required-toggle="job" class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
                                 </div>
                             </div>
 
@@ -404,23 +417,25 @@
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div class="md:col-span-2">
-                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Perusahaan/Instansi <span class="text-red-500">*</span></label>
-                                    <input type="text" name="nama_perusahaan" value="{{ old('nama_perusahaan') }}" required class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Perusahaan/Instansi <span class="text-red-500 job-required-marker">*</span></label>
+                                    <input type="text" name="nama_perusahaan" value="{{ old('nama_perusahaan') }}" required data-required-toggle="job" class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
                                 </div>
 
                                 <div class="md:col-span-2">
-                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Alamat Perusahaan/Instansi/Lokasi Usaha <span class="text-red-500">*</span></label>
-                                    <input type="text" name="alamat_perusahaan" value="{{ old('alamat_perusahaan') }}" required class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Alamat Perusahaan/Instansi/Lokasi Usaha <span class="text-red-500 job-required-marker">*</span></label>
+                                    <input type="text" name="alamat_perusahaan" value="{{ old('alamat_perusahaan') }}" required data-required-toggle="job" class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
                                 </div>
 
-                                <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6" x-data="regionPicker()">
-                                    <input type="hidden" name="provinsi_perusahaan" :value="provinceName" value="{{ old('provinsi_perusahaan') }}" required data-highlight="provinsi_perusahaan_picker">
-                                    <input type="hidden" name="kota_perusahaan" :value="regencyName" value="{{ old('kota_perusahaan') }}" required data-highlight="kota_perusahaan_picker">
-                                    <input type="hidden" name="kecamatan_perusahaan" :value="districtName" value="{{ old('kecamatan_perusahaan') }}" required data-highlight="kecamatan_perusahaan_picker">
-                                    <input type="hidden" name="kelurahan_perusahaan" :value="villageName" value="{{ old('kelurahan_perusahaan') }}" required data-highlight="kelurahan_perusahaan_picker">
+                                <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6" x-data="regionPicker(@js(old('provinsi_perusahaan', '')), @js(old('kota_perusahaan', '')), @js(old('kecamatan_perusahaan', '')), @js(old('kelurahan_perusahaan', '')))">
+                                    <input type="hidden" name="provinsi_perusahaan" :value="provinceName" required data-required-toggle="job" data-highlight="provinsi_perusahaan_picker">
+                                    <input type="hidden" name="kota_perusahaan" :value="regencyName" required data-required-toggle="job" data-highlight="kota_perusahaan_picker">
+                                    <input type="hidden" name="kecamatan_perusahaan" :value="districtName" required data-required-toggle="job" data-highlight="kecamatan_perusahaan_picker">
+                                    <input type="hidden" name="kelurahan_perusahaan" :value="villageName" required data-required-toggle="job" data-highlight="kelurahan_perusahaan_picker">
+
+                                    <p x-show="regionError" x-cloak x-text="regionError" class="md:col-span-2 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
 
                                     <div id="provinsi_perusahaan_picker" class="relative">
-                                        <label class="block text-sm font-semibold text-gray-700 mb-2">Provinsi Tempat Kerja <span class="text-red-500">*</span></label>
+                                        <label class="block text-sm font-semibold text-gray-700 mb-2">Provinsi Tempat Kerja <span class="text-red-500 job-required-marker">*</span></label>
                                         <button type="button" @click="openProvince = !openProvince" @click.outside="openProvince = false"
                                                 class="w-full flex items-center justify-between rounded-xl border border-gray-300 bg-gray-50 py-3 px-4 text-sm text-left focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
                                             <span x-text="provinceName || '-- pilih provinsi --'" :class="provinceName ? 'text-gray-900' : 'text-gray-400'"></span>
@@ -441,7 +456,7 @@
 
                                     <div id="kota_perusahaan_picker" class="relative">
                                         <label class="flex justify-between items-center text-sm font-semibold text-gray-700 mb-2">
-                                            <span>Kota/Kabupaten Tempat Kerja <span class="text-red-500">*</span></span>
+                                            <span>Kota/Kabupaten Tempat Kerja <span class="text-red-500 job-required-marker">*</span></span>
                                             <span x-show="loadingRegency" class="text-xs text-gray-400 italic">loading data..</span>
                                         </label>
                                         <button type="button" @click="provinceId && (openRegency = !openRegency)" @click.outside="openRegency = false"
@@ -465,7 +480,7 @@
 
                                     <div id="kecamatan_perusahaan_picker" class="relative">
                                         <label class="flex justify-between items-center text-sm font-semibold text-gray-700 mb-2">
-                                            <span>Kecamatan Tempat Kerja <span class="text-red-500">*</span></span>
+                                            <span>Kecamatan Tempat Kerja <span class="text-red-500 job-required-marker">*</span></span>
                                             <span x-show="loadingDistrict" class="text-xs text-gray-400 italic">loading data..</span>
                                         </label>
                                         <button type="button" @click="regencyId && (openDistrict = !openDistrict)" @click.outside="openDistrict = false"
@@ -489,7 +504,7 @@
 
                                     <div id="kelurahan_perusahaan_picker" class="relative">
                                         <label class="flex justify-between items-center text-sm font-semibold text-gray-700 mb-2">
-                                            <span>Kelurahan/Desa Tempat Kerja <span class="text-red-500">*</span></span>
+                                            <span>Kelurahan/Desa Tempat Kerja <span class="text-red-500 job-required-marker">*</span></span>
                                             <span x-show="loadingVillage" class="text-xs text-gray-400 italic">loading data..</span>
                                         </label>
                                         <button type="button" @click="districtId && (openVillage = !openVillage)" @click.outside="openVillage = false"
@@ -513,9 +528,15 @@
                                 </div>
 
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Kode Pos Tempat Kerja <span class="text-red-500">*</span></label>
-                                    <input type="text" name="kode_pos_perusahaan" value="{{ old('kode_pos_perusahaan') }}" required class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Kode Pos Tempat Kerja <span class="text-red-500 job-required-marker">*</span></label>
+                                    <input type="text" name="kode_pos_perusahaan" value="{{ old('kode_pos_perusahaan') }}" required data-required-toggle="job"
+                                           inputmode="numeric" maxlength="10" pattern="[0-9]*" title="Kode pos hanya boleh berisi angka"
+                                           oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                           class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
                                 </div>
+
+                            </div>
+                            </div><!-- /#employment-fields -->
 
                                 <div class="md:col-span-2 mt-4">
                                     <label class="block text-sm font-semibold text-gray-700 mb-2">Dokumen Pendukung Lainnya (Opsional)</label>
@@ -529,9 +550,8 @@
                                             <span class="block text-[11px] text-gray-400">Opsional, maks 8MB.</span>
                                         </div>
                                     </label>
-                                    <input type="file" id="supporting_file" name="supporting_file" class="hidden" onchange="previewFileName(this, 'supporting_file_name', 'supporting_file_placeholder_icon', 'supporting_file_check_icon')">
+                                    <input type="file" id="supporting_file" name="supporting_file" accept="image/jpeg,image/png,application/pdf" class="hidden" onchange="previewFileName(this, 'supporting_file_name', 'supporting_file_placeholder_icon', 'supporting_file_check_icon')">
                                 </div>
-                            </div>
 
                             <!-- Syarat & Ketentuan -->
                             <div class="mt-6 flex items-start gap-3 bg-gray-50 p-4 rounded-xl border border-gray-200">
@@ -593,7 +613,7 @@
 
     <script>
         const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png'];
-        const MAX_IMAGE_SIZE_MB = 2;
+        const MAX_IMAGE_SIZE_MB = 5;
 
         let currentStep = 1;
 
@@ -661,6 +681,7 @@
 
         function isFieldFilled(field) {
             if (!field) return false;
+            if (field.disabled) return true; // field dinonaktifkan (mis. di bawah usia kerja) → dilewati dari validasi
             if (field.type === 'checkbox') return field.checked;
             if (field.type === 'hidden') return field.value.trim() !== '';
             if (field.type === 'file') return field.files && field.files.length > 0;
@@ -674,6 +695,91 @@
             if (!container || container === field) return field;
             return container.querySelector('button') || container.querySelector('select, input, textarea') || container;
         }
+
+        // ── Pekerjaan Sekarang = Mahasiswa/Pelajar → field pekerjaan & perusahaan jadi opsional ──
+        // (mis. pembukaan Simpanan Pelajar, di mana pemohon belum bekerja)
+
+        function setJobFieldsRequired(required) {
+            document.querySelectorAll('[data-required-toggle="job"]').forEach(function (field) {
+                if (required) {
+                    field.setAttribute('required', 'required');
+                } else {
+                    field.removeAttribute('required');
+                }
+            });
+            document.querySelectorAll('.job-required-marker').forEach(function (marker) {
+                marker.classList.toggle('hidden', !required);
+            });
+            const notice = document.getElementById('pelajar_job_notice');
+            if (notice) notice.classList.toggle('hidden', required);
+        }
+
+        let isUnderWorkingAge = false;
+
+        window.addEventListener('occupation-changed', function (event) {
+            if (isUnderWorkingAge) return; // dikunci — lihat applyEmploymentLock()
+            setJobFieldsRequired(event.detail.value !== 'mahasiswa_pelajar');
+        });
+
+        // ── Di bawah usia kerja (dihitung dari Tanggal Lahir) → seluruh field ──
+        // pekerjaan & perusahaan (termasuk "Pekerjaan Sekarang") dinonaktifkan,
+        // bukan dipisah ke alur KTP/wali sendiri.
+
+        const WORKING_AGE_THRESHOLD = 17;
+
+        function calculateAge(dateStr) {
+            if (!dateStr) return null;
+            const birthDate = new Date(dateStr);
+            if (isNaN(birthDate.getTime())) return null;
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            return age;
+        }
+
+        function applyEmploymentLock(underWorkingAge) {
+            isUnderWorkingAge = underWorkingAge;
+
+            const container = document.getElementById('employment-fields');
+            if (container) {
+                container.classList.toggle('opacity-50', underWorkingAge);
+                container.classList.toggle('pointer-events-none', underWorkingAge);
+                container.classList.toggle('select-none', underWorkingAge);
+                container.querySelectorAll('input, textarea, button').forEach(function (field) {
+                    field.disabled = underWorkingAge;
+                });
+            }
+
+            const notice = document.getElementById('minor_employment_notice');
+            if (notice) notice.classList.toggle('hidden', !underWorkingAge);
+
+            if (underWorkingAge) {
+                setJobFieldsRequired(false);
+                // Notice "boleh dikosongkan untuk Mahasiswa/Pelajar" nggak perlu tampil di sini —
+                // minor_employment_notice di atas sudah lebih akurat jelasin kenapa field-nya nonaktif.
+                const pelajarNotice = document.getElementById('pelajar_job_notice');
+                if (pelajarNotice) pelajarNotice.classList.add('hidden');
+            } else {
+                // Balik ke perilaku normal: wajib kecuali occupation-nya Mahasiswa/Pelajar
+                const occupationInput = document.querySelector('#occupation_picker input[type="hidden"]');
+                setJobFieldsRequired(!occupationInput || occupationInput.value !== 'mahasiswa_pelajar');
+            }
+        }
+
+        function handleBirthDateChange(input) {
+            const age = calculateAge(input.value);
+            applyEmploymentLock(age !== null && age < WORKING_AGE_THRESHOLD);
+        }
+
+        // Terapkan langsung saat halaman dibuka — mis. setelah gagal validasi,
+        // Tanggal Lahir sudah keisi lewat old() tapi listener onchange belum sempat jalan.
+        (function () {
+            const dobInput = document.querySelector('input[name="tanggal_lahir"]');
+            if (dobInput && dobInput.value) handleBirthDateChange(dobInput);
+        })();
 
         // ── Toast ──
 
@@ -786,30 +892,52 @@
                     return;
                 }
             }
+
+            // Validation passed and the browser is now submitting the form for
+            // real — disable the button so a double-click (or an impatient
+            // second tap while the request/redirect is in flight) can't fire
+            // a second, duplicate submission.
+            var submitBtn = event.target.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Mengirim...';
+            }
         });
 
-        function regionPicker() {
+        function regionPicker(oldProvince = '', oldRegency = '', oldDistrict = '', oldVillage = '') {
             return {
                 provinces: [], regencies: [], districts: [], villages: [],
                 filteredProvinces: [], filteredRegencies: [], filteredDistricts: [], filteredVillages: [],
-                
+
                 provinceId: '', regencyId: '', districtId: '', villageId: '',
                 provinceName: '', regencyName: '', districtName: '', villageName: '',
-                
+
                 openProvince: false, openRegency: false, openDistrict: false, openVillage: false,
-                
+
                 searchProvince: '', searchRegency: '', searchDistrict: '', searchVillage: '',
-                
+
                 loadingRegency: false, loadingDistrict: false, loadingVillage: false,
-                
-                init() {
-                    fetch('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json')
-                        .then(r => r.json())
-                        .then(data => {
-                            this.provinces = data;
-                            this.filteredProvinces = data;
-                        });
-                        
+                regionError: '',
+
+                async init() {
+                    try {
+                        const res = await fetch('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json');
+                        const data = await res.json();
+                        this.provinces = data;
+                        this.filteredProvinces = data;
+                        this.regionError = '';
+
+                        // Setelah validasi gagal, old() cuma nyimpen NAMA (bukan id) —
+                        // jadi cari ulang lewat API yang sama, berantai
+                        // provinsi->kota->kecamatan->kelurahan, biar pilihan yang
+                        // sebelumnya diisi nggak balik kosong ke user.
+                        if (oldProvince) {
+                            await this.restoreFromOld(oldProvince, oldRegency, oldDistrict, oldVillage);
+                        }
+                    } catch (e) {
+                        this.regionError = 'Gagal memuat data provinsi. Periksa koneksi internet Anda, lalu muat ulang halaman.';
+                    }
+
                     this.$watch('searchProvince', v => {
                         this.filteredProvinces = this.provinces.filter(p => p.name.toLowerCase().includes(v.toLowerCase()));
                     });
@@ -822,6 +950,41 @@
                     this.$watch('searchVillage', v => {
                         this.filteredVillages = this.villages.filter(p => p.name.toLowerCase().includes(v.toLowerCase()));
                     });
+                },
+
+                async restoreFromOld(provinceName, regencyName, districtName, villageName) {
+                    const province = this.provinces.find(p => p.name === provinceName);
+                    if (!province) return;
+                    this.provinceId = province.id; this.provinceName = province.name;
+                    if (!regencyName) return;
+
+                    try {
+                        const rRes = await fetch(`https://www.emsifa.com/api-wilayah-indonesia/api/regencies/${province.id}.json`);
+                        const regencies = await rRes.json();
+                        this.regencies = regencies; this.filteredRegencies = regencies;
+                        const regency = regencies.find(r => r.name === regencyName);
+                        if (!regency) return;
+                        this.regencyId = regency.id; this.regencyName = regency.name;
+                        if (!districtName) return;
+
+                        const dRes = await fetch(`https://www.emsifa.com/api-wilayah-indonesia/api/districts/${regency.id}.json`);
+                        const districts = await dRes.json();
+                        this.districts = districts; this.filteredDistricts = districts;
+                        const district = districts.find(d => d.name === districtName);
+                        if (!district) return;
+                        this.districtId = district.id; this.districtName = district.name;
+                        if (!villageName) return;
+
+                        const vRes = await fetch(`https://www.emsifa.com/api-wilayah-indonesia/api/villages/${district.id}.json`);
+                        const villages = await vRes.json();
+                        this.villages = villages; this.filteredVillages = villages;
+                        const village = villages.find(v => v.name === villageName);
+                        if (village) {
+                            this.villageId = village.id; this.villageName = village.name;
+                        }
+                    } catch (e) {
+                        this.regionError = 'Gagal memulihkan pilihan wilayah sebelumnya. Silakan pilih ulang.';
+                    }
                 },
                 
                 selectProvince(p) {
@@ -839,6 +1002,11 @@
                             this.regencies = data;
                             this.filteredRegencies = data;
                             this.loadingRegency = false;
+                            this.regionError = '';
+                        })
+                        .catch(() => {
+                            this.loadingRegency = false;
+                            this.regionError = 'Gagal memuat data kota/kabupaten. Periksa koneksi internet Anda, lalu coba pilih provinsi lagi.';
                         });
                 },
                 
@@ -856,6 +1024,11 @@
                             this.districts = data;
                             this.filteredDistricts = data;
                             this.loadingDistrict = false;
+                            this.regionError = '';
+                        })
+                        .catch(() => {
+                            this.loadingDistrict = false;
+                            this.regionError = 'Gagal memuat data kecamatan. Periksa koneksi internet Anda, lalu coba pilih kota/kabupaten lagi.';
                         });
                 },
                 
@@ -872,6 +1045,11 @@
                             this.villages = data;
                             this.filteredVillages = data;
                             this.loadingVillage = false;
+                            this.regionError = '';
+                        })
+                        .catch(() => {
+                            this.loadingVillage = false;
+                            this.regionError = 'Gagal memuat data kelurahan/desa. Periksa koneksi internet Anda, lalu coba pilih kecamatan lagi.';
                         });
                 },
                 

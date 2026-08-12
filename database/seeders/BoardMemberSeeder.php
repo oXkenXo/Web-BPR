@@ -24,11 +24,16 @@ class BoardMemberSeeder extends Seeder
         ];
 
         foreach ($board as $member) {
+            // These source photos only ever exist at public/media/*.webp (a
+            // bundled webroot asset, not a real upload) — a leading-slash path
+            // is resolved directly by HasImage as a webroot asset (see
+            // app/Traits/HasImage.php), so no need to upload it to the
+            // 'public' disk (S3/Supabase) at all.
             \App\Models\BoardMember::create([
                 'name' => $member['name'],
                 'type' => $member['type'],
                 'position' => $member['position'],
-                'image_path' => 'media/' . $member['file'],
+                'image_path' => '/media/'.$member['file'],
                 'sort_order' => $member['sort_order'],
                 'is_active' => true,
             ]);

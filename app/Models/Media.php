@@ -36,10 +36,16 @@ class Media extends Model
         return $this->morphTo();
     }
 
+    /**
+     * File media (lampiran e-form) disimpan di disk 'local' (privat) sejak
+     * ini bukan lagi dianggap aman buat disk publik — lihat
+     * EFormMediaController buat cara akses yang benar (admin-only, bukan
+     * URL publik langsung).
+     */
     public function getFileUrlAttribute(): ?string
     {
-        return $this->file_path && Storage::disk('public')->exists($this->file_path)
-            ? Storage::disk('public')->url($this->file_path)
+        return $this->file_path && Storage::disk('local')->exists($this->file_path)
+            ? route('admin.eform-media.show', $this)
             : null;
     }
 }

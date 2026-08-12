@@ -28,10 +28,8 @@
 
                 <!-- Left: Image -->
                 <div class="w-full sm:w-[40%] h-[220px] sm:h-auto relative overflow-hidden bg-gray-100 shrink-0">
-                    <img class="w-full h-full object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-105"
-                         alt="{{ $promo->title }}"
-                         loading="lazy"
-                         src="{{ $promo->image_url }}"/>
+                    <x-smart-image :path="$promo->thumbnail_path ?: $promo->image_path" :src="$promo->thumbnail_url" alt="{{ $promo->title }}"
+                        img-class="object-[center_25%] transition-transform duration-700 ease-out-expo group-hover:scale-105" />
                 </div>
 
                 <!-- Right: Content -->

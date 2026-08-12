@@ -39,14 +39,11 @@ return [
         ],
 
         'public' => [
-            'driver' => 's3',
-            'key' => env('AWS_ACCESS_KEY_ID'),
-            'secret' => env('AWS_SECRET_ACCESS_KEY'),
-            'region' => env('AWS_DEFAULT_REGION'),
-            'bucket' => env('AWS_BUCKET'),
-            'url' => env('AWS_URL'),
-            'endpoint' => env('AWS_ENDPOINT'),
-            'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', true),
+            'driver' => 'local',
+            'root' => storage_path('app/public'),
+            // Sengaja TANPA 'url' hardcode ke APP_URL — biar Laravel bikin URL
+            // relatif ke domain yang lagi dipakai buat akses (localhost, tunnel,
+            // domain production, dst), bukan domain yang kebetulan lagi di .env.
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

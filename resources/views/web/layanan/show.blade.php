@@ -18,8 +18,8 @@
         <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/20 blur-[100px] rounded-full translate-y-1/3 -translate-x-1/4 pointer-events-none z-0"></div>
 
         <div class="max-w-7xl mx-auto relative z-10">
-            <a href="{{ route('layanan.customer-services') }}" class="inline-block text-sm font-bold text-white/60 hover:text-white transition-colors mb-10 border-b border-white/20 hover:border-white/60">
-                Kembali ke Customer Services
+            <a href="{{ route('layanan.index') }}" class="inline-block text-sm font-bold text-white/60 hover:text-white transition-colors mb-10 border-b border-white/20 hover:border-white/60">
+                Kembali ke Layanan
             </a>
 
             <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -33,7 +33,7 @@
                     <p class="text-white/75 leading-relaxed mb-8 max-w-lg">
                         {{ $service->description }}
                     </p>
-                    <a href="tel:{{ preg_replace('/[^0-9]/', '', \App\Models\Setting::where('key', 'phone')->value('value') ?? '0225893334') }}" class="inline-flex items-center gap-3 bg-white text-primary px-7 py-3.5 rounded-xl font-bold hover:bg-gray-50 transition-all shadow-xl hover:-translate-y-0.5">
+                    <a href="tel:{{ \App\Support\PhoneFormatter::format(app(\App\Services\SettingService::class)->get('company_phone', config('bank.contact.phone'))) }}" class="inline-flex items-center gap-3 bg-white text-primary px-7 py-3.5 rounded-xl font-bold hover:bg-gray-50 transition-all shadow-xl hover:-translate-y-0.5">
                         Hubungi Kami Sekarang
                     </a>
                 </div>
@@ -90,9 +90,9 @@
                                 <x-dynamic-component :component="$feature['icon']" class="w-7 h-7 text-primary" />
                             </div>
                             @endif
-                            <h3 class="text-2xl font-bold font-sans text-gray-900">{{ $feature['title'] }}</h3>
+                            <h3 class="text-2xl font-bold font-sans text-gray-900">{{ $feature['title'] ?? '' }}</h3>
                         </div>
-                        <p class="text-gray-600 leading-relaxed">{{ $feature['description'] }}</p>
+                        <p class="text-gray-600 leading-relaxed">{{ $feature['description'] ?? '' }}</p>
                     </div>
                 @endforeach
             </div>
@@ -124,7 +124,7 @@
                                 @endif
                                 <h4 class="font-bold font-sans text-gray-900">{{ $step['title'] ?? '' }}</h4>
                             </div>
-                            <p class="text-sm text-gray-600 leading-relaxed">{{ $step['description'] }}</p>
+                            <p class="text-sm text-gray-600 leading-relaxed">{{ $step['description'] ?? '' }}</p>
                         </div>
                     </div>
                 @endforeach
@@ -143,8 +143,8 @@
                         </p>
                     </div>
                     @php
-                        $phone = \App\Models\Setting::where('key', 'phone')->value('value') ?? '(022) 589 3334';
-                        $phoneHref = preg_replace('/[^0-9]/', '', $phone);
+                        $phone = app(\App\Services\SettingService::class)->get('company_phone', config('bank.contact.phone'));
+                        $phoneHref = \App\Support\PhoneFormatter::format($phone);
                     @endphp
                     <a href="tel:{{ $phoneHref }}" class="inline-flex items-center justify-center gap-3 bg-white text-primary px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-50 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 transform shrink-0">
                         <x-heroicon-s-phone class="w-5 h-5 text-secondary" />

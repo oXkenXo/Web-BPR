@@ -20,8 +20,16 @@ class ViewServiceProvider extends ServiceProvider
 {
     public function boot(SettingService $settings, BranchService $branches): void
     {
-        // Only register for public routes — skip Filament/admin requests
-        if ($this->app->runningInConsole() || $this->isFilamentRequest()) {
+        // Only register for public routes — skip Filament/admin requests.
+        // NOTE: deliberately NOT gated on runningInConsole() — that's true
+        // for the entire process during `php artisan test` (it's a CLI
+        // command that internally simulates real HTTP requests per test),
+        // so that check silently broke $company for every feature test that
+        // renders the header/footer. The View::composer callback below is
+        // lazy anyway — it only ever runs when a view actually gets
+        // rendered, so registering it during real console commands (migrate,
+        // seed, etc., which never render these views) is harmless.
+        if ($this->isFilamentRequest()) {
             return;
         }
 
@@ -46,6 +54,14 @@ class ViewServiceProvider extends ServiceProvider
                     'navigation' => config('bank.navigation'),
                     'bds_pay_playstore_url' => $settings->get('bds_pay_playstore_url', config('bank.apps.bds_pay_playstore_url')),
                     'bpr_kr_playstore_url' => $settings->get('bpr_kr_playstore_url', config('bank.apps.bpr_kr_playstore_url')),
+                    'bpr_kr_playstore_desc' => $settings->get(
+                        'bpr_kr_playstore_desc',
+                        'Layanan perbankan dalam genggaman. Kelola rekening Anda dengan lebih praktis melalui satu aplikasi. Nikmati kemudahan <strong class="text-white font-semibold">Cek Saldo, Mutasi Rekening, dan Akses 24 Jam</strong> kapan saja.'
+                    ),
+                    'bds_pay_playstore_desc' => $settings->get(
+                        'bds_pay_playstore_desc',
+                        'Solusi pembayaran praktis dalam satu aplikasi. <strong class="text-white font-semibold">Transfer member gratis, pembayaran dengan QRIS, serta pembelian pulsa & paket data.</strong> #CepatAmanDanPraktis'
+                    ),
                     'footer_map_iframe' => $settings->get('footer_map_iframe', config('bank.footer.map_iframe')),
                     'footer_regulatory_text' => $settings->get('footer_regulatory_text', config('bank.footer.regulatory_text')),
                     'footer_copyright_text' => $settings->get('footer_copyright_text', config('bank.footer.copyright_text')),

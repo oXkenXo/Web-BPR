@@ -29,8 +29,22 @@ class PublicationReport extends Model
 
     public function getFileSizeAttribute(): string
     {
-        if ($this->pdf_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($this->pdf_path)) {
+        if (! $this->pdf_path) {
+            return 'N/A';
+        }
+
+        // Keyed by path (not model id), same pattern as app/Support/ImageFit.php
+        // — an uncached exists()+size() round-trip per row was hitting S3 twice
+        // for every report on every request to reports/index.blade.php's list.
+        $cacheKey = 'report-file-size:'.md5($this->pdf_path);
+
+        return \Illuminate\Support\Facades\Cache::rememberForever($cacheKey, function () {
+            if (! \Illuminate\Support\Facades\Storage::disk('public')->exists($this->pdf_path)) {
+                return 'N/A';
+            }
+
             $bytes = \Illuminate\Support\Facades\Storage::disk('public')->size($this->pdf_path);
+
             if ($bytes >= 1048576) {
                 return number_format($bytes / 1048576, 2) . ' mb';
             } elseif ($bytes >= 1024) {
@@ -42,7 +56,6 @@ class PublicationReport extends Model
             } else {
                 return '0 bytes';
             }
-        }
-        return 'N/A';
+        });
     }
 }

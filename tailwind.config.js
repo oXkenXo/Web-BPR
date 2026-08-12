@@ -92,6 +92,9 @@ export default {
                 "2xl": "1.5rem",
                 "3xl": "2.5rem",
                 "full": "9999px"
+            },
+            "transitionTimingFunction": {
+                "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)"
             }
         },
     },

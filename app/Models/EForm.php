@@ -15,10 +15,13 @@ use App\Enums\PenghasilanRange;
 use App\Enums\ProductType;
 use App\Enums\StatusPerkawinan;
 use App\Enums\StatusTempatTinggal;
+use App\Observers\EFormObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
+#[ObservedBy(EFormObserver::class)]
 class EForm extends Model
 {
     protected $table = 'e_forms';
@@ -62,6 +65,11 @@ class EForm extends Model
         'kode_pos_perusahaan',
         'terms_accepted',
         'status',
+        'rejection_reason',
+        'staff_notified_at',
+        'staff_notification_error',
+        'customer_notified_at',
+        'customer_notification_error',
     ];
 
     protected function casts(): array
@@ -81,6 +89,8 @@ class EForm extends Model
             'tanggal_lahir' => 'date',
             'tahun_mulai_kerja' => 'integer',
             'terms_accepted' => 'boolean',
+            'staff_notified_at' => 'datetime',
+            'customer_notified_at' => 'datetime',
         ];
     }
 

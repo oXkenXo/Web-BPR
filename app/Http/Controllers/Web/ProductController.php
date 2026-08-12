@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Web;
 
+use App\Enums\ProductType;
 use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Services\ProductService;
@@ -28,7 +29,15 @@ class ProductController extends Controller
 
     public function show(string $type, string $slug)
     {
-        $product = Product::active()->where('slug', $slug)->firstOrFail();
+        abort_unless(in_array($type, ['pinjaman', 'simpanan', 'loan', 'saving']), 404);
+
+        $dbType = in_array($type, ['pinjaman', 'loan']) ? ProductType::LOAN : ProductType::SAVING;
+
+        $product = Product::active()->with('author')
+            ->where('slug', $slug)
+            ->where('type', $dbType)
+            ->firstOrFail();
+
         return view('web.products.show', compact('product'));
     }
 }

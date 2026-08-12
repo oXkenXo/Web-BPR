@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Models\Banner;
-use App\Models\BoardMember;
 use App\Models\CompanyProfile;
 use App\Models\Promotion;
 use App\Models\Service;
@@ -31,34 +30,11 @@ class HomeContentSeeder extends Seeder
             ]
         );
 
-        $board = [
-            ['type' => 'komisaris', 'name' => 'Drs. H. Idat Mustari Sutarya, S.H., M.H', 'position' => 'Komisaris Utama', 'file' => 'team1.png', 'sort_order' => 1],
-            ['type' => 'komisaris', 'name' => 'Firman Budiawan, S.H., M.H.', 'position' => 'Komisaris Independen', 'file' => 'team2.png', 'sort_order' => 2],
-            ['type' => 'komisaris', 'name' => 'H. Uya Mulyana, S.H.I.', 'position' => 'Komisaris Independen', 'file' => 'team3.png', 'sort_order' => 3],
-            ['type' => 'direksi', 'name' => 'Ir. H. Aep Hendar Cahyad, M.H', 'position' => 'Direktur Utama', 'file' => 'team4.png', 'sort_order' => 1],
-            ['type' => 'direksi', 'name' => 'Evi Yulianti, S.T.', 'position' => 'Direktur Kepatuhan', 'file' => 'team5.png', 'sort_order' => 2],
-            ['type' => 'direksi', 'name' => 'Roni Maryono, S.E.', 'position' => 'Direktur Operasional', 'file' => 'team6.png', 'sort_order' => 3],
-        ];
-
-        foreach ($board as $member) {
-            $imagePath = null;
-            $source = $tmp.DIRECTORY_SEPARATOR.'board'.DIRECTORY_SEPARATOR.$member['file'];
-            if (File::exists($source)) {
-                $imagePath = 'board/'.$member['file'];
-                Storage::disk('public')->put($imagePath, File::get($source));
-            }
-
-            BoardMember::updateOrCreate(
-                ['name' => $member['name']],
-                [
-                    'type' => $member['type'],
-                    'position' => $member['position'],
-                    'image_path' => $imagePath,
-                    'sort_order' => $member['sort_order'],
-                    'is_active' => true,
-                ]
-            );
-        }
+        // Board members (Komisaris/Direksi) are seeded exclusively by
+        // BoardMemberSeeder — this used to also seed the same 6 people here
+        // with generic placeholder photos (team1-6.png), which raced with
+        // BoardMemberSeeder's real named photos via updateOrCreate(). Run
+        // `php artisan db:seed --class=BoardMemberSeeder` for that data.
 
         // Descriptions pulled verbatim (typo-corrected) from the "Layanan
         // Individu" section of https://bankkertaraharja.co.id/
@@ -97,15 +73,19 @@ class HomeContentSeeder extends Seeder
             Promotion::updateOrCreate(
                 ['title' => $promo['title']],
                 [
-                    'image_path' => $imagePath,
+                    // 'image_path' is derived from additional_images[0] by
+                    // Promotion's own boot()::saving() hook — setting
+                    // 'image_path' directly here would get overwritten to
+                    // null on save.
+                    'additional_images' => $imagePath ? [$imagePath] : null,
                     'is_active' => true,
                 ]
             );
         }
 
-        $heroSource = $tmp.DIRECTORY_SEPARATOR.'banners'.DIRECTORY_SEPARATOR.'hero-bds-pay.webp';
+        $heroSource = $tmp.DIRECTORY_SEPARATOR.'banners'.DIRECTORY_SEPARATOR.'hero-bds-pay.png';
         if (File::exists($heroSource)) {
-            $heroPath = 'banners/hero-bds-pay.webp';
+            $heroPath = 'banners/hero-bds-pay.png';
             Storage::disk('public')->put($heroPath, File::get($heroSource));
 
             Banner::updateOrCreate(

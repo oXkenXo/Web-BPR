@@ -3,29 +3,100 @@
 
     <section class="py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            @if ($news->isEmpty())
-                <p class="text-center text-gray-500 py-10">Belum ada berita yang dipublikasikan.</p>
-            @else
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
-                    @foreach ($news as $item)
-                        <a href="{{ route('news.show', $item->slug) }}" class="rounded-lg overflow-hidden shadow-lg border border-gray-100 block hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                            <div class="h-40 bg-cover bg-center" style="background-image: url('{{ $item->image_url }}')"></div>
-                            <div class="p-6">
-                                @if ($item->published_at)
-                                    <p class="text-xs text-gray-400 mb-2">{{ $item->published_at->translatedFormat('d F Y') }}</p>
-                                @endif
-                                <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">{{ $item->title }}</h3>
-                                <p class="text-sm text-gray-600 mb-4">{{ \App\Support\FormatHelper::excerpt($item->excerpt ?: $item->content, 100) }}</p>
-                                <span class="text-primary-600 font-semibold text-sm">
-                                    Baca Selengkapnya
-                                </span>
-                            </div>
-                        </a>
-                    @endforeach
+            <div
+                x-data="newsFilter()"
+                x-init="init()"
+                data-news-index-url="{{ route('news.index') }}"
+                x-on:click="handleClick($event)"
+                x-on:submit="handleSubmit($event)"
+            >
+                <div
+                    x-ref="content"
+                    id="news-filter-content"
+                    class="transition-opacity duration-200 ease-out"
+                    :class="loading ? 'opacity-40' : 'opacity-100'"
+                >
+                    @include('web.news._filter-content', compact('categories', 'activeCategory', 'search', 'news', 'year', 'years'))
                 </div>
-
-                {{ $news->links() }}
-            @endif
+            </div>
         </div>
     </section>
+
+    @push('scripts')
+        <script>
+            function newsFilter() {
+                return {
+                    loading: false,
+                    baseUrl: '',
+
+                    init() {
+                        this.baseUrl = this.$root.dataset.newsIndexUrl;
+                        window.addEventListener('popstate', () => this.load(location.href, false));
+                    },
+
+                    // Only intercept links that stay on the /berita index (category
+                    // tabs, pagination) — article cards link to /berita/{slug}, a
+                    // different path, so those still navigate normally.
+                    handleClick(event) {
+                        const link = event.target.closest('a');
+                        if (!link) return;
+
+                        let url;
+                        try {
+                            url = new URL(link.href, window.location.origin);
+                        } catch (e) {
+                            return;
+                        }
+
+                        const basePath = new URL(this.baseUrl, window.location.origin).pathname;
+                        if (url.pathname !== basePath) return;
+
+                        event.preventDefault();
+                        this.load(link.href);
+                    },
+
+                    handleSubmit(event) {
+                        const form = event.target.closest('[data-news-filter-form]');
+                        if (!form) return;
+
+                        event.preventDefault();
+                        const params = new URLSearchParams(new FormData(form)).toString();
+                        this.load(form.action + (params ? '?' + params : ''));
+                    },
+
+                    load(url, pushState = true) {
+                        if (this.loading) return;
+                        this.loading = true;
+
+                        fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                            .then((response) => response.text())
+                            .then((html) => {
+                                const fresh = new DOMParser()
+                                    .parseFromString(html, 'text/html')
+                                    .getElementById('news-filter-content');
+
+                                if (!fresh) {
+                                    window.location.href = url;
+                                    return;
+                                }
+
+                                setTimeout(() => {
+                                    this.$refs.content.innerHTML = fresh.innerHTML;
+                                    this.loading = false;
+
+                                    if (pushState) {
+                                        history.pushState({}, '', url);
+                                    }
+
+                                    this.$refs.content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                }, 150);
+                            })
+                            .catch(() => {
+                                window.location.href = url;
+                            });
+                    },
+                };
+            }
+        </script>
+    @endpush
 </x-layout.app>

@@ -1,8 +1,8 @@
 <x-layout.app>
     @php
         $position = match($category->slug) {
-            'ekonomi' => \App\Enums\BannerPosition::HEADER_BERITA_EKONOMI,
-            'publik' => \App\Enums\BannerPosition::HEADER_BERITA_PUBLIK,
+            'berita-ekonomi' => \App\Enums\BannerPosition::HEADER_BERITA_EKONOMI,
+            'berita-publik' => \App\Enums\BannerPosition::HEADER_BERITA_PUBLIK,
             default => null,
         };
         $banner = $position ? app(\App\Services\BannerService::class)->getHeaderBanner($position) : null;
@@ -22,7 +22,9 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
                     @foreach ($news as $item)
                         <div class="rounded-lg overflow-hidden shadow-lg border border-gray-100">
-                            <div class="h-40 bg-cover bg-center" style="background-image: url('{{ $item->image_url }}')"></div>
+                            <div class="aspect-[4/3] relative overflow-hidden bg-gray-50">
+                                <x-smart-image :path="$item->image_path" :src="$item->image_url" alt="{{ $item->title }}" img-class="object-cover transition-transform duration-700 ease-out-expo hover:scale-105" />
+                            </div>
                             <div class="p-6">
                                 @if ($item->published_at)
                                     <p class="text-xs text-gray-400 mb-2">{{ $item->published_at->translatedFormat('d F Y') }}</p>

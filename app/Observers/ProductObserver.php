@@ -15,6 +15,7 @@ class ProductObserver
     public function updating(Product $product): void
     {
         $this->replaceImage($product);
+        $this->replaceImage($product, 'thumbnail_path');
     }
 
     public function saved(Product $product): void
@@ -27,6 +28,10 @@ class ProductObserver
     public function deleted(Product $product): void
     {
         $this->removeImage($product);
+        if ($product->thumbnail_path) {
+            $this->removeImage($product, 'thumbnail_path');
+        }
+        $this->removeGalleryImages($product);
         Cache::forget('products.loans');
         Cache::forget('products.savings');
         Cache::forget('eform.products');

@@ -46,8 +46,8 @@
 </div>
 
 <div class="lg:col-span-5 relative mt-4 lg:mt-0">
-    <div class="relative z-10 rounded-lg overflow-hidden border border-white/15 shadow-[0_24px_70px_rgba(0,0,0,0.4)] transition-transform duration-500 hover:-translate-y-1">
-        <img class="w-full aspect-[4/5] object-cover" alt="{{ $heroInfo?->title ?? 'Bank Kerta Raharja' }}" src="{{ $heroInfo?->image_url ?? asset('media/hero-default.webp') }}" fetchpriority="high"/>
+    <div class="relative z-10 aspect-[4/5] rounded-lg overflow-hidden border border-white/15 shadow-[0_24px_70px_rgba(0,0,0,0.4)] transition-transform duration-500 hover:-translate-y-1">
+        <x-smart-image :path="$heroInfo?->image_path" :src="$heroInfo?->image_url ?? asset('media/hero-default.webp')" alt="{{ $heroInfo?->title ?? 'Bank Kerta Raharja' }}" ratio="4/5" preload />
     </div>
 </div>
 
