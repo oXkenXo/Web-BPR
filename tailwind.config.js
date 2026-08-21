@@ -32,7 +32,7 @@ export default {
                 "primary-300": "oklch(0.74 0.042 195)",
                 "primary-400": "oklch(0.58 0.050 195)",
                 "primary-500": "oklch(0.44 0.055 195)",
-                "primary-600": "oklch(0.326 0.055 195)",
+                "primary-600": "oklch(0.4689 0.0754 199.82)", // #10676b
                 "primary-700": "oklch(0.26 0.048 195)",
                 "primary-800": "oklch(0.20 0.038 195)",
                 "primary-900": "oklch(0.15 0.028 195)",
@@ -53,7 +53,7 @@ export default {
                 "tertiary-container": "#a75f37",
                 "on-primary": "#ffffff",
                 "background": "#ffffff",
-                "primary": "#003d3d",
+                "primary": "#10676b",
                 "surface-bright": "#ffffff",
                 "error": "#ba1a1a",
                 "on-primary-fixed-variant": "#002b2b",

@@ -15,7 +15,7 @@
 return [
 
     'colors' => [
-        'primary' => 'oklch(0.326 0.055 195)', // teal — matches tailwind.config.js primary-600
+        'primary' => 'oklch(0.4689 0.0754 199.82)', // #10676b — matches tailwind.config.js primary-600
         'secondary' => 'oklch(0.479 0.097 231)', // blue — matches tailwind.config.js secondary-500
     ],
 

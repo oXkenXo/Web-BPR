@@ -11,9 +11,17 @@ use App\Http\Controllers\Web\EFormController;
 use App\Http\Controllers\Web\TentangKamiController;
 use App\Http\Controllers\Web\BoardMemberController;
 use App\Http\Controllers\Web\LayananController;
+use App\Http\Controllers\Web\SitemapController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+// Generated, not static files in public/ — so they can never drift from the
+// routes/content that actually exist. robots.txt used to be a static file;
+// it's removed (see .gitignore note) so this route is the one actually
+// served.
+Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 
 Route::get('/produk/{type}', [ProductController::class, 'index'])->name('products.index');
 Route::get('/produk/{type}/{slug}', [ProductController::class, 'show'])->name('products.show');
@@ -23,7 +31,6 @@ Route::get('/promosi/{slug}', [PromotionController::class, 'show'])->name('promo
 
 Route::get('/berita', [NewsController::class, 'index'])->name('news.index');
 Route::get('/berita/{slug}', [NewsController::class, 'show'])->name('news.show');
-Route::get('/informasi/kategori/{slug}', [NewsController::class, 'category'])->name('news.category');
 
 Route::get('/jaringan-kantor', [BranchController::class, 'index'])->name('branches.index');
 
@@ -59,5 +66,11 @@ Route::get('/informasi', [NewsController::class, 'informasi'])->name('informasi.
 Route::get('/admin/eform-media/{media}', [\App\Http\Controllers\Admin\EFormMediaController::class, 'show'])
     ->middleware('auth')
     ->name('admin.eform-media.show');
+
+// Filament panel login bawaan (->login()) sudah dicopot dari AdminPanelProvider
+// sejak login page di-custom (lihat resources/views/auth/login.blade.php), jadi
+// /admin/login sendiri sudah tidak terdaftar. Redirect ini cuma jaga-jaga buat
+// bookmark/link lama yang masih nunjuk ke URL default Filament tsb.
+Route::redirect('/admin/login', '/login');
 
 require __DIR__.'/auth.php';

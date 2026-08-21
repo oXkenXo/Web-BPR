@@ -15,7 +15,7 @@
 </div>
 <div class="max-w-7xl mx-auto relative z-10">
 <div class="max-w-2xl mb-14">
-<h2 class="text-[36px] md:text-[44px] font-sans font-black text-white leading-[1.05] tracking-tight">Komisaris dan Dewan Direksi</h2>
+<h2 class="text-[36px] md:text-[44px] font-sans font-black text-white leading-[1.05] tracking-tight">Dewan Komisaris dan Direksi</h2>
 </div>
 {{--
     Satu grid gabungan (bukan 2 blok Komisaris/Direksi terpisah) supaya

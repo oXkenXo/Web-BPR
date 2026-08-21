@@ -1,14 +1,18 @@
 <x-layout.app>
     @php
         $banner = app(\App\Services\BannerService::class)->getHeaderBanner(\App\Enums\BannerPosition::HEADER_LAPORAN);
-        $bgImage = ($banner && $banner->image_path) ? $banner->image_url : asset('images/reports-header.webp');
+        $bgImage = $banner ? $banner->image_url : asset('images/reports-header.webp');
     @endphp
     <!-- Hero -->
-    <section class="premium-gradient pt-32 md:pt-40 pb-20 md:pb-28 px-6 md:px-12 relative overflow-hidden">
+    <section class="premium-gradient min-h-[350px] md:min-h-[400px] lg:min-h-[calc(72px+31.25vw)] flex flex-col justify-center pt-24 pb-12 px-6 md:px-12 relative overflow-hidden">
         <!-- Background Image with Overlay -->
-        <div class="absolute inset-0 z-0">
+        {{-- top-[72px]: the fixed site header (72px tall) floats over content instead of
+             pushing it down, so the image would otherwise render invisibly underneath it.
+             The section's min-height above already reserves that same 72px on top of the
+             16:5 (1920x600) aspect height, so this shows the full image, uncropped. --}}
+        <div class="absolute inset-x-0 bottom-0 top-[72px] z-0">
             @if($bgImage)
-                <img src="{{ $bgImage }}" alt="Laporan Keuangan" class="w-full h-full object-cover opacity-35" loading="lazy">
+                <img src="{{ $bgImage }}" alt="Laporan Keuangan" class="absolute inset-0 w-full h-full object-cover object-center opacity-35" loading="lazy">
             @endif
             <div class="absolute inset-0 bg-primary-950/80 mix-blend-multiply"></div>
             <div class="absolute inset-0 bg-gradient-to-r from-primary-950/95 via-primary-900/70 to-primary-950/40"></div>
@@ -17,11 +21,11 @@
         <div class="absolute top-0 right-0 w-[700px] h-[700px] bg-white/5 blur-[120px] rounded-full -translate-y-1/3 translate-x-1/3 pointer-events-none z-0"></div>
         <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/20 blur-[100px] rounded-full translate-y-1/3 -translate-x-1/4 pointer-events-none z-0"></div>
 
-        <div class="max-w-[1200px] mx-auto relative z-10">
+        <div class="max-w-[1200px] mx-auto relative z-10 w-full mt-6 md:mt-10">
             <div class="max-w-2xl">
                 <h1 class="font-sans text-4xl md:text-5xl font-extrabold text-white leading-[1.1] mb-5">Laporan Keuangan</h1>
                 <p class="text-white/75 leading-relaxed max-w-xl">
-                    Laporan keuangan resmi PT. BPR Kerta Raharja (Perseroda), diaudit dan dipublikasikan sesuai ketentuan OJK.
+                    Laporan keuangan resmi PT BPR Kerta Raharja Perseroda, diaudit dan dipublikasikan sesuai ketentuan OJK.
                 </p>
             </div>
         </div>
@@ -115,7 +119,6 @@
                                     <tr class="bg-[#f1f5f4] border-b border-gray-200">
                                         <th scope="col" class="px-6 py-4 font-semibold text-gray-600 text-sm">Nama Laporan</th>
                                         <th scope="col" class="px-6 py-4 font-semibold text-gray-600 text-sm w-28">Tahun</th>
-                                        <th scope="col" class="px-6 py-4 font-semibold text-gray-600 text-sm text-right w-32">Ukuran</th>
                                         <th scope="col" class="px-6 py-4 font-semibold text-gray-600 text-sm text-center w-32">Aksi</th>
                                     </tr>
                                 </thead>
@@ -146,7 +149,6 @@
                                                         {{ $year }}
                                                     </span>
                                                 </td>
-                                                <td class="px-6 py-4 text-right whitespace-nowrap text-gray-500 font-medium">{{ $report->file_size }}</td>
                                                 <td class="px-6 py-4 text-center whitespace-nowrap">
                                                     <a href="{{ Storage::disk('public')->url($report->pdf_path) }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-700 hover:border-primary-300 hover:bg-primary-50 hover:text-primary-700 rounded-xl font-bold text-xs shadow-sm hover:shadow transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                                                         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>

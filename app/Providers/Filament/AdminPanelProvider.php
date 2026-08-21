@@ -29,7 +29,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->colors([
-                'primary' => Color::Hex('#003d3d'),
+                'primary' => Color::Hex('#10676b'),
                 'gray' => Color::Slate,
             ])
             ->font('Inter')
@@ -41,7 +41,7 @@ class AdminPanelProvider extends PanelProvider
                 'panels::head.end',
                 fn (): string => Blade::render('
                     <style>
-                        .fi-topbar nav { background-color: #003d3d !important; border-bottom: none !important; }
+                        .fi-topbar nav { background-color: #10676b !important; border-bottom: none !important; }
                         .fi-topbar nav * { color: #ffffff !important; }
                         .fi-topbar nav .fi-dropdown-panel * { color: #111827 !important; }
                     </style>

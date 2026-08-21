@@ -1,9 +1,22 @@
 <x-layout.app>
 
+    @php
+        // Disamakan dengan page Simpanan (banner header_simpanan) — buka
+        // rekening = alur pembukaan produk simpanan, jadi background-nya
+        // sengaja dibuat konsisten & ikut ke-update otomatis kalau admin
+        // ganti banner Simpanan.
+        $banner = app(\App\Services\BannerService::class)->getHeaderBanner(\App\Enums\BannerPosition::HEADER_SIMPANAN);
+        $bgImage = ($banner && $banner->image_path) ? $banner->image_url : asset('media/pasar-soreang.webp');
+    @endphp
+
     <!-- Hero -->
-    <section class="premium-gradient pt-32 md:pt-40 pb-20 md:pb-28 px-6 md:px-12 relative overflow-hidden">
-        <div class="absolute inset-0 z-0">
-            <img src="{{ asset('media/pasar-soreang.webp') }}" alt="Pasar Soreang" class="w-full h-full object-cover opacity-35" loading="lazy">
+    <section class="premium-gradient min-h-[350px] md:min-h-[400px] lg:min-h-[calc(72px+31.25vw)] pt-32 md:pt-40 pb-20 md:pb-28 px-6 md:px-12 relative overflow-hidden">
+        {{-- top-[72px]: the fixed site header (72px tall) floats over content instead of
+             pushing it down, so the image would otherwise render invisibly underneath it.
+             The section's min-height above already reserves that same 72px on top of the
+             16:5 (1920x600) aspect height, so this shows the full image, uncropped. --}}
+        <div class="absolute inset-x-0 bottom-0 top-[72px] z-0">
+            <img src="{{ $bgImage }}" alt="Pembukaan Rekening" class="w-full h-full object-cover opacity-35" loading="lazy">
             <div class="absolute inset-0 bg-primary-950/80 mix-blend-multiply"></div>
             <div class="absolute inset-0 bg-gradient-to-r from-primary-950/95 via-primary-900/70 to-primary-950/40"></div>
         </div>
@@ -11,7 +24,7 @@
         <div class="max-w-7xl mx-auto relative z-10">
             <h1 class="font-sans text-4xl md:text-5xl font-extrabold text-white leading-[1.1] mb-5">eForm Pembukaan Rekening</h1>
             <p class="text-white/75 leading-relaxed max-w-xl">
-                Proses cepat, mudah, dan terjamin aman oleh PT BPR Kerta Raharja.
+                Proses cepat, mudah, dan terjamin aman oleh PT BPR Kerta Raharja Perseroda.
             </p>
         </div>
     </section>
@@ -150,7 +163,6 @@
                                            max="{{ now()->subYears($eformMinAge)->toDateString() }}"
                                            onchange="handleBirthDateChange(this)"
                                            class="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-sm focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary">
-                                    <p class="mt-1.5 text-xs text-gray-400">Usia pemohon minimal {{ $eformMinAge }} tahun.</p>
                                 </div>
                                 <div>
                                     <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Nasabah <span class="text-red-500">*</span></label>
@@ -557,7 +569,7 @@
                             <div class="mt-6 flex items-start gap-3 bg-gray-50 p-4 rounded-xl border border-gray-200">
                                 <input type="checkbox" name="terms_accepted" id="terms_accepted" value="1" required class="mt-1 border-gray-300 rounded text-primary focus:ring-primary">
                                 <label for="terms_accepted" class="text-sm text-gray-600">
-                                    Saya menyatakan bahwa seluruh data yang diisi adalah benar, sah, dan menyetujui seluruh syarat & ketentuan pembukaan rekening yang berlaku di PT BPR Kerta Raharja.
+                                    Saya menyatakan bahwa seluruh data yang diisi adalah benar, sah, dan menyetujui seluruh syarat & ketentuan pembukaan rekening yang berlaku di PT BPR Kerta Raharja Perseroda.
                                 </label>
                             </div>
 

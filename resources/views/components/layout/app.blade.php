@@ -4,17 +4,30 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#004d4d">
+    <meta name="theme-color" content="#10676b">
 
     @php
         $seoTitle = trim($__env->yieldContent('title')) ?: config('seo.default_title');
         $seoDescription = trim($__env->yieldContent('meta_description')) ?: config('seo.default_description');
         $seoImageRaw = trim($__env->yieldContent('meta_image')) ?: config('seo.default_image');
         $seoImage = str_starts_with($seoImageRaw, 'http') ? $seoImageRaw : asset(ltrim($seoImageRaw, '/'));
+        // Per-page override: @section('robots', 'noindex, nofollow') before
+        // extending this layout. Defaults to indexable — every current
+        // public page is meant to be found by search engines.
+        $seoRobots = trim($__env->yieldContent('robots')) ?: 'index, follow';
+        // Same idea for canonical — override with @section('canonical', ...)
+        // for pages where the "preferred" URL isn't just the current one
+        // (e.g. a specific pagination/filter page). url()->current() is
+        // already query-string-free, so filtered listing URLs
+        // (/berita?kategori=x) canonicalize to their unfiltered base by
+        // default, which is what we want.
+        $seoCanonical = trim($__env->yieldContent('canonical')) ?: url()->current();
     @endphp
 
     <title>{{ $seoTitle }}</title>
     <meta name="description" content="{{ $seoDescription }}">
+    <meta name="robots" content="{{ $seoRobots }}">
+    <link rel="canonical" href="{{ $seoCanonical }}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="{{ config('seo.site_name') }}">
     <meta property="og:url" content="{{ url()->current() }}">
@@ -26,6 +39,39 @@
     <meta name="twitter:description" content="{{ $seoDescription }}">
     <meta name="twitter:image" content="{{ $seoImage }}">
     <link rel="icon" type="image/png" href="{{ asset('images/KertaRaharja-cropped.png') }}">
+
+    {{-- Structured data (schema.org) — helps Google understand this is a
+         real financial institution: NAP (name/address/phone) consistency,
+         social profile links, and a shot at richer search result cards
+         (logo, contact links) instead of a plain blue link. --}}
+    @php
+        $ldSocial = array_values(array_filter([
+            config('bank.social.facebook'),
+            config('bank.social.instagram'),
+            config('bank.social.youtube'),
+            config('bank.social.tiktok'),
+            config('bank.social.twitter'),
+        ]));
+    @endphp
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@@context' => 'https://schema.org',
+            '@type' => 'BankOrCreditUnion',
+            'name' => config('bank.legal_name'),
+            'alternateName' => config('bank.short_name'),
+            'url' => url('/'),
+            'logo' => asset(ltrim(config('bank.logo'), '/')),
+            'image' => $seoImage,
+            'telephone' => config('bank.contact.phone'),
+            'email' => config('bank.contact.email'),
+            'address' => [
+                '@type' => 'PostalAddress',
+                'streetAddress' => config('bank.contact.address'),
+                'addressCountry' => 'ID',
+            ],
+            'sameAs' => $ldSocial,
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
 
     <!-- Preconnect to Google Fonts for faster load -->
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
@@ -60,7 +106,7 @@
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
         }
         .premium-gradient {
-            background: radial-gradient(circle at top right, #004d4d 0%, #002b2b 100%);
+            background: radial-gradient(circle at top right, #00d8be 0%, #0a0b30 100%);
         }
         .glass-effect {
             background: rgba(255, 255, 255, 0.05);

@@ -22,8 +22,7 @@ enum BannerPosition: string implements HasLabel
     case HEADER_LAPORAN = 'header_laporan';
     case HEADER_PENGURUS = 'header_pengurus';
     case HEADER_PROMO = 'header_promo';
-    case HEADER_BERITA_EKONOMI = 'header_berita_ekonomi';
-    case HEADER_BERITA_PUBLIK = 'header_berita_publik';
+    case HEADER_BERITA = 'header_berita';
 
     public function getLabel(): ?string
     {
@@ -40,8 +39,7 @@ enum BannerPosition: string implements HasLabel
             self::HEADER_LAPORAN => 'Header - Laporan Publikasi',
             self::HEADER_PENGURUS => 'Header - Komisaris & Direksi',
             self::HEADER_PROMO => 'Header - Promo',
-            self::HEADER_BERITA_EKONOMI => 'Header - Berita Ekonomi',
-            self::HEADER_BERITA_PUBLIK => 'Header - Berita Publik',
+            self::HEADER_BERITA => 'Header - Berita & Informasi',
         };
     }
 }

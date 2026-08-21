@@ -5,11 +5,11 @@
     <style>
         @page { margin: 28px 32px; }
         body { font-family: 'Helvetica', 'Arial', sans-serif; font-size: 11px; color: #1a1a1a; }
-        h1 { font-size: 16px; margin: 0 0 2px; color: #003d3d; }
+        h1 { font-size: 16px; margin: 0 0 2px; color: #10676b; }
         .subtitle { font-size: 10px; color: #666; margin: 0 0 16px; }
         .section { margin-bottom: 14px; page-break-inside: avoid; }
         .section-title {
-            font-size: 11.5px; font-weight: bold; color: #ffffff; background: #003d3d;
+            font-size: 11.5px; font-weight: bold; color: #ffffff; background: #10676b;
             padding: 5px 8px; margin: 0 0 6px;
         }
         table.fields { width: 100%; border-collapse: collapse; }

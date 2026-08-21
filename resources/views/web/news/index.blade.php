@@ -1,5 +1,9 @@
 <x-layout.app>
-    <x-page-header title="Berita & Informasi" subtitle="Kabar terbaru seputar layanan dan kegiatan kami." :bg-image="asset('images/news-header.webp')" />
+    @php
+        $banner = app(\App\Services\BannerService::class)->getHeaderBanner(\App\Enums\BannerPosition::HEADER_BERITA);
+        $bgImage = ($banner && $banner->image_path) ? $banner->image_url : asset('images/news-header.webp');
+    @endphp
+    <x-page-header title="Berita & Informasi" subtitle="Kabar terbaru seputar layanan dan kegiatan kami." :bg-image="$bgImage" />
 
     <section class="py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

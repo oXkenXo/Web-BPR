@@ -70,6 +70,13 @@ class BannerResource extends Resource
                         Forms\Components\FileUpload::make('image_path')
                             ->label('Gambar Banner')
                             ->image()
+                            ->imageEditor()
+                            ->imageEditorAspectRatios([
+                                '16:5',
+                                '16:9',
+                                '4:3',
+                                '1:1',
+                            ])
                             ->maxSize(5120)
                             ->directory('banners')
                             ->id('banner-image-upload')

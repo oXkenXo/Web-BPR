@@ -4,9 +4,13 @@
         $bgImage = $service->banner && $service->banner->image_path ? $service->banner->image_url : null;
     @endphp
     <!-- Hero -->
-    <section class="premium-gradient pt-32 md:pt-40 pb-20 md:pb-28 px-6 md:px-12 relative overflow-hidden">
+    <section class="premium-gradient min-h-[350px] md:min-h-[400px] lg:min-h-[calc(72px+31.25vw)] pt-32 md:pt-40 pb-20 md:pb-28 px-6 md:px-12 relative overflow-hidden">
         <!-- Background Image with Overlay -->
-        <div class="absolute inset-0 z-0">
+        {{-- top-[72px]: the fixed site header (72px tall) floats over content instead of
+             pushing it down, so the image would otherwise render invisibly underneath it.
+             The section's min-height above already reserves that same 72px on top of the
+             16:5 (1920x600) aspect height, so this shows the full image, uncropped. --}}
+        <div class="absolute inset-x-0 bottom-0 top-[72px] z-0">
             @if($bgImage)
                 <img src="{{ $bgImage }}" alt="{{ $service->title }}" class="w-full h-full object-cover opacity-35" loading="lazy">
             @endif

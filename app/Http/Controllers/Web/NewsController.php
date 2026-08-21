@@ -45,17 +45,4 @@ class NewsController extends Controller
         $news = News::active()->with(['category', 'author'])->where('slug', $slug)->firstOrFail();
         return view('web.news.show', compact('news'));
     }
-
-    public function category(string $slug)
-    {
-        $category = \App\Models\Category::where('slug', $slug)->first();
-
-        if (!$category) {
-            abort(404);
-        }
-
-        $news = News::active()->where('category_id', $category->id)->latest('published_at')->paginate(9);
-
-        return view('web.news.category', compact('news', 'category'));
-    }
 }

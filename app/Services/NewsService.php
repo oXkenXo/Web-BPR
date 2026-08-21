@@ -38,16 +38,18 @@ class NewsService
     public function getAvailableYears(): \Illuminate\Support\Collection
     {
         return Cache::remember('news.available_years', 3600, function () {
-            // EXTRACT(YEAR FROM ...) works on both MySQL and Postgres; the
-            // ::int cast doesn't (Postgres-only), so the int cast happens in
-            // PHP instead — DB drivers don't agree on what type this comes
-            // back as.
+            // No single SQL function extracts a year on MySQL, Postgres, AND
+            // SQLite (the last one has neither EXTRACT() nor ::int — it's
+            // what the test suite and README's zero-config local setup
+            // use), so this extracts in PHP instead of the database. News
+            // volume is small enough that plucking one datetime column per
+            // row is cheap; this only runs once an hour anyway (see cache
+            // above).
             return News::active()
                 ->whereNotNull('published_at')
-                ->selectRaw('EXTRACT(YEAR FROM published_at) as year')
-                ->distinct()
-                ->pluck('year')
-                ->map(fn ($year) => (int) $year)
+                ->pluck('published_at')
+                ->map(fn ($date) => $date->year)
+                ->unique()
                 ->sortDesc()
                 ->values();
         });
